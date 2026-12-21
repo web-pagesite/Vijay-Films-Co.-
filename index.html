@@ -6,7 +6,9 @@
   <title>Vijay Films & Co. | Wedding Photography & Cinematography</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Free Client-Side AI Face Search Library -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
   <style>
     :root {
       --cream-light: #FFFDF7;
@@ -21,12 +23,7 @@
       --text-muted: #6B443A;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       background-color: var(--cream-warm);
@@ -37,16 +34,18 @@
       color: var(--text-dark);
       font-family: 'Poppins', sans-serif;
       overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Ornate Golden Top & Bottom Trim */
     .royal-lace {
-      height: 10px;
+      height: 9px;
       background: repeating-linear-gradient(90deg, var(--maroon) 0 18px, var(--gold) 18px 26px, var(--rose-red) 26px 44px, var(--gold) 44px 52px);
       border-bottom: 2px solid var(--gold);
     }
 
-    /* Header Navbar */
+    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -54,35 +53,35 @@
       background: linear-gradient(180deg, #FFFDF8 0%, #F8EBD4 100%);
       border-bottom: 2px solid var(--gold);
       box-shadow: 0 4px 15px rgba(77, 8, 15, 0.12);
-      padding: 10px 22px;
+      padding: 10px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
     }
 
     .cam-badge {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--maroon), var(--rose-red));
       border: 2px solid var(--gold);
       display: grid;
       place-items: center;
       color: #FFF5D6;
-      font-size: 1.1rem;
-      box-shadow: 0 2px 8px rgba(122, 18, 28, 0.3);
+      font-size: 1rem;
     }
 
     .brand-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--maroon-deep);
     }
@@ -90,101 +89,81 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
       color: var(--text-dark);
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
       border-radius: 20px;
-      transition: 0.25s;
+      transition: 0.2s;
     }
 
-    nav a:hover, nav a.active {
+    nav a.active, nav a:hover {
       background: var(--maroon);
       color: #FFF8E7;
     }
 
-    .btn-book-nav {
+    .btn-call-nav {
       background: linear-gradient(135deg, var(--maroon), var(--rose-red)) !important;
       color: #FFF8E7 !important;
       border: 1.5px solid var(--gold);
-      padding: 7px 16px !important;
-      font-weight: 600;
+      padding: 6px 14px !important;
       box-shadow: 0 3px 10px rgba(122, 18, 28, 0.25);
     }
 
-    /* Royal Wedding Hero Banner */
+    /* SPA Hash Views */
+    .view-page { display: none; flex: 1; }
+    .view-page.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner */
     .hero-wrapper {
       position: relative;
-      background:
-        radial-gradient(circle at 30% 50%, rgba(255, 250, 235, 0.96) 0%, rgba(246, 224, 181, 0.92) 55%, rgba(227, 185, 114, 0.95) 100%);
+      background: radial-gradient(circle at 30% 50%, rgba(255, 250, 235, 0.96) 0%, rgba(246, 224, 181, 0.92) 55%, rgba(227, 185, 114, 0.95) 100%);
       border-bottom: 3px solid var(--gold);
       overflow: hidden;
-      padding: 36px 20px 44px;
+      padding: 34px 18px 46px;
     }
 
-    /* Traditional Golden Mandala Watermark */
     .mandala-bg {
       position: absolute;
       top: -60px;
-      left: 18%;
-      width: 340px;
-      height: 340px;
+      left: 16%;
+      width: 330px;
+      height: 330px;
       opacity: 0.16;
       pointer-events: none;
       animation: spinSlow 60s linear infinite;
     }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Corner Floral & Marigold Garlands (SVG Decorations) */
-    .floral-corner-left {
+    .floral-corner-left, .floral-corner-right {
       position: absolute;
       top: -8px;
-      left: -8px;
-      width: 190px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .floral-corner-right {
-      position: absolute;
-      top: -8px;
-      right: -8px;
-      width: 190px;
-      transform: scaleX(-1);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .floral-bottom-left {
-      position: absolute;
-      bottom: -10px;
-      left: -10px;
       width: 175px;
       pointer-events: none;
       z-index: 2;
     }
+    .floral-corner-left { left: -8px; }
+    .floral-corner-right { right: -8px; transform: scaleX(-1); }
 
-    .floral-bottom-right {
+    .floral-bottom-left, .floral-bottom-right {
       position: absolute;
       bottom: -10px;
-      right: -10px;
-      width: 175px;
-      transform: scaleX(-1);
+      width: 165px;
       pointer-events: none;
       z-index: 2;
     }
+    .floral-bottom-left { left: -10px; }
+    .floral-bottom-right { right: -10px; transform: scaleX(-1); }
 
     .hero-container {
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.15fr 0.95fr;
@@ -194,10 +173,7 @@
       z-index: 5;
     }
 
-    .hero-text {
-      text-align: center;
-      padding: 16px;
-    }
+    .hero-text { text-align: center; padding: 12px; }
 
     .camera-ornament {
       display: inline-flex;
@@ -206,20 +182,18 @@
       color: var(--gold-dark);
       margin-bottom: 6px;
     }
-
     .camera-ornament span {
       height: 1.5px;
       width: 45px;
       background: linear-gradient(90deg, transparent, var(--gold-dark));
     }
-
     .camera-ornament span:last-child {
       background: linear-gradient(90deg, var(--gold-dark), transparent);
     }
 
     .hero-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 3.35rem;
+      font-size: 3.3rem;
       font-weight: 700;
       color: var(--maroon-deep);
       line-height: 1.08;
@@ -227,36 +201,30 @@
     }
 
     .hero-subtitle {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--text-dark);
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       margin: 8px 0 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
     }
+    .hero-subtitle::before, .hero-subtitle::after { content: "✦"; color: var(--gold-dark); }
 
-    .hero-subtitle::before, .hero-subtitle::after {
-      content: "✦";
-      color: var(--gold-dark);
-    }
-
-    /* Maroon Ribbon Banner */
     .wedding-ribbon {
       display: inline-block;
       background: linear-gradient(90deg, var(--maroon-deep), var(--rose-red), var(--maroon-deep));
       color: #FFF6DC;
       font-family: 'Great Vibes', cursive;
-      font-size: 1.65rem;
-      padding: 6px 34px;
+      font-size: 1.6rem;
+      padding: 6px 30px;
       border-top: 1.5px solid var(--gold-light);
       border-bottom: 1.5px solid var(--gold-light);
       border-radius: 4px;
       box-shadow: 0 6px 16px rgba(77, 8, 15, 0.28);
       margin-bottom: 22px;
-      position: relative;
     }
 
     .hero-buttons {
@@ -266,75 +234,69 @@
       flex-wrap: wrap;
     }
 
+    /* Buttons */
+    .btn-royal-maroon, .btn-royal-gold {
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 28px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.2s;
+    }
     .btn-royal-maroon {
       background: linear-gradient(180deg, var(--rose-red), var(--maroon-deep));
       color: #FFF9EB;
-      text-decoration: none;
-      padding: 11px 24px;
-      border-radius: 28px;
-      font-size: 0.88rem;
-      font-weight: 500;
       border: 1.5px solid var(--gold-light);
       box-shadow: 0 5px 14px rgba(122, 18, 28, 0.3);
-      transition: transform 0.2s;
     }
-
-    .btn-royal-maroon:hover {
-      transform: translateY(-2px);
-    }
-
     .btn-royal-gold {
       background: linear-gradient(180deg, #FFFDF7, #F5DFA9);
       color: var(--maroon-deep);
-      text-decoration: none;
-      padding: 11px 24px;
-      border-radius: 28px;
-      font-size: 0.88rem;
-      font-weight: 600;
       border: 1.5px solid var(--gold-dark);
       box-shadow: 0 5px 14px rgba(154, 107, 33, 0.2);
-      transition: transform 0.2s;
     }
+    .btn-royal-maroon:hover, .btn-royal-gold:hover { transform: translateY(-2px); }
 
-    .btn-royal-gold:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Couple Royal Frame */
+    /* Arch Photo Frame (Fixed Shape, Editable Inner Photo) */
     .couple-showcase {
       position: relative;
       padding: 10px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-light));
       border-radius: 180px 180px 22px 22px;
       box-shadow: 0 12px 30px rgba(77, 8, 15, 0.25);
+      max-width: 410px;
+      margin: 0 auto;
+      width: 100%;
     }
-
     .couple-showcase img {
       width: 100%;
-      height: 360px;
+      height: 350px;
       object-fit: cover;
       border-radius: 172px 172px 16px 16px;
       display: block;
       border: 3px solid #FFF8E7;
     }
 
-    /* About Our Work + 4 Golden Service Icons */
+    /* About Strip */
     .about-strip {
-      max-width: 1080px;
-      margin: -22px auto 30px;
+      max-width: 1060px;
+      margin: -22px auto 34px;
       padding: 0 16px;
       position: relative;
       z-index: 10;
     }
-
     .about-card {
       background: linear-gradient(180deg, #FFFDF8 0%, #FAF0DC 100%);
       border: 2px solid var(--gold);
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 10px 28px rgba(77, 8, 15, 0.12);
     }
-
     .ornate-heading {
       text-align: center;
       margin-bottom: 18px;
@@ -343,18 +305,13 @@
       justify-content: center;
       gap: 12px;
     }
-
     .ornate-heading::before, .ornate-heading::after {
       content: "";
       height: 2px;
-      width: 70px;
+      width: 55px;
       background: linear-gradient(90deg, transparent, var(--gold-dark));
     }
-
-    .ornate-heading::after {
-      background: linear-gradient(90deg, var(--gold-dark), transparent);
-    }
-
+    .ornate-heading::after { background: linear-gradient(90deg, var(--gold-dark), transparent); }
     .ornate-heading h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2rem;
@@ -363,18 +320,16 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.2fr 1.6fr;
-      gap: 20px;
+      grid-template-columns: 0.85fr 1.25fr 1.6fr;
+      gap: 18px;
       align-items: center;
     }
-
     .photographer-frame {
       border: 3px solid var(--gold);
       border-radius: 12px;
       padding: 4px;
       background: #fff;
     }
-
     .photographer-frame img {
       width: 100%;
       height: 165px;
@@ -382,234 +337,292 @@
       border-radius: 8px;
       display: block;
     }
-
     .services-4-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
-
     .service-pill {
       background: linear-gradient(180deg, #FFF9EC, #F3DFB6);
       border: 1.5px solid var(--gold);
       border-radius: 12px;
-      padding: 12px 8px;
+      padding: 12px 6px;
       text-align: center;
-      box-shadow: 0 3px 8px rgba(154, 107, 33, 0.12);
     }
-
     .service-icon-circle {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       margin: 0 auto 6px;
       border-radius: 50%;
       background: var(--maroon);
       color: #FFE6A3;
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       border: 1.5px solid var(--gold);
     }
+    .service-pill p { font-size: 0.74rem; font-weight: 600; color: var(--maroon-deep); line-height: 1.25; }
 
-    .service-pill p {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--maroon-deep);
-      line-height: 1.25;
-    }
+    /* Container & Wedding Folder Cards */
+    .container { max-width: 1060px; margin: 0 auto; padding: 28px 16px 50px; }
 
-    /* Sections */
-    .section-box {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 36px 18px;
-    }
-
-    /* Portfolio Gallery */
-    .portfolio-grid {
+    .folders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
-    .photo-card {
-      background: #fff;
-      padding: 7px;
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(77, 8, 15, 0.1);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      border-radius: 9px;
-      display: block;
-    }
-
-    /* Packages */
-    .packages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 20px;
     }
+    .album-folder {
+      background: #FFFDF8;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(77, 8, 15, 0.12);
+      cursor: pointer;
+      transition: transform 0.25s;
+      position: relative;
+    }
+    .album-folder:hover { transform: translateY(-4px); }
+    .album-folder-tab {
+      background: linear-gradient(90deg, var(--maroon), var(--rose-red));
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .album-folder img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid var(--gold);
+    }
+    .album-folder-info {
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .album-folder-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--maroon-deep);
+    }
+    .album-folder-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
-    .pkg-card {
-      background: linear-gradient(180deg, #FFFDF8, #F9EBD0);
+    /* Full Event Payment & Gallery Screen */
+    .payment-card {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #FFFDF8;
+      border: 2.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(77, 8, 15, 0.15);
+    }
+    .qr-box {
+      background: #fff;
+      border: 2px dashed var(--gold-dark);
+      border-radius: 16px;
+      padding: 16px;
+      max-width: 260px;
+      margin: 16px auto;
+    }
+    .qr-box img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+    .form-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--maroon-deep);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #FFFDF9;
+    }
+
+    /* HD Photo Grid & Face Search Bar */
+    .gallery-toolbar {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      color: #FFF8E7;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .hd-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .hd-item {
+      background: #fff;
+      padding: 5px;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hd-item img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      cursor: pointer;
+    }
+    .hd-dl-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(77, 8, 15, 0.88);
+      color: #FFE6A3;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Admin Dashboard */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+    .admin-tab-btn {
+      padding: 9px 16px;
+      border-radius: 24px;
+      border: 1.5px solid var(--gold);
+      background: #FFFDF8;
+      color: var(--maroon-deep);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      background: var(--maroon);
+      color: #FFF8E7;
+    }
+    .admin-panel-box {
+      background: #FFFDF8;
       border: 2px solid var(--gold);
       border-radius: 18px;
-      padding: 26px 22px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(77, 8, 15, 0.08);
-    }
-
-    .pkg-card.royal-featured {
-      background: linear-gradient(180deg, var(--maroon), var(--maroon-deep));
-      color: #FFF7E4;
-      border: 2.5px solid var(--gold-light);
-    }
-
-    .pkg-card h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
-      color: var(--maroon);
-    }
-
-    .pkg-card.royal-featured h3 {
-      color: var(--gold-light);
-    }
-
-    .pkg-price {
-      font-size: 1.7rem;
-      font-weight: 700;
-      margin: 8px 0 14px;
-    }
-
-    .pkg-list {
-      list-style: none;
-      text-align: left;
-      font-size: 0.86rem;
+      padding: 22px;
       margin-bottom: 20px;
     }
-
-    .pkg-list li {
-      padding: 6px 0;
-      border-bottom: 1px dashed rgba(200, 150, 62, 0.4);
-    }
-
-    /* 48-Hour Client Gallery Vault */
-    .vault-banner {
-      background: radial-gradient(circle at top, var(--rose-red), var(--maroon-deep));
-      border: 3px solid var(--gold);
-      border-radius: 22px;
-      padding: 36px 22px;
-      text-align: center;
-      color: #FFF8E7;
-      box-shadow: 0 12px 30px rgba(77, 8, 15, 0.25);
-    }
-
-    .vault-banner h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.3rem;
-      color: var(--gold-light);
-    }
-
-    .vault-input-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .vault-input {
-      padding: 12px 18px;
-      border-radius: 30px;
-      border: 2px solid var(--gold);
-      background: rgba(255, 253, 247, 0.14);
-      color: #fff;
-      font-size: 0.95rem;
-      text-align: center;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      width: 230px;
-      outline: none;
-    }
-
-    .vault-input::placeholder {
-      color: rgba(255, 248, 231, 0.65);
-    }
-
-    .vault-result {
-      display: none;
-      margin-top: 20px;
-      background: rgba(255, 253, 247, 0.1);
+    .req-card {
       border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      padding: 18px;
+      background: #FAF3E3;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
+    .badge-approved { background: #15803D; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .badge-pending { background: #B45309; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .badge-declined { background: #B91C1C; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
 
-    .client-preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .client-preview-grid img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1.5px solid var(--gold-light);
-    }
-
-    /* Footer & Admin Modal */
-    footer {
-      background: var(--maroon-deep);
-      color: #F5DFB5;
-      text-align: center;
-      padding: 26px 16px;
-      border-top: 3px solid var(--gold);
-      font-size: 0.84rem;
-    }
-
+    /* Cropper Modal */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      z-index: 200;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 300;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-
-    .modal-card {
-      background: var(--cream-light);
+    .modal-inner {
+      background: #FFFDF8;
       border: 2.5px solid var(--gold);
-      border-radius: 16px;
-      padding: 22px;
-      max-width: 390px;
+      border-radius: 18px;
+      padding: 20px;
+      max-width: 420px;
       width: 100%;
+      text-align: center;
+    }
+    #cropCanvas {
+      border: 2px solid var(--maroon);
+      border-radius: 14px;
+      max-width: 100%;
+      touch-action: none;
+      cursor: grab;
+      background: #eee;
     }
 
-    .modal-card input {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 10px;
-      border: 1.5px solid var(--gold);
-      border-radius: 8px;
+    /* Floating WhatsApp Pop-Up Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 18px;
+      z-index: 150;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(18, 140, 126, 0.45);
+      border: 2px solid #fff;
+      animation: pulseWA 2.2s infinite;
+    }
+    @keyframes pulseWA {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    footer {
+      background: var(--maroon-deep);
+      color: #F5DFB5;
+      text-align: center;
+      padding: 24px 16px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.82rem;
+      margin-top: auto;
     }
 
     @media (max-width: 820px) {
       .hero-container { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; }
       .services-4-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-title { font-size: 2.55rem; }
-      nav a:not(.btn-book-nav) { display: none; }
-      .floral-corner-left, .floral-corner-right { width: 125px; }
+      .hero-title { font-size: 2.5rem; }
+      .floral-corner-left, .floral-corner-right { width: 120px; }
     }
   </style>
 </head>
@@ -617,337 +630,939 @@
 
   <div class="royal-lace"></div>
 
-  <!-- Navbar -->
+  <!-- Header -->
   <header>
-    <a href="#" class="brand-logo">
+    <a href="#home" class="brand-logo">
       <div class="cam-badge">📷</div>
       <span class="brand-name">Vijay Films & Co.</span>
     </a>
     <nav>
-      <a href="#" class="active">Home</a>
-      <a href="#about">About</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#packages">Packages</a>
-      <a href="#vault">Client Gallery</a>
-      <a href="https://wa.me/919876543210?text=Hello%20Vijay%20Films%20%26%20Co.,%20mujhe%20wedding%20shoot%20book%20karna%20hai." target="_blank" class="btn-book-nav">📞 Book a Shoot</a>
+      <a href="#home" id="nav-home" class="active">Home</a>
+      <a href="#weddings" id="nav-weddings">Wedding Folders</a>
+      <a href="#admin" id="nav-admin">Admin</a>
+      <a href="tel:+919784449680" class="btn-call-nav">📞 Book for Shoot</a>
     </nav>
   </header>
 
-  <!-- Royal Indian Wedding Hero Banner -->
-  <section class="hero-wrapper">
-    <!-- Golden Mandala SVG -->
-    <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" stroke="#9A6B21" stroke-width="1.2">
-      <circle cx="100" cy="100" r="90" stroke-dasharray="4 4"/>
-      <circle cx="100" cy="100" r="72"/>
-      <circle cx="100" cy="100" r="52" stroke-dasharray="6 3"/>
-      <circle cx="100" cy="100" r="30"/>
-      <path d="M100 10 L112 45 L145 30 L128 65 L168 68 L135 90 L168 112 L128 115 L145 150 L112 135 L100 170 L88 135 L55 150 L72 115 L32 112 L65 90 L32 68 L72 65 L55 30 L88 45 Z"/>
-    </svg>
+  <!-- ==================== 1. HOME PAGE (#home) ==================== -->
+  <main id="page-home" class="view-page active">
+    <section class="hero-wrapper">
+      <!-- Golden Mandala SVG -->
+      <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" stroke="#9A6B21" stroke-width="1.2">
+        <circle cx="100" cy="100" r="90" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="72"/>
+        <circle cx="100" cy="100" r="52" stroke-dasharray="6 3"/>
+        <circle cx="100" cy="100" r="30"/>
+        <path d="M100 10 L112 45 L145 30 L128 65 L168 68 L135 90 L168 112 L128 115 L145 150 L112 135 L100 170 L88 135 L55 150 L72 115 L32 112 L65 90 L32 68 L72 65 L55 30 L88 45 Z"/>
+      </svg>
 
-    <!-- Top Left Red Roses & Marigold Garland Decoration -->
-    <svg class="floral-corner-left" viewBox="0 0 220 220">
-      <!-- Hanging Marigold Ladi -->
-      <g stroke="#D97706" stroke-width="2">
-        <line x1="28" y1="0" x2="28" y2="185"/>
-        <line x1="52" y1="0" x2="52" y2="145"/>
-        <line x1="78" y1="0" x2="78" y2="105"/>
-      </g>
-      <g fill="#F59E0B">
-        <circle cx="28" cy="65" r="7"/><circle cx="28" cy="85" r="7"/><circle cx="28" cy="105" r="7"/><circle cx="28" cy="125" r="7"/><circle cx="28" cy="145" r="7"/><circle cx="28" cy="165" r="7"/>
-        <circle cx="52" cy="55" r="6"/><circle cx="52" cy="75" r="6"/><circle cx="52" cy="95" r="6"/><circle cx="52" cy="115" r="6"/><circle cx="52" cy="135" r="6"/>
-        <circle cx="78" cy="48" r="5.5"/><circle cx="78" cy="68" r="5.5"/><circle cx="78" cy="88" r="5.5"/>
-      </g>
-      <!-- Golden Bells -->
-      <path d="M22 182 L34 182 L37 192 L19 192 Z" fill="#C8963E"/>
-      <path d="M46 142 L58 142 L61 151 L43 151 Z" fill="#C8963E"/>
-      <path d="M73 102 L83 102 L86 110 L70 110 Z" fill="#C8963E"/>
-      <!-- Green Leaves -->
-      <ellipse cx="45" cy="25" rx="22" ry="10" transform="rotate(-25 45 25)" fill="#2E5A27"/>
-      <ellipse cx="22" cy="48" rx="20" ry="9" transform="rotate(35 22 48)" fill="#3A6B32"/>
-      <ellipse cx="88" cy="18" rx="20" ry="9" transform="rotate(-10 88 18)" fill="#2E5A27"/>
-      <!-- Red Roses Cluster -->
-      <circle cx="26" cy="24" r="22" fill="#991B1B"/>
-      <circle cx="26" cy="24" r="15" fill="#DC2626"/>
-      <circle cx="26" cy="24" r="8" fill="#7F1D1D"/>
-      <circle cx="62" cy="18" r="18" fill="#B91C1C"/>
-      <circle cx="62" cy="18" r="11" fill="#EF4444"/>
-      <circle cx="18" cy="58" r="17" fill="#B91C1C"/>
-      <circle cx="18" cy="58" r="10" fill="#EF4444"/>
-      <circle cx="96" cy="12" r="13" fill="#D97706"/>
-    </svg>
+      <!-- Top Left & Right Red Roses + Marigold Garland -->
+      <svg class="floral-corner-left" viewBox="0 0 220 220">
+        <g stroke="#D97706" stroke-width="2">
+          <line x1="28" y1="0" x2="28" y2="185"/><line x1="52" y1="0" x2="52" y2="145"/><line x1="78" y1="0" x2="78" y2="105"/>
+        </g>
+        <g fill="#F59E0B">
+          <circle cx="28" cy="65" r="7"/><circle cx="28" cy="85" r="7"/><circle cx="28" cy="105" r="7"/><circle cx="28" cy="125" r="7"/><circle cx="28" cy="145" r="7"/><circle cx="28" cy="165" r="7"/>
+          <circle cx="52" cy="55" r="6"/><circle cx="52" cy="75" r="6"/><circle cx="52" cy="95" r="6"/><circle cx="52" cy="115" r="6"/><circle cx="52" cy="135" r="6"/>
+          <circle cx="78" cy="48" r="5.5"/><circle cx="78" cy="68" r="5.5"/><circle cx="78" cy="88" r="5.5"/>
+        </g>
+        <path d="M22 182 L34 182 L37 192 L19 192 Z" fill="#C8963E"/>
+        <path d="M46 142 L58 142 L61 151 L43 151 Z" fill="#C8963E"/>
+        <ellipse cx="45" cy="25" rx="22" ry="10" transform="rotate(-25 45 25)" fill="#2E5A27"/>
+        <ellipse cx="22" cy="48" rx="20" ry="9" transform="rotate(35 22 48)" fill="#3A6B32"/>
+        <circle cx="26" cy="24" r="22" fill="#991B1B"/><circle cx="26" cy="24" r="15" fill="#DC2626"/>
+        <circle cx="62" cy="18" r="18" fill="#B91C1C"/><circle cx="62" cy="18" r="11" fill="#EF4444"/>
+        <circle cx="18" cy="58" r="17" fill="#B91C1C"/>
+      </svg>
 
-    <!-- Top Right Mirrored Garland -->
-    <svg class="floral-corner-right" viewBox="0 0 220 220">
-      <g stroke="#D97706" stroke-width="2">
-        <line x1="28" y1="0" x2="28" y2="185"/>
-        <line x1="52" y1="0" x2="52" y2="145"/>
-        <line x1="78" y1="0" x2="78" y2="105"/>
-      </g>
-      <g fill="#F59E0B">
-        <circle cx="28" cy="65" r="7"/><circle cx="28" cy="85" r="7"/><circle cx="28" cy="105" r="7"/><circle cx="28" cy="125" r="7"/><circle cx="28" cy="145" r="7"/><circle cx="28" cy="165" r="7"/>
-        <circle cx="52" cy="55" r="6"/><circle cx="52" cy="75" r="6"/><circle cx="52" cy="95" r="6"/><circle cx="52" cy="115" r="6"/><circle cx="52" cy="135" r="6"/>
-        <circle cx="78" cy="48" r="5.5"/><circle cx="78" cy="68" r="5.5"/><circle cx="78" cy="88" r="5.5"/>
-      </g>
-      <path d="M22 182 L34 182 L37 192 L19 192 Z" fill="#C8963E"/>
-      <path d="M46 142 L58 142 L61 151 L43 151 Z" fill="#C8963E"/>
-      <ellipse cx="45" cy="25" rx="22" ry="10" transform="rotate(-25 45 25)" fill="#2E5A27"/>
-      <ellipse cx="22" cy="48" rx="20" ry="9" transform="rotate(35 22 48)" fill="#3A6B32"/>
-      <circle cx="26" cy="24" r="22" fill="#991B1B"/>
-      <circle cx="26" cy="24" r="15" fill="#DC2626"/>
-      <circle cx="62" cy="18" r="18" fill="#B91C1C"/>
-      <circle cx="62" cy="18" r="11" fill="#EF4444"/>
-      <circle cx="18" cy="58" r="17" fill="#B91C1C"/>
-    </svg>
+      <svg class="floral-corner-right" viewBox="0 0 220 220">
+        <g stroke="#D97706" stroke-width="2">
+          <line x1="28" y1="0" x2="28" y2="185"/><line x1="52" y1="0" x2="52" y2="145"/><line x1="78" y1="0" x2="78" y2="105"/>
+        </g>
+        <g fill="#F59E0B">
+          <circle cx="28" cy="65" r="7"/><circle cx="28" cy="85" r="7"/><circle cx="28" cy="105" r="7"/><circle cx="28" cy="125" r="7"/><circle cx="28" cy="145" r="7"/><circle cx="28" cy="165" r="7"/>
+          <circle cx="52" cy="55" r="6"/><circle cx="52" cy="75" r="6"/><circle cx="52" cy="95" r="6"/><circle cx="52" cy="115" r="6"/><circle cx="52" cy="135" r="6"/>
+        </g>
+        <ellipse cx="45" cy="25" rx="22" ry="10" transform="rotate(-25 45 25)" fill="#2E5A27"/>
+        <circle cx="26" cy="24" r="22" fill="#991B1B"/><circle cx="26" cy="24" r="15" fill="#DC2626"/>
+        <circle cx="62" cy="18" r="18" fill="#B91C1C"/><circle cx="18" cy="58" r="17" fill="#B91C1C"/>
+      </svg>
 
-    <!-- Bottom Left & Right Rose Clusters -->
-    <svg class="floral-bottom-left" viewBox="0 0 180 140">
-      <ellipse cx="40" cy="115" rx="28" ry="12" transform="rotate(-20 40 115)" fill="#2E5A27"/>
-      <ellipse cx="75" cy="125" rx="26" ry="11" transform="rotate(15 75 125)" fill="#3A6B32"/>
-      <circle cx="25" cy="115" r="24" fill="#991B1B"/>
-      <circle cx="25" cy="115" r="16" fill="#DC2626"/>
-      <circle cx="62" cy="122" r="20" fill="#B91C1C"/>
-      <circle cx="62" cy="122" r="12" fill="#EF4444"/>
-      <circle cx="18" cy="82" r="16" fill="#D97706"/>
-      <circle cx="95" cy="128" r="14" fill="#F59E0B"/>
-    </svg>
+      <!-- Bottom Rose Clusters -->
+      <svg class="floral-bottom-left" viewBox="0 0 180 140">
+        <ellipse cx="40" cy="115" rx="28" ry="12" transform="rotate(-20 40 115)" fill="#2E5A27"/>
+        <circle cx="25" cy="115" r="24" fill="#991B1B"/><circle cx="25" cy="115" r="16" fill="#DC2626"/>
+        <circle cx="62" cy="122" r="20" fill="#B91C1C"/><circle cx="18" cy="82" r="16" fill="#D97706"/>
+      </svg>
+      <svg class="floral-bottom-right" viewBox="0 0 180 140">
+        <ellipse cx="40" cy="115" rx="28" ry="12" transform="rotate(-20 40 115)" fill="#2E5A27"/>
+        <circle cx="25" cy="115" r="24" fill="#991B1B"/><circle cx="25" cy="115" r="16" fill="#DC2626"/>
+        <circle cx="62" cy="122" r="20" fill="#B91C1C"/><circle cx="18" cy="82" r="16" fill="#D97706"/>
+      </svg>
 
-    <svg class="floral-bottom-right" viewBox="0 0 180 140">
-      <ellipse cx="40" cy="115" rx="28" ry="12" transform="rotate(-20 40 115)" fill="#2E5A27"/>
-      <ellipse cx="75" cy="125" rx="26" ry="11" transform="rotate(15 75 125)" fill="#3A6B32"/>
-      <circle cx="25" cy="115" r="24" fill="#991B1B"/>
-      <circle cx="25" cy="115" r="16" fill="#DC2626"/>
-      <circle cx="62" cy="122" r="20" fill="#B91C1C"/>
-      <circle cx="62" cy="122" r="12" fill="#EF4444"/>
-      <circle cx="18" cy="82" r="16" fill="#D97706"/>
-    </svg>
+      <div class="hero-container">
+        <div class="hero-text">
+          <div class="camera-ornament">
+            <span></span><strong style="font-size: 1.35rem;">📷</strong><span></span>
+          </div>
+          <h1 class="hero-title">Vijay Films & Co.</h1>
+          <div class="hero-subtitle">Wedding Photography & Cinematography</div>
+          <div class="wedding-ribbon">Capturing Moments, Creating Memories...</div>
 
-    <!-- Main Hero Content -->
-    <div class="hero-container">
-      <div class="hero-text">
-        <div class="camera-ornament">
-          <span></span>
-          <strong style="font-size: 1.35rem;">📷</strong>
-          <span></span>
-        </div>
-        <h1 class="hero-title">Vijay Films & Co.</h1>
-        <div class="hero-subtitle">Wedding Photography & Cinematography</div>
-        
-        <div class="wedding-ribbon">
-          Capturing Moments, Creating Memories...
+          <div class="hero-buttons">
+            <a href="#weddings" class="btn-royal-maroon">📸 Get Your Wedding Photos</a>
+            <a href="tel:+919784449680" class="btn-royal-gold">📞 Book for Shoot</a>
+          </div>
         </div>
 
-        <div class="hero-buttons">
-          <a href="#portfolio" class="btn-royal-maroon">Explore Portfolio →</a>
-          <a href="#vault" class="btn-royal-gold">🔐 Client Photo Vault</a>
+        <!-- Fixed Arch Shape Border, Photo Editable via Admin Cropper -->
+        <div class="couple-showcase">
+          <img id="heroArchImg" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85" alt="Royal Indian Wedding">
         </div>
       </div>
+    </section>
 
-      <!-- Royal Wedding Couple Frame -->
-      <div class="couple-showcase">
-        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85" alt="Royal Indian Wedding Couple">
+    <!-- About Our Work -->
+    <div class="about-strip">
+      <div class="about-card">
+        <div class="ornate-heading"><h2>About Our Work</h2></div>
+        <div class="about-grid">
+          <div class="photographer-frame">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80" alt="Vijay Photographer">
+          </div>
+          <div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+              Hum <strong>Vijay Films & Co.</strong> mein shaadi ke har khoobsurat pal ko royal aur cinematic andaaz mein kaid karte hain. Shoot booking aur pricing discussion ke liye seedha call ya WhatsApp karein.
+            </p>
+            <a href="tel:+919784449680" class="btn-royal-maroon" style="padding: 8px 18px; font-size: 0.82rem;">📞 Call Now: 9784449680</a>
+          </div>
+          <div class="services-4-grid">
+            <div class="service-pill"><div class="service-icon-circle">💍</div><p>Wedding Photography</p></div>
+            <div class="service-pill"><div class="service-icon-circle">💑</div><p>Pre-Wedding Shoot</p></div>
+            <div class="service-pill"><div class="service-icon-circle">🎥</div><p>Cinematic Videography</p></div>
+            <div class="service-pill"><div class="service-icon-circle">📸</div><p>Event Coverage</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 2. WEDDING FOLDERS PAGE (#weddings) ==================== -->
+  <section id="page-weddings" class="view-page">
+    <div class="container">
+      <div class="ornate-heading"><h2>Wedding & Event Folders</h2></div>
+      <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">
+        Apna function / shaadi ka folder chunein aur apni HD photos paayein
+      </p>
+      <div id="weddingsGrid" class="folders-grid">
+        <p style="text-align: center; grid-column: 1/-1;">Loading wedding folders...</p>
       </div>
     </div>
   </section>
 
-  <!-- About Our Work & 4 Golden Services Strip -->
-  <div class="about-strip" id="about">
-    <div class="about-card">
-      <div class="ornate-heading">
-        <h2>About Our Work</h2>
+  <!-- ==================== 3. SINGLE EVENT PAYMENT / GALLERY PAGE (#event/<id>) ==================== -->
+  <section id="page-event" class="view-page">
+    <div class="container">
+      <div style="margin-bottom: 16px;">
+        <button onclick="history.back()" class="btn-royal-gold" style="padding: 7px 16px; font-size: 0.8rem;">← Back to Folders</button>
       </div>
-      <div class="about-grid">
-        <div class="photographer-frame">
-          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80" alt="Vijay Photographer">
-        </div>
-        <div>
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
-            Hum <strong>Vijay Films & Co.</strong> mein shaadi ke har khoobsurat pal ko royal aur cinematic andaaz mein kaid karte hain. Sony Alpha, Canon R-Series aur Drone ke saath aapki yaadein hamesha ke liye khaas banti hain.
-          </p>
-          <a href="#packages" class="btn-royal-maroon" style="padding: 8px 18px; font-size: 0.82rem;">View Packages →</a>
-        </div>
-        <div class="services-4-grid">
-          <div class="service-pill">
-            <div class="service-icon-circle">💍</div>
-            <p>Wedding Photography</p>
-          </div>
-          <div class="service-pill">
-            <div class="service-icon-circle">💑</div>
-            <p>Pre-Wedding Shoot</p>
-          </div>
-          <div class="service-pill">
-            <div class="service-icon-circle">🎥</div>
-            <p>Cinematic Videography</p>
-          </div>
-          <div class="service-pill">
-            <div class="service-icon-circle">📸</div>
-            <p>Event Coverage</p>
-          </div>
-        </div>
+      <div id="eventDynamicContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. ADMIN DASHBOARD (#admin) ==================== -->
+  <section id="page-admin" class="view-page">
+    <div class="container">
+      <div class="ornate-heading"><h2>Master Admin Panel</h2></div>
+      <div id="adminAuthArea"></div>
+    </div>
+  </section>
+
+  <!-- Image Cropper Modal (Used for Hero Arch Photo & Wedding Folder Cover) -->
+  <div class="modal" id="cropModal">
+    <div class="modal-inner">
+      <h3 style="font-family: 'Cormorant Garamond', serif; color: var(--maroon); font-size: 1.5rem; margin-bottom: 8px;">Crop & Fit Photo</h3>
+      <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">Photo ko drag karein aur zoom slider se frame mein fit karein</p>
+      <canvas id="cropCanvas" width="320" height="320"></canvas>
+      <div style="margin: 12px 0;">
+        <label style="font-size: 0.8rem; font-weight: 600;">Zoom: </label>
+        <input type="range" id="cropZoom" min="0.5" max="3" step="0.05" value="1" style="width: 70%;">
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button onclick="confirmCrop()" class="btn-royal-maroon">Save Cropped Photo</button>
+        <button onclick="closeCropModal()" class="btn-royal-gold">Cancel</button>
       </div>
     </div>
   </div>
 
-  <!-- Wedding Portfolio -->
-  <section class="section-box" id="portfolio">
-    <div class="ornate-heading">
-      <h2>Royal Wedding Gallery</h2>
-    </div>
-    <div class="portfolio-grid">
-      <div class="photo-card"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Bride and Groom"></div>
-      <div class="photo-card"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Indian Bridal Shoot"></div>
-      <div class="photo-card"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Wedding Ceremony"></div>
-      <div class="photo-card"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=600&q=80" alt="Couple Portrait"></div>
-    </div>
-  </section>
-
-  <!-- Packages -->
-  <section class="section-box" id="packages">
-    <div class="ornate-heading">
-      <h2>Wedding Packages</h2>
-    </div>
-    <div class="packages-grid">
-      <div class="pkg-card">
-        <h3>Silver Shagun</h3>
-        <div class="pkg-price">₹25,000</div>
-        <ul class="pkg-list">
-          <li>✓ 1 Day Complete Wedding Shoot</li>
-          <li>✓ Traditional Photo & Full HD Video</li>
-          <li>✓ 30 Sheets Velvet Album</li>
-        </ul>
-        <a href="https://wa.me/919876543210?text=Hello%20Vijay%20Films%20%26%20Co.,%20Silver%20Shagun%20package%20ki%20jankari%20chahiye." target="_blank" class="btn-royal-maroon">Enquire Now</a>
-      </div>
-
-      <div class="pkg-card royal-featured">
-        <span style="background: var(--gold); color: var(--maroon-deep); padding: 3px 12px; border-radius: 14px; font-size: 0.72rem; font-weight: 700;">★ MOST POPULAR ★</span>
-        <h3 style="margin-top: 8px;">Maharaja Royal</h3>
-        <div class="pkg-price">₹55,000</div>
-        <ul class="pkg-list">
-          <li>✓ 2 Days (Haldi, Mehndi & Shaadi)</li>
-          <li>✓ Candid Photography + Cinematic Film</li>
-          <li>✓ 4K Drone Aerial Shoot</li>
-          <li>✓ 45 Sheets Luxury Karizma Album</li>
-        </ul>
-        <a href="https://wa.me/919876543210?text=Hello%20Vijay%20Films%20%26%20Co.,%20Maharaja%20Royal%20package%20book%20karna%20hai." target="_blank" class="btn-royal-gold">Book Royal Package</a>
-      </div>
-
-      <div class="pkg-card">
-        <h3>Pre-Wedding Special</h3>
-        <div class="pkg-price">₹18,000</div>
-        <ul class="pkg-list">
-          <li>✓ 1 Full Day Outdoor Shoot</li>
-          <li>✓ Cinematic Teaser & Reels</li>
-          <li>✓ 40 Retouched High-Res Photos</li>
-        </ul>
-        <a href="https://wa.me/919876543210?text=Hello%20Vijay%20Films%20%26%20Co.,%20Pre-Wedding%20package%20book%20karna%20hai." target="_blank" class="btn-royal-maroon">Enquire Now</a>
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="modal" id="lightboxModal" onclick="this.style.display='none'">
+    <div class="modal-inner" style="max-width: 92vw; background: #1a0608; border-color: var(--gold);" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" style="max-width: 100%; max-height: 75vh; border-radius: 10px; display: block; margin: 0 auto 12px;">
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <a id="lightboxDownload" href="#" target="_blank" download class="btn-royal-gold">⬇ Download HD</a>
+        <button onclick="document.getElementById('lightboxModal').style.display='none'" class="btn-royal-maroon">Close</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- 48-Hour Private Client Vault -->
-  <section class="section-box" id="vault">
-    <div class="vault-banner">
-      <span style="color: var(--gold-light); letter-spacing: 2px; font-size: 0.8rem;">✦ PRIVATE CLIENT GALLERY ✦</span>
-      <h2>48-Hour Photo Vault</h2>
-      <p style="font-size: 0.9rem; max-width: 500px; margin: 6px auto;">Apna secret Event Code daalein aur apni shaadi ki photos download karein. Privacy ke liye har code sirf <strong>2 din (48 ghante)</strong> tak active rehta hai.</p>
-      
-      <div class="vault-input-row">
-        <input type="text" id="accessCodeInput" class="vault-input" placeholder="ENTER CODE (WED2026)" />
-        <button onclick="unlockGallery()" class="btn-royal-gold" style="cursor: pointer;">Unlock Gallery</button>
-      </div>
-      <div id="vaultResult" class="vault-result"></div>
-    </div>
-  </section>
+  <!-- Floating WhatsApp Pop-up Button -->
+  <a href="https://wa.me/919784449680?text=Hello%20Vijay%20Films%20%26%20Co.,%20mujhe%20wedding%20shoot%20ki%20details%20chahiye." target="_blank" class="whatsapp-float">
+    💬 WhatsApp Us
+  </a>
 
-  <!-- Footer -->
   <footer>
     <p>© 2026 <strong>Vijay Films & Co.</strong> | Wedding Photography & Cinematography</p>
-    <p style="font-size: 0.75rem; margin-top: 6px; opacity: 0.7; cursor: pointer; text-decoration: underline;" onclick="openAdmin()">Photographer Admin Panel</p>
+    <p style="font-size: 0.76rem; margin-top: 4px;">Call / WhatsApp: +91 9784449680</p>
   </footer>
-
   <div class="royal-lace"></div>
 
-  <!-- Admin Modal -->
-  <div class="modal" id="adminModal">
-    <div class="modal-card">
-      <h3 style="font-family: 'Cormorant Garamond', serif; color: var(--maroon); font-size: 1.5rem; margin-bottom: 10px;">Create 48-Hr Client Code</h3>
-      <input type="password" id="adminPass" placeholder="Admin PIN (Demo: 1234)" />
-      <input type="text" id="newCode" placeholder="Event Code (e.g. ROHAN26)" />
-      <input type="text" id="coupleName" placeholder="Couple Name (e.g. Rohan & Priya)" />
-      <input type="url" id="driveLink" placeholder="Google Drive Folder Link" />
-      <div style="display: flex; gap: 10px;">
-        <button onclick="saveNewCode()" class="btn-royal-maroon" style="flex: 1; cursor: pointer;">Save Code</button>
-        <button onclick="closeAdmin()" class="btn-royal-gold" style="cursor: pointer;">Close</button>
-      </div>
-    </div>
-  </div>
+  <!-- Firebase SDK + Full App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <script>
-    const defaultVaults = {
-      "WED2026": {
-        couple: "Aarav & Ananya Royal Wedding",
-        expiresAt: Date.now() + (48 * 60 * 60 * 1000),
-        driveUrl: "https://drive.google.com/",
-        samplePhotos: [
-          "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=80",
-          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80",
-          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80"
-        ]
+    const firebaseConfig = {
+      apiKey: "AIzaSyCl8Fux9niEGlgEnNpLO74a9iFwkH-CTZ8",
+      authDomain: "vijay-films-a13bf.firebaseapp.com",
+      projectId: "vijay-films-a13bf",
+      storageBucket: "vijay-films-a13bf.firebasestorage.app",
+      messagingSenderId: "1072887726579",
+      appId: "1:1072887726579:web:0268fdf7080ef9df379286"
+    };
+
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXPFRzbTMvNbdzGWZxUaj6JyorWOyIUXrT0dZV0F6HvbK63NuWZ4Y6OAVDykaaLrmk/exec";
+    const SUPER_ADMIN_EMAIL = "harmeet785096@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let siteSettings = {
+      heroImage: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85",
+      admins: [SUPER_ADMIN_EMAIL],
+      qrCodes: [],
+      activeQrIndex: 0
+    };
+    let allEvents = [];
+    let currentLoadedPhotos = [];
+    let faceModelsLoaded = false;
+
+    // Load Global Settings (Hero Image, Admins, QRs)
+    async function loadSettings() {
+      try {
+        const snap = await getDoc(doc(db, "config", "main"));
+        if (snap.exists()) {
+          siteSettings = { ...siteSettings, ...snap.data() };
+          if (!siteSettings.admins.includes(SUPER_ADMIN_EMAIL)) {
+            siteSettings.admins.unshift(SUPER_ADMIN_EMAIL);
+          }
+          if (siteSettings.heroImage) {
+            document.getElementById("heroArchImg").src = siteSettings.heroImage;
+          }
+        } else {
+          await setDoc(doc(db, "config", "main"), siteSettings);
+        }
+      } catch (e) { console.error("Settings load err:", e); }
+    }
+
+    // Load Wedding Folders
+    async function loadEvents() {
+      try {
+        const snap = await getDocs(collection(db, "events"));
+        allEvents = [];
+        snap.forEach(d => allEvents.push({ id: d.id, ...d.data() }));
+        renderWeddingsList();
+      } catch (e) { console.error("Events load err:", e); }
+    }
+
+    // Auto-Delete Payment Requests Older Than 48 Hours (2 Days)
+    async function cleanupOldRequests() {
+      try {
+        const snap = await getDocs(collection(db, "requests"));
+        const twoDaysMs = 48 * 60 * 60 * 1000;
+        const now = Date.now();
+        snap.forEach(async (d) => {
+          const data = d.data();
+          if (data.createdAt && (now - data.createdAt > twoDaysMs)) {
+            await deleteDoc(doc(db, "requests", d.id));
+          }
+        });
+      } catch (e) { console.error("Cleanup err:", e); }
+    }
+
+    // ==================== HASH ROUTING (NO REFRESH ON BACK) ====================
+    function handleRoute() {
+      const hash = window.location.hash || "#home";
+      document.querySelectorAll(".view-page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+
+      if (hash.startsWith("#event/")) {
+        const eventId = hash.replace("#event/", "");
+        document.getElementById("page-event").classList.add("active");
+        document.getElementById("nav-weddings").classList.add("active");
+        renderEventDetail(eventId);
+      } else if (hash === "#weddings") {
+        document.getElementById("page-weddings").classList.add("active");
+        document.getElementById("nav-weddings").classList.add("active");
+        renderWeddingsList();
+      } else if (hash === "#admin") {
+        document.getElementById("page-admin").classList.add("active");
+        document.getElementById("nav-admin").classList.add("active");
+        renderAdminPanel();
+      } else {
+        document.getElementById("page-home").classList.add("active");
+        document.getElementById("nav-home").classList.add("active");
+      }
+    }
+    window.addEventListener("hashchange", handleRoute);
+
+    // Auth Listener
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      await loadSettings();
+      await loadEvents();
+      handleRoute();
+      if (user && isAdmin(user.email)) {
+        cleanupOldRequests();
+      }
+    });
+
+    function isAdmin(email) {
+      if (!email) return false;
+      return email.toLowerCase() === SUPER_ADMIN_EMAIL || (siteSettings.admins || []).map(e => e.toLowerCase()).includes(email.toLowerCase());
+    }
+
+    window.googleLogin = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        alert("Login Error: " + e.message);
       }
     };
 
-    function getVaultData() {
-      const saved = JSON.parse(localStorage.getItem("vijay_vaults") || "{}");
-      return { ...defaultVaults, ...saved };
+    window.googleLogout = async () => {
+      await signOut(auth);
+      handleRoute();
+    };
+
+    // ==================== RENDER WEDDING FOLDERS ====================
+    function renderWeddingsList() {
+      const grid = document.getElementById("weddingsGrid");
+      if (!allEvents.length) {
+        grid.innerHTML = `<p style="text-align:center; grid-column:1/-1; color:var(--text-muted);">Abhi koi wedding folder upload nahi hua hai.</p>`;
+        return;
+      }
+      grid.innerHTML = allEvents.map(ev => `
+        <div class="album-folder" onclick="location.hash='#event/${ev.id}'">
+          <div class="album-folder-tab">
+            <span>📁 WEDDING ALBUM</span>
+            <span>${ev.accessHours || 48} HRS ACCESS</span>
+          </div>
+          <img src="${ev.coverImage || 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80'}" alt="${ev.title}">
+          <div class="album-folder-info">
+            <h3>${ev.title}</h3>
+            <p>📅 ${ev.date || 'Wedding Event'}</p>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function unlockGallery() {
-      const code = document.getElementById("accessCodeInput").value.trim().toUpperCase();
-      const resultBox = document.getElementById("vaultResult");
-      const vaults = getVaultData();
-      resultBox.style.display = "block";
-
-      if (!code || !vaults[code]) {
-        resultBox.innerHTML = `<p style="color: #FFD1D1;">❌ Galat Code! Kripya sahi Event Code daalein.</p>`;
+    // ==================== RENDER EVENT PAGE (PAYMENT OR HD GALLERY) ====================
+    async function renderEventDetail(eventId) {
+      const box = document.getElementById("eventDynamicContainer");
+      const ev = allEvents.find(x => x.id === eventId);
+      if (!ev) {
+        box.innerHTML = `<div class="payment-card"><h3>Folder Not Found</h3></div>`;
         return;
       }
 
-      const event = vaults[code];
-      const remainingMs = event.expiresAt - Date.now();
-
-      if (remainingMs <= 0) {
-        resultBox.innerHTML = `<h3 style="color: #FFD1D1;">🔒 Link Expired</h3><p style="font-size: 0.85rem;">48-ghante ka samay khatam ho chuka hai.</p>`;
+      if (!currentUser) {
+        box.innerHTML = `
+          <div class="payment-card">
+            <h2 style="font-family:'Cormorant Garamond',serif; color:var(--maroon); font-size:2rem;">${ev.title}</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:10px 0 20px;">
+              Photos access karne ke liye pehle apni <strong>Google Email ID</strong> se sign in karein. Aapka access aapki Email ID par hi active hoga.
+            </p>
+            <button onclick="googleLogin()" class="btn-royal-maroon">🔐 Continue with Google</button>
+          </div>
+        `;
         return;
       }
 
-      const hoursLeft = Math.ceil(remainingMs / (1000 * 60 * 60));
-      let photosHTML = event.samplePhotos
-        ? `<div class="client-preview-grid">${event.samplePhotos.map(u => `<img src="${u}">`).join("")}</div>`
-        : "";
+      box.innerHTML = `<div class="payment-card"><p>Checking access for <strong>${currentUser.email}</strong>...</p></div>`;
 
-      resultBox.innerHTML = `
-        <p style="color: var(--gold-light); font-size: 0.82rem;">⏳ Active for ~${hoursLeft} Hours</p>
-        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin: 4px 0 12px;">${event.couple}</h3>
-        <a href="${event.driveUrl}" target="_blank" class="btn-royal-gold">Download All HD Photos</a>
-        ${photosHTML}
+      // Check User Access in Firestore
+      const accessId = `${eventId}_${currentUser.email.toLowerCase()}`;
+      const accessSnap = await getDoc(doc(db, "access", accessId));
+
+      if (accessSnap.exists()) {
+        const acc = accessSnap.data();
+        if (acc.expiresAt > Date.now()) {
+          const hrsLeft = Math.ceil((acc.expiresAt - Date.now()) / (1000 * 60 * 60));
+          renderApprovedGallery(ev, hrsLeft);
+          return;
+        }
+      }
+
+      // Check if user already has a Pending / Declined request
+      const reqSnap = await getDocs(collection(db, "requests"));
+      let myReq = null;
+      reqSnap.forEach(d => {
+        const r = d.data();
+        if (r.eventId === eventId && r.email.toLowerCase() === currentUser.email.toLowerCase()) {
+          myReq = { id: d.id, ...r };
+        }
+      });
+
+      const activeQr = (siteSettings.qrCodes && siteSettings.qrCodes[siteSettings.activeQrIndex]) || null;
+
+      let statusBanner = "";
+      if (myReq && myReq.status === "pending") {
+        statusBanner = `
+          <div style="background:#FEF3C7; border:1.5px solid #D97706; padding:12px; border-radius:12px; margin-bottom:16px;">
+            <strong style="color:#92400E;">⏳ Payment Verification Pending!</strong>
+            <p style="font-size:0.8rem; color:#78350F; margin-top:4px;">Admin approve karte hi aapki photos khul jayengi.</p>
+            <button onclick="location.reload()" class="btn-royal-gold" style="margin-top:8px; padding:6px 14px; font-size:0.78rem;">🔄 Refresh Status</button>
+          </div>
+        `;
+      } else if (myReq && myReq.status === "declined") {
+        statusBanner = `
+          <div style="background:#FEE2E2; border:1.5px solid #DC2626; padding:12px; border-radius:12px; margin-bottom:16px;">
+            <strong style="color:#991B1B;">❌ Pichhli Payment Request Decline Hui Hai</strong>
+            <p style="font-size:0.8rem; color:#7F1D1D;">Kripya sahi UTR number ya clear payment screenshot dobara submit karein.</p>
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="payment-card">
+          <span style="font-size:0.75rem; background:var(--maroon); color:#FFE6A3; padding:4px 12px; border-radius:20px;">Logged in: ${currentUser.email}</span>
+          <h2 style="font-family:'Cormorant Garamond',serif; color:var(--maroon-deep); font-size:2.1rem; margin-top:10px;">${ev.title}</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Unlock all HD wedding photos for <strong>${ev.accessHours || 48} Hours</strong></p>
+
+          ${statusBanner}
+
+          <div class="qr-box">
+            ${activeQr
+              ? `<p style="font-weight:700; color:var(--maroon); margin-bottom:6px;">Pay ${activeQr.label}</p><img src="${activeQr.image}" alt="UPI QR">`
+              : `<p style="font-size:0.85rem; color:var(--maroon);">UPI QR Code Admin dwara set kiya ja raha hai. Kripya WhatsApp par sampark karein.</p>`
+            }
+          </div>
+
+          <div class="form-group">
+            <label>Option 1: Enter 12-Digit UPI UTR / Ref Number</label>
+            <input type="text" id="payUtr" class="form-control" placeholder="e.g. 435612987451">
+          </div>
+
+          <div style="text-align:center; font-size:0.8rem; font-weight:700; color:var(--gold-dark); margin:8px 0;">— OR (Dono mein se koi ek) —</div>
+
+          <div class="form-group">
+            <label>Option 2: Upload Payment Screenshot</label>
+            <input type="file" id="payScreenshot" accept="image/*" class="form-control">
+          </div>
+
+          <button onclick="submitPaymentProof('${ev.id}', '${ev.title.replace(/'/g, "")}', ${ev.accessHours || 48})" class="btn-royal-maroon" style="width:100%;">
+            ✅ Submit for Instant Approval
+          </button>
+        </div>
       `;
     }
 
-    function openAdmin() { document.getElementById("adminModal").style.display = "flex"; }
-    function closeAdmin() { document.getElementById("adminModal").style.display = "none"; }
-
-    function saveNewCode() {
-      if (document.getElementById("adminPass").value !== "1234") return alert("Galat PIN!");
-      const code = document.getElementById("newCode").value.trim().toUpperCase();
-      const couple = document.getElementById("coupleName").value.trim();
-      const driveUrl = document.getElementById("driveLink").value.trim();
-      if (!code || !couple || !driveUrl) return alert("Saari details bharein!");
-
-      const saved = JSON.parse(localStorage.getItem("vijay_vaults") || "{}");
-      saved[code] = { couple, expiresAt: Date.now() + (48 * 60 * 60 * 1000), driveUrl };
-      localStorage.setItem("vijay_vaults", JSON.stringify(saved));
-      alert(`Code "${code}" 48 ghante ke liye ban gaya!`);
-      closeAdmin();
+    // Compress Image to Base64 (~90KB so it fits inside Firestore easily)
+    function compressImageToBase64(file, maxWidth = 650, quality = 0.65) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
+
+    window.submitPaymentProof = async (eventId, eventTitle, accessHours) => {
+      const utr = document.getElementById("payUtr").value.trim();
+      const fileInput = document.getElementById("payScreenshot");
+      const file = fileInput.files[0];
+
+      if (!utr && !file) {
+        alert("Kripya UTR number dalein ya Payment Screenshot upload karein!");
+        return;
+      }
+
+      let screenshotData = "";
+      if (file) {
+        screenshotData = await compressImageToBase64(file, 600, 0.6);
+      }
+
+      await addDoc(collection(db, "requests"), {
+        eventId,
+        eventTitle,
+        accessHours,
+        email: currentUser.email.toLowerCase(),
+        userName: currentUser.displayName || "Guest",
+        utr: utr || "Screenshot Attached",
+        screenshot: screenshotData,
+        status: "pending",
+        createdAt: Date.now()
+      });
+
+      alert("Request submit ho gayi hai! Admin approve karte hi aapki gallery khul jayegi.");
+      renderEventDetail(eventId);
+    };
+
+    // ==================== APPROVED GALLERY + GOOGLE DRIVE AUTO FETCH + AI FACE SEARCH ====================
+    async function renderApprovedGallery(ev, hrsLeft) {
+      const box = document.getElementById("eventDynamicContainer");
+      box.innerHTML = `
+        <div class="gallery-toolbar">
+          <div>
+            <span style="font-size:0.75rem; color:var(--gold-light);">✅ APPROVED • ${hrsLeft} HOURS LEFT</span>
+            <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem;">${ev.title}</h2>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label class="btn-royal-gold" style="cursor:pointer;">
+              🔍 Find My Photos (Selfie)
+              <input type="file" id="selfieInput" accept="image/*" capture="user" style="display:none;" onchange="runFaceSearch(this)">
+            </label>
+            <button onclick="displayPhotosGrid(currentLoadedPhotos)" class="btn-royal-maroon" style="padding:9px 14px; font-size:0.78rem;">Show All</button>
+          </div>
+        </div>
+        <div id="faceSearchStatus" style="display:none; background:#FFFDF8; border:1.5px solid var(--gold); padding:10px 14px; border-radius:12px; margin-bottom:14px; font-size:0.84rem; font-weight:600; color:var(--maroon);"></div>
+        <div id="hdGalleryGrid" class="hd-photo-grid">
+          <p style="grid-column:1/-1; text-align:center; padding:30px;">⏳ Loading HD wedding photos from studio cloud...</p>
+        </div>
+      `;
+
+      // Extract Folder ID from link or raw ID
+      let folderId = ev.driveFolderId || "";
+      const match = folderId.match(/folders\/([a-zA-Z0-9_-]+)/);
+      if (match) folderId = match[1];
+
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?folderId=${encodeURIComponent(folderId)}`);
+        const photos = await res.json();
+        currentLoadedPhotos = photos;
+        displayPhotosGrid(photos);
+      } catch (e) {
+        document.getElementById("hdGalleryGrid").innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#B91C1C;">Photos load karne mein dikkat aayi. Check karein ki Drive folder 'Anyone with link' par share hai.</p>`;
+      }
+    }
+
+    window.displayPhotosGrid = (photos) => {
+      const grid = document.getElementById("hdGalleryGrid");
+      if (!photos || !photos.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center;">Is folder mein abhi koi photo nahi hai.</p>`;
+        return;
+      }
+      grid.innerHTML = photos.map(p => `
+        <div class="hd-item">
+          <img src="${p.thumb}" loading="lazy" crossorigin="anonymous" onclick="openLightbox('${p.hd}')">
+          <a href="${p.hd}" target="_blank" download="${p.name}" class="hd-dl-btn">⬇ HD</a>
+        </div>
+      `).join("");
+    };
+
+    window.openLightbox = (hdUrl) => {
+      document.getElementById("lightboxImg").src = hdUrl;
+      document.getElementById("lightboxDownload").href = hdUrl;
+      document.getElementById("lightboxModal").style.display = "flex";
+    };
+
+    // Free Client-Side AI Face Search
+    window.runFaceSearch = async (input) => {
+      const file = input.files[0];
+      if (!file || !currentLoadedPhotos.length) return;
+      const statusEl = document.getElementById("faceSearchStatus");
+      statusEl.style.display = "block";
+      statusEl.innerText = "🤖 AI Face Scanner load ho raha hai (pehli baar 5-10 sec lag sakte hain)...";
+
+      try {
+        if (!faceModelsLoaded) {
+          const MODEL_URL = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/";
+          await Promise.all([
+            faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL),
+            faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+            faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+          ]);
+          faceModelsLoaded = true;
+        }
+
+        const selfieImg = await faceapi.bufferToImage(file);
+        const selfieDet = await faceapi.detectSingleFace(selfieImg).withFaceLandmarks().withFaceDescriptor();
+        if (!selfieDet) {
+          statusEl.innerText = "❌ Selfie mein chehra saaf nahi dikha. Kripya ek clear selfie upload karein.";
+          return;
+        }
+
+        const matcher = new faceapi.FaceMatcher(selfieDet, 0.55);
+        const matched = [];
+        const total = currentLoadedPhotos.length;
+
+        for (let i = 0; i < total; i++) {
+          statusEl.innerText = `🔍 Scanning ${i + 1} / ${total} photos... (Found: ${matched.length})`;
+          try {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.src = currentLoadedPhotos[i].thumb;
+            await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+            const detections = await faceapi.detectAllFaces(img).withFaceLandmarks().withFaceDescriptors();
+            if (detections.some(d => matcher.findBestMatch(d.descriptor).label !== "unknown")) {
+              matched.push(currentLoadedPhotos[i]);
+              displayPhotosGrid(matched);
+            }
+          } catch (_) {}
+        }
+
+        statusEl.innerText = `✅ Face Search Complete! Aapki ${matched.length} photos mili hain.`;
+        if (matched.length) displayPhotosGrid(matched);
+      } catch (err) {
+        statusEl.innerText = "⚠️ Face Search error: " + err.message;
+      }
+    };
+
+    // ==================== ADMIN PANEL (#admin) ====================
+    async function renderAdminPanel() {
+      const area = document.getElementById("adminAuthArea");
+      if (!currentUser) {
+        area.innerHTML = `
+          <div class="payment-card">
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--maroon);">Admin Google Sign-In</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin:10px 0 18px;">Sirf authorized Admin Gmail ID se hi yeh panel khulega.</p>
+            <button onclick="googleLogin()" class="btn-royal-maroon">🔐 Sign in with Google</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!isAdmin(currentUser.email)) {
+        area.innerHTML = `
+          <div class="payment-card">
+            <h3 style="color:#B91C1C;">⛔ Access Denied</h3>
+            <p style="font-size:0.85rem; margin:10px 0;"><strong>${currentUser.email}</strong> ko Admin access nahi hai.</p>
+            <button onclick="googleLogout()" class="btn-royal-gold">Logout</button>
+          </div>
+        `;
+        return;
+      }
+
+      area.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <span style="font-size:0.82rem; font-weight:600; color:var(--maroon);">👑 Admin: ${currentUser.email}</span>
+          <button onclick="googleLogout()" class="btn-royal-gold" style="padding:6px 14px; font-size:0.78rem;">Logout</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" onclick="switchAdminTab('tab-requests', this)">💳 Payment Requests</button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('tab-folders', this)">📁 Wedding Folders</button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('tab-qrs', this)">📲 Manage QRs</button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('tab-design', this)">🖼️ Hero Photo & Admins</button>
+        </div>
+
+        <div id="tab-requests" class="admin-panel-box">Loading requests...</div>
+        <div id="tab-folders" class="admin-panel-box" style="display:none;"></div>
+        <div id="tab-qrs" class="admin-panel-box" style="display:none;"></div>
+        <div id="tab-design" class="admin-panel-box" style="display:none;"></div>
+      `;
+
+      loadAdminRequests();
+      renderAdminFoldersTab();
+      renderAdminQrTab();
+      renderAdminDesignTab();
+    }
+
+    window.switchAdminTab = (tabId, btn) => {
+      document.querySelectorAll(".admin-panel-box").forEach(b => b.style.display = "none");
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).style.display = "block";
+      btn.classList.add("active");
+    };
+
+    // 1. Admin Requests Tab (Accept / Decline + Custom Hours + 48-hr Auto Delete)
+    async function loadAdminRequests() {
+      const box = document.getElementById("tab-requests");
+      const snap = await getDocs(collection(db, "requests"));
+      const list = [];
+      snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+      list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (!list.length) {
+        box.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Abhi koi payment request nahi aayi hai. (48 ghante purani history apne aap delete hoti rehti hai)</p>`;
+        return;
+      }
+
+      box.innerHTML = `<h3 style="margin-bottom:12px; color:var(--maroon);">Live Payment Approvals (Auto-Deletes in 48 Hrs)</h3>` +
+        list.map(r => `
+          <div class="req-card">
+            <div style="flex:1; min-width:220px;">
+              <div style="margin-bottom:4px;">
+                ${r.status === 'approved' ? '<span class="badge-approved">Approved ✅</span>' : r.status === 'declined' ? '<span class="badge-declined">Declined ❌</span>' : '<span class="badge-pending">Pending ⏳</span>'}
+                <strong style="margin-left:6px; color:var(--maroon-deep);">${r.eventTitle}</strong>
+              </div>
+              <p style="font-size:0.82rem;"><strong>Email:</strong> ${r.email}</p>
+              <p style="font-size:0.82rem;"><strong>UTR / Ref:</strong> ${r.utr}</p>
+              <div style="margin-top:6px;">
+                <label style="font-size:0.76rem; font-weight:600;">Access Hours: </label>
+                <input type="number" id="hrs_${r.id}" value="${r.accessHours || 48}" style="width:65px; padding:3px 6px; border:1px solid var(--gold); border-radius:6px;">
+              </div>
+            </div>
+            ${r.screenshot ? `<img src="${r.screenshot}" onclick="openLightbox('${r.screenshot}')" style="width:75px; height:95px; object-fit:cover; border-radius:8px; border:1.5px solid var(--gold); cursor:pointer;" title="Click to view screenshot">` : ''}
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button onclick="approveRequest('${r.id}', '${r.eventId}', '${r.email}')" class="btn-royal-maroon" style="padding:7px 14px; font-size:0.78rem;">✅ Accept</button>
+              <button onclick="declineRequest('${r.id}')" class="btn-royal-gold" style="padding:7px 14px; font-size:0.78rem;">❌ Decline</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    window.approveRequest = async (reqId, eventId, email) => {
+      const hours = parseFloat(document.getElementById(`hrs_${reqId}`).value) || 48;
+      const accessId = `${eventId}_${email.toLowerCase()}`;
+      await setDoc(doc(db, "access", accessId), {
+        eventId,
+        email: email.toLowerCase(),
+        expiresAt: Date.now() + (hours * 60 * 60 * 1000)
+      });
+      await updateDoc(doc(db, "requests", reqId), { status: "approved", accessHours: hours });
+      loadAdminRequests();
+    };
+
+    window.declineRequest = async (reqId) => {
+      await updateDoc(doc(db, "requests", reqId), { status: "declined" });
+      loadAdminRequests();
+    };
+
+    // 2. Admin Wedding Folders Tab
+    function renderAdminFoldersTab() {
+      const box = document.getElementById("tab-folders");
+      box.innerHTML = `
+        <h3 style="color:var(--maroon); margin-bottom:12px;">Create New Wedding / Event Folder</h3>
+        <div class="form-group"><label>Couple / Function Name</label><input type="text" id="evTitle" class="form-control" placeholder="e.g. Rohan & Priya Wedding"></div>
+        <div class="form-group"><label>Wedding Date</label><input type="text" id="evDate" class="form-control" placeholder="e.g. 24 Dec 2026"></div>
+        <div class="form-group"><label>Google Drive Folder Link or Folder ID</label><input type="text" id="evDrive" class="form-control" placeholder="Paste Google Drive folder link"></div>
+        <div class="form-group"><label>Default Access Duration (in Hours)</label><input type="number" id="evHours" class="form-control" value="48"></div>
+        <div class="form-group">
+          <label>Folder Cover Photo (Couple / Banner)</label>
+          <input type="file" id="evCoverFile" accept="image/*" class="form-control" onchange="openCropperFor(this, 'folder')">
+          <img id="folderCoverPreview" style="display:none; width:140px; height:110px; object-fit:cover; border-radius:10px; margin-top:8px; border:2px solid var(--gold);">
+        </div>
+        <button onclick="createWeddingFolder()" class="btn-royal-maroon">➕ Publish Wedding Folder</button>
+
+        <hr style="margin:22px 0; border-color:var(--gold);">
+        <h3 style="color:var(--maroon); margin-bottom:10px;">Existing Folders (Edit Hours / Delete)</h3>
+        ${allEvents.map(ev => `
+          <div class="req-card">
+            <div>
+              <strong>${ev.title}</strong> <span style="font-size:0.78rem;">(${ev.date})</span><br>
+              <label style="font-size:0.75rem;">Hours: </label>
+              <input type="number" id="editHrs_${ev.id}" value="${ev.accessHours || 48}" style="width:60px; padding:2px 5px; border:1px solid var(--gold); border-radius:5px;">
+              <button onclick="updateFolderHours('${ev.id}')" style="padding:3px 8px; font-size:0.74rem; background:var(--maroon); color:#fff; border:none; border-radius:5px; cursor:pointer;">Update</button>
+            </div>
+            <button onclick="deleteFolder('${ev.id}')" style="background:#B91C1C; color:#fff; border:none; padding:6px 12px; border-radius:8px; cursor:pointer; font-size:0.78rem;">Delete</button>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    let croppedFolderCover = "";
+    window.createWeddingFolder = async () => {
+      const title = document.getElementById("evTitle").value.trim();
+      const date = document.getElementById("evDate").value.trim();
+      const driveFolderId = document.getElementById("evDrive").value.trim();
+      const accessHours = parseFloat(document.getElementById("evHours").value) || 48;
+      if (!title || !driveFolderId) return alert("Naam aur Google Drive folder link zaroori hai!");
+
+      await addDoc(collection(db, "events"), {
+        title, date, driveFolderId, accessHours,
+        coverImage: croppedFolderCover || "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
+        createdAt: Date.now()
+      });
+      croppedFolderCover = "";
+      await loadEvents();
+      renderAdminFoldersTab();
+      alert("Wedding Folder live ho gaya!");
+    };
+
+    window.updateFolderHours = async (id) => {
+      const hrs = parseFloat(document.getElementById(`editHrs_${id}`).value) || 48;
+      await updateDoc(doc(db, "events", id), { accessHours: hrs });
+      await loadEvents();
+      alert("Access hours updated!");
+    };
+
+    window.deleteFolder = async (id) => {
+      if (!confirm("Kya aap is folder ko delete karna chahte hain?")) return;
+      await deleteDoc(doc(db, "events", id));
+      await loadEvents();
+      renderAdminFoldersTab();
+    };
+
+    // 3. Multi-QR Switcher Tab
+    function renderAdminQrTab() {
+      const box = document.getElementById("tab-qrs");
+      const qrs = siteSettings.qrCodes || [];
+      box.innerHTML = `
+        <h3 style="color:var(--maroon); margin-bottom:10px;">Upload & Switch Payment QR Codes (₹50 / ₹100 / Custom)</h3>
+        <div class="form-group"><label>Amount / Label (e.g. ₹50 Guest Pass)</label><input type="text" id="qrLabel" class="form-control" placeholder="e.g. ₹50 Wedding Photo Pass"></div>
+        <div class="form-group"><label>Select QR Code Image</label><input type="file" id="qrFile" accept="image/*" class="form-control"></div>
+        <button onclick="addNewQr()" class="btn-royal-maroon">➕ Save QR Code</button>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:12px; margin-top:20px;">
+          ${qrs.map((q, idx) => `
+            <div style="border:2px solid ${idx === siteSettings.activeQrIndex ? '#15803D' : 'var(--gold)'}; border-radius:12px; padding:10px; text-align:center; background:#fff;">
+              <img src="${q.image}" style="width:100%; height:140px; object-fit:contain;">
+              <p style="font-size:0.8rem; font-weight:700; margin:6px 0;">${q.label}</p>
+              ${idx === siteSettings.activeQrIndex
+                ? `<span class="badge-approved">Active QR</span>`
+                : `<button onclick="setActiveQr(${idx})" class="btn-royal-gold" style="padding:5px 10px; font-size:0.74rem;">Set Active</button>`
+              }
+              <button onclick="deleteQr(${idx})" style="display:block; margin:6px auto 0; background:none; border:none; color:#B91C1C; font-size:0.74rem; cursor:pointer;">Remove</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    window.addNewQr = async () => {
+      const label = document.getElementById("qrLabel").value.trim() || "₹50 Payment";
+      const file = document.getElementById("qrFile").files[0];
+      if (!file) return alert("QR image select karein!");
+      const imgData = await compressImageToBase64(file, 450, 0.8);
+      siteSettings.qrCodes = siteSettings.qrCodes || [];
+      siteSettings.qrCodes.push({ label, image: imgData });
+      await setDoc(doc(db, "config", "main"), siteSettings);
+      renderAdminQrTab();
+    };
+
+    window.setActiveQr = async (idx) => {
+      siteSettings.activeQrIndex = idx;
+      await setDoc(doc(db, "config", "main"), siteSettings);
+      renderAdminQrTab();
+    };
+
+    window.deleteQr = async (idx) => {
+      siteSettings.qrCodes.splice(idx, 1);
+      siteSettings.activeQrIndex = 0;
+      await setDoc(doc(db, "config", "main"), siteSettings);
+      renderAdminQrTab();
+    };
+
+    // 4. Hero Arch Photo Cropper + Multi-Admin Manager Tab
+    function renderAdminDesignTab() {
+      const box = document.getElementById("tab-design");
+      box.innerHTML = `
+        <h3 style="color:var(--maroon); margin-bottom:8px;">Change Front Page Arch Photo (Same Royal Border)</h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Nayi photo select karke crop karein — golden arch border bilkul wahi rahega.</p>
+        <input type="file" accept="image/*" class="form-control" onchange="openCropperFor(this, 'hero')">
+
+        <hr style="margin:22px 0; border-color:var(--gold);">
+        <h3 style="color:var(--maroon); margin-bottom:8px;">Manage Admin Gmail IDs</h3>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Super Admin (${SUPER_ADMIN_EMAIL}) permanent rahegi. Naye photographer ki Gmail yahan jodein:</p>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <input type="email" id="newAdminEmail" class="form-control" placeholder="photographer@gmail.com">
+          <button onclick="addAdminEmail()" class="btn-royal-maroon">Add</button>
+        </div>
+        <div>
+          ${(siteSettings.admins || []).map(em => `
+            <div class="req-card" style="padding:8px 12px;">
+              <span style="font-size:0.84rem; font-weight:600;">${em}</span>
+              ${em.toLowerCase() === SUPER_ADMIN_EMAIL
+                ? `<span class="badge-approved">Super Admin</span>`
+                : `<button onclick="removeAdminEmail('${em}')" style="background:#B91C1C; color:#fff; border:none; padding:4px 10px; border-radius:6px; font-size:0.75rem; cursor:pointer;">Remove</button>`
+              }
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    window.addAdminEmail = async () => {
+      const em = document.getElementById("newAdminEmail").value.trim().toLowerCase();
+      if (!em || !em.includes("@")) return alert("Sahi Gmail ID dalein!");
+      if (!siteSettings.admins.includes(em)) {
+        siteSettings.admins.push(em);
+        await setDoc(doc(db, "config", "main"), siteSettings);
+      }
+      renderAdminDesignTab();
+    };
+
+    window.removeAdminEmail = async (em) => {
+      siteSettings.admins = siteSettings.admins.filter(x => x !== em);
+      await setDoc(doc(db, "config", "main"), siteSettings);
+      renderAdminDesignTab();
+    };
+
+    // ==================== INTERACTIVE CANVAS CROPPER ====================
+    let cropTarget = "hero";
+    let cropImg = new Image();
+    let cropScale = 1, cropX = 0, cropY = 0, isDragging = false, startX = 0, startY = 0;
+
+    window.openCropperFor = (input, target) => {
+      const file = input.files[0];
+      if (!file) return;
+      cropTarget = target;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        cropImg = new Image();
+        cropImg.onload = () => {
+          cropScale = Math.max(320 / cropImg.width, 320 / cropImg.height);
+          document.getElementById("cropZoom").value = cropScale;
+          cropX = (320 - cropImg.width * cropScale) / 2;
+          cropY = (320 - cropImg.height * cropScale) / 2;
+          drawCropCanvas();
+          document.getElementById("cropModal").style.display = "flex";
+        };
+        cropImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function drawCropCanvas() {
+      const canvas = document.getElementById("cropCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, 320, 320);
+      ctx.drawImage(cropImg, cropX, cropY, cropImg.width * cropScale, cropImg.height * cropScale);
+    }
+
+    const canvasEl = document.getElementById("cropCanvas");
+    document.getElementById("cropZoom").addEventListener("input", (e) => {
+      cropScale = parseFloat(e.target.value);
+      drawCropCanvas();
+    });
+    canvasEl.addEventListener("pointerdown", (e) => { isDragging = true; startX = e.clientX - cropX; startY = e.clientY - cropY; });
+    canvasEl.addEventListener("pointermove", (e) => { if (!isDragging) return; cropX = e.clientX - startX; cropY = e.clientY - startY; drawCropCanvas(); });
+    window.addEventListener("pointerup", () => { isDragging = false; });
+
+    window.confirmCrop = async () => {
+      const dataUrl = canvasEl.toDataURL("image/jpeg", 0.82);
+      if (cropTarget === "hero") {
+        siteSettings.heroImage = dataUrl;
+        document.getElementById("heroArchImg").src = dataUrl;
+        await setDoc(doc(db, "config", "main"), siteSettings);
+        alert("Front page photo update ho gayi!");
+      } else {
+        croppedFolderCover = dataUrl;
+        const prev = document.getElementById("folderCoverPreview");
+        prev.src = dataUrl;
+        prev.style.display = "block";
+      }
+      closeCropModal();
+    };
+
+    window.closeCropModal = () => { document.getElementById("cropModal").style.display = "none"; };
   </script>
 </body>
 </html>
