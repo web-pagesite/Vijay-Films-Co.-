@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijay Films & Co. | Wedding Photography & Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFDF9;
+      --maroon: #4A151B;
+      --maroon-dark: #330D11;
+      --gold: #C5A059;
+      --text-dark: #2C1E16;
+      --text-muted: #6E5D53;
+      --border-soft: rgba(197, 160, 89, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Decorative Top Border */
+    .top-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon));
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--maroon);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--maroon);
+    }
+
+    .nav-vault-btn {
+      background: var(--maroon);
+      color: #fff !important;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    /* Hero Section (Shahi Wedding Card Vibe) */
+    .hero {
+      padding: 55px 20px 65px;
+      text-align: center;
+      background: radial-gradient(circle at top, #FFFDF9 0%, #F4ECE1 100%);
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+    }
+
+    .wedding-crest {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: 2.9rem;
+      color: var(--maroon);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--maroon);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--maroon);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--maroon-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--maroon);
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(197, 160, 89, 0.12);
+    }
+
+    /* Section General */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 55px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title span {
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--maroon);
+      margin-top: 4px;
+    }
+
+    /* About & Gear Card */
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(74, 21, 27, 0.04);
+    }
+
+    .photographer-photo {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+    }
+
+    .gear-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .gear-tag {
+      background: #F5EDE2;
+      color: var(--maroon);
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Portfolio Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      transition: transform 0.3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Packages Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .pkg-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 26px;
+      text-align: center;
+      position: relative;
+    }
+
+    .pkg-card.featured {
+      border: 2px solid var(--gold);
+      background: #FFFBF2;
+    }
+
+    .pkg-card h3 {
+      font-size: 1.6rem;
+      color: var(--maroon);
+    }
+
+    .pkg-price {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin: 10px 0 16px;
+    }
+
+    .pkg-list {
+      list-style: none;
+      text-align: left;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .pkg-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(197, 160, 89, 0.25);
+    }
+
+    /* Private Client Gallery Vault */
+    .vault-section {
+      background: var(--maroon);
+      color: #FAF6F0;
+      border-radius: 20px;
+      padding: 40px 24px;
+      text-align: center;
+      margin: 20px auto 50px;
+      max-width: 960px;
+      border: 2px solid var(--gold);
+    }
+
+    .vault-section h2 {
+      color: #fff;
+      font-size: 2.2rem;
+    }
+
+    .vault-section p {
+      color: #E6D8C8;
+      font-size: 0.9rem;
+      max-width: 480px;
+      margin: 8px auto 22px;
+    }
+
+    .code-form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .code-input {
+      padding: 12px 18px;
+      border-radius: 30px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.95rem;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      outline: none;
+      width: 230px;
+    }
+
+    .code-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 1px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--maroon-dark);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .vault-result {
+      margin-top: 22px;
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+    }
+
+    .timer-badge {
+      display: inline-block;
+      background: rgba(197, 160, 89, 0.25);
+      color: #FFE5A8;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    .client-photos-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .client-photos-preview img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Footer & Hidden Admin Trigger */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .admin-trigger {
+      margin-top: 8px;
+      display: inline-block;
+      color: var(--text-muted);
+      opacity: 0.5;
+      cursor: pointer;
+      font-size: 0.75rem;
+      text-decoration: underline;
+    }
+
+    /* Simple Admin Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--bg-cream);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .modal-box h3 {
+      color: var(--maroon);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    @media (max-width: 700px) {
+      .about-box { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.3rem; }
+      nav a:not(.nav-vault-btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand">Vijay Films <span>& Co.</span></a>
+    <nav>
+      <a href="#about">About & Gear</a>
+      <a href="#work">Portfolio</a>
+      <a href="#packages">Packages</a>
+      <a href="#vault" class="nav-vault-btn">Client Gallery</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="wedding-crest">✦ Royal Wedding Stories ✦</div>
+    <h1>Vijay Films & Co.</h1>
+    <p>Har pal ko ek khoobsurat yaad banate hain — Candid Wedding Photography, Cinematic Films & Pre-Wedding Shoots.</p>
+    <div class="hero-btns">
+      <a href="#vault" class="btn-primary">Client Photo Vault</a>
+      <a href="https://wa.me/919876543210?text=Hello%20Vijay%20Films%20%26%20Co.,%20mujhe%20wedding%20shoot%20ki%20details%20chahiye." target="_blank" class="btn-outline">Book on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- About & Camera Gear -->
+  <section id="about">
+    <div class="section-title">
+      <span>Behind The Lens</span>
+      <h2>Meet Vijay & Our Gear</h2>
+    </div>
+    <div class="about-box">
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80" alt="Vijay Photographer" class="photographer-photo">
+      <div>
+        <h3 style="font-size: 1.75rem; color: var(--maroon); margin-bottom: 8px;">Capturing Emotions Since 2019</h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          Main <strong>Vijay</strong>, aur meri team <strong>Vijay Films & Co.</strong> shaadi ke har chhote-bade emotion ko natural aur royal andaaz mein capture karti hai. Haldi ki masti se lekar Vidaai ke jazbaat tak, hum har frame ko cinematic banate hain.
+        </p>
+        <div class="gear-tags">
+          <span class="gear-tag">Sony Alpha A7 IV</span>
+          <span class="gear-tag">Canon EOS R6 Mark II</span>
+          <span class="gear-tag">DJI Mavic 3 Drone</span>
+          <span class="gear-tag">85mm f/1.4 Prime Lens</span>
+          <span class="gear-tag">DJI Ronin Gimbal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="work">
+    <div class="section-title">
+      <span>Timeless Moments</span>
+      <h2>Wedding Highlights</h2>
+    </div>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Wedding Couple">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Bridal Portrait">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Wedding Rituals">
+      <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&q=80" alt="Couple Candid">
+    </div>
+  </section>
+
+  <!-- Packages & Pricing -->
+  <section id="packages">
+    <div class="section-title">
+      <span>Transparent Pricing</span>
+      <h2>Wedding Packages</h2>
+    </div>
+    <div class="packages-grid">
+      <div class="pkg-card">
+        <h3>Silver Story</h3>
+        <div class="pkg-price">₹25,000</div>
+        <ul class="pkg-list">
+          <li>✓ 1 Day Complete Coverage</li>
+          <li>✓ Traditional Photo + Video</li>
+          <li>✓ 30 Sheets Premium Album</li>
+          <li>✓ Full HD Wedding Video</li>
+        </ul>
+        <a href="https://wa.me/919876543210?text=Hello%20Vijay%20Films%20%26%20Co.,%20Silver%20Story%20package%20book%20karna%20hai." target="_blank" class="btn-outline">Enquire Now</a>
+      </div>
+
+      <div class="pkg-card featured">
+        <span style="font-size: 0.72rem; background: var(--gold); color: #fff; padding: 3px 10px; border-radius: 12px;">MOST POPULAR</span>
+        <h3 style="margin-top: 6px;">Royal Wedding</h3>
+        <div class="pkg-price">₹55,000</div>
+        <ul class="pkg-list">
+          <li>✓ 2 Days (Haldi, Mehndi & Wedding)</li>
+          <li>✓ Candid Photography + Cinematic Film</li>
+          <li>✓ Drone Aerial Coverage</li>
+          <li>✓ 45 Sheets Luxury Karizma Album</li>
+        </ul>
+        <a href="https://wa.me/919876543210?text=Hello%20Vijay%20Films%20%26%20Co.,%20Royal%20Wedding%20package%20book%20karna%20hai." target="_blank" class="btn-primary">Book Royal Package</a>
+      </div>
+
+      <div class="pkg-card">
+        <h3>Pre-Wedding</h3>
+        <div class="pkg-price">₹18,000</div>
+        <ul class="pkg-list">
+          <li>✓ 1 Full Day Outdoor Shoot</li>
+          <li>✓ 3-Minute Cinematic Teaser</li>
+          <li>✓ 40 Retouched High-Res Photos</li>
+          <li>✓ Drone Shots Included</li>
+        </ul>
+        <a href="https://wa.me/919876543210?text=Hello%20Vijay%20Films%20%26%20Co.,%20Pre-Wedding%20shoot%20book%20karna%20hai." target="_blank" class="btn-outline">Enquire Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 48-Hour Private Client Vault -->
+  <div style="padding: 0 16px;">
+    <div class="vault-section" id="vault">
+      <span style="color: var(--gold); font-size: 0.78rem; letter-spacing: 2px;">PRIVATE ACCESS</span>
+      <h2>Client Photo Vault</h2>
+      <p>Apna secret Event Code daalein aur apni shaadi ki photos download karein. Privacy ke liye har code sirf <strong>48 ghante (2 din)</strong> tak active rehta hai.</p>
+      
+      <div class="code-form">
+        <input type="text" id="accessCodeInput" class="code-input" placeholder="e.g. WED2026" />
+        <button onclick="unlockGallery()" class="btn-gold">Unlock Photos</button>
+      </div>
+      <p style="font-size: 0.75rem; margin-top: 10px; opacity: 0.75;">(Demo ke liye <strong>WED2026</strong> daal kar check karein)</p>
+
+      <!-- Result Box -->
+      <div id="vaultResult" class="vault-result"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 <strong>Vijay Films & Co.</strong> | All Rights Reserved</p>
+    <p style="font-size: 0.75rem; margin-top: 4px;">Crafted with love for timeless wedding memories</p>
+    <span class="admin-trigger" onclick="openAdmin()">Photographer Admin</span>
+  </footer>
+
+  <!-- Photographer Admin Modal (To Generate New 48-Hr Codes) -->
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <h3>Create Client Code (48 Hrs)</h3>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Client ke liye naya secret code aur Google Drive folder link add karein:</p>
+      <input type="text" id="adminPass" placeholder="Admin PIN (Demo: 1234)" />
+      <input type="text" id="newCode" placeholder="Client Code (e.g. ROHAN26)" />
+      <input type="text" id="coupleName" placeholder="Couple Name (e.g. Rohan & Priya)" />
+      <input type="url" id="driveLink" placeholder="Google Drive Folder Link" />
+      <div style="display: flex; gap: 10px; margin-top: 8px;">
+        <button onclick="saveNewCode()" class="btn-primary" style="flex: 1;">Save Code</button>
+        <button onclick="closeAdmin()" class="btn-outline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Default Demo Database (Isse baad mein Firebase/Google Sheets se connect kar sakte hain)
+    const defaultVaults = {
+      "WED2026": {
+        couple: "Aarav & Ananya Wedding",
+        expiresAt: Date.now() + (48 * 60 * 60 * 1000), // 48 hours from now
+        driveUrl: "https://drive.google.com/",
+        samplePhotos: [
+          "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=80",
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80",
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80"
+        ]
+      },
+      "EXPIRED1": {
+        couple: "Demo Expired Event",
+        expiresAt: Date.now() - 10000, // Already expired
+        driveUrl: "#"
+      }
+    };
+
+    // Load saved codes from localStorage
+    function getVaultData() {
+      const saved = JSON.parse(localStorage.getItem("vijay_vaults") || "{}");
+      return { ...defaultVaults, ...saved };
+    }
+
+    function unlockGallery() {
+      const code = document.getElementById("accessCodeInput").value.trim().toUpperCase();
+      const resultBox = document.getElementById("vaultResult");
+      const vaults = getVaultData();
+
+      resultBox.style.display = "block";
+
+      if (!code || !vaults[code]) {
+        resultBox.innerHTML = `<p style="color: #FFB3B3; margin: 0;">❌ Galat Code! Kripya Vijay Films & Co. se mila sahi code daalein.</p>`;
+        return;
+      }
+
+      const event = vaults[code];
+      const remainingMs = event.expiresAt - Date.now();
+
+      if (remainingMs <= 0) {
+        resultBox.innerHTML = `
+          <h3 style="color: #FFB3B3;">🔒 Link Expired (Privacy Locked)</h3>
+          <p style="font-size: 0.85rem; margin: 8px 0 0;"><strong>${event.couple}</strong> ka 48-ghante ka download time khatam ho chuka hai. Naya code lene ke liye photographer se sampark karein.</p>
+        `;
+        return;
+      }
+
+      const hoursLeft = Math.ceil(remainingMs / (1000 * 60 * 60));
+      let photosHTML = "";
+      if (event.samplePhotos) {
+        photosHTML = `<div class="client-photos-preview">` +
+          event.samplePhotos.map(url => `<img src="${url}" alt="Client Photo">`).join("") +
+          `</div>`;
+      }
+
+      resultBox.innerHTML = `
+        <div class="timer-badge">⏳ Expires in ~${hoursLeft} Hours</div>
+        <h3 style="color: #fff; font-size: 1.5rem;">${event.couple}</h3>
+        <p style="font-size: 0.85rem; margin: 6px 0 14px;">Aapki HD photos ready hain. Neeche diye button se download karein:</p>
+        <a href="${event.driveUrl}" target="_blank" class="btn-gold" style="display: inline-block; text-decoration: none;">Download All HD Photos</a>
+        ${photosHTML}
+      `;
+    }
+
+    // Admin Functions
+    function openAdmin() {
+      document.getElementById("adminModal").style.display = "flex";
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminModal").style.display = "none";
+    }
+
+    function saveNewCode() {
+      const pin = document.getElementById("adminPass").value;
+      if (pin !== "1234") {
+        alert("Galat Admin PIN!");
+        return;
+      }
+
+      const code = document.getElementById("newCode").value.trim().toUpperCase();
+      const couple = document.getElementById("coupleName").value.trim();
+      const driveUrl = document.getElementById("driveLink").value.trim();
+
+      if (!code || !couple || !driveUrl) {
+        alert("Saari details bhariye!");
+        return;
+      }
+
+      const saved = JSON.parse(localStorage.getItem("vijay_vaults") || "{}");
+      saved[code] = {
+        couple: couple,
+        expiresAt: Date.now() + (48 * 60 * 60 * 1000), // 48 Hours timer
+        driveUrl: driveUrl
+      };
+
+      localStorage.setItem("vijay_vaults", JSON.stringify(saved));
+      alert(`Code "${code}" ban gaya hai! Yeh agle 48 ghante tak kaam karega.`);
+      closeAdmin();
+    }
+  </script>
+</body>
+</html>
