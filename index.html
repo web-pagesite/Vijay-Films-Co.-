@@ -138,27 +138,78 @@
       padding: 32px 18px 42px;
     }
 
+    /* Celebratory Golden Fireworks & Sparkles Canvas */
+    #festiveCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Faster, Noticeable Rotating Golden Mandala */
     .mandala-bg {
       position: absolute;
-      top: -60px;
-      left: 16%;
-      width: 330px;
-      height: 330px;
-      opacity: 0.16;
+      top: -55px;
+      left: 50%;
+      margin-left: -175px;
+      width: 350px;
+      height: 350px;
+      opacity: 0.28;
       pointer-events: none;
-      animation: spinSlow 60s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.35));
+      animation: spinNoticeable 16s linear infinite;
+      z-index: 1;
     }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinNoticeable {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
 
+    /* Glowing & Swaying Top Corner Wedding Lights & Garlands */
     .floral-corner-left, .floral-corner-right {
       position: absolute;
       top: -8px;
-      width: 170px;
+      width: 185px;
       pointer-events: none;
-      z-index: 2;
+      z-index: 4;
+      transform-origin: top center;
     }
-    .floral-corner-left { left: -8px; }
-    .floral-corner-right { right: -8px; transform: scaleX(-1); }
+    .floral-corner-left {
+      left: -8px;
+      animation: swayGarlandLeft 3.6s ease-in-out infinite;
+    }
+    .floral-corner-right {
+      right: -8px;
+      animation: swayGarlandRight 3.6s ease-in-out infinite;
+    }
+    @keyframes swayGarlandLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.8deg); }
+    }
+    @keyframes swayGarlandRight {
+      0%, 100% { transform: scaleX(-1) rotate(0deg); }
+      50% { transform: scaleX(-1) rotate(2.8deg); }
+    }
+
+    /* Glowing Fairy Bulbs Animation */
+    .fairy-bulb-1 {
+      animation: bulbGlowBright 1.3s ease-in-out infinite alternate;
+    }
+    .fairy-bulb-2 {
+      animation: bulbGlowBright 1.3s ease-in-out 0.65s infinite alternate;
+    }
+    @keyframes bulbGlowBright {
+      0% {
+        fill: #F59E0B;
+        filter: drop-shadow(0 0 2px #F59E0B);
+      }
+      100% {
+        fill: #FFFBEB;
+        filter: drop-shadow(0 0 10px #FDE047) drop-shadow(0 0 18px #F59E0B);
+      }
+    }
 
     .floral-bottom-left, .floral-bottom-right {
       position: absolute;
@@ -262,7 +313,7 @@
     }
     .btn-royal-maroon:hover, .btn-royal-gold:hover { transform: translateY(-2px); }
 
-    /* Arch Photo Slider (320x280 ratio) */
+    /* Arch Photo Slider */
     .couple-showcase {
       position: relative;
       padding: 10px;
@@ -313,7 +364,7 @@
     .slide-arrow.prev { left: 14px; }
     .slide-arrow.next { right: 14px; }
 
-    /* About Strip (Landscape 340x190 ratio) */
+    /* About Strip */
     .about-strip {
       max-width: 1060px;
       margin: 24px auto 34px;
@@ -396,7 +447,7 @@
     }
     .service-pill p { font-size: 0.74rem; font-weight: 600; color: var(--maroon-deep); line-height: 1.25; }
 
-    /* Container & Wedding Folder Cards (Landscape 340x220 ratio) */
+    /* Container & Wedding Folder Cards */
     .container { max-width: 1060px; margin: 0 auto; padding: 26px 16px 50px; }
 
     .folders-grid {
@@ -513,14 +564,14 @@
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(77, 8, 15, 0.88);
+      background: rgba(77, 8, 15, 0.9);
       color: #FFE6A3;
       border: 1px solid var(--gold);
       border-radius: 20px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 0.72rem;
-      text-decoration: none;
       font-weight: 600;
+      cursor: pointer;
     }
 
     /* Fullscreen Swipeable Phone-Gallery Viewer */
@@ -670,7 +721,7 @@
     .badge-pending { background: #FEF3C7; color: #92400E; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
     .badge-declined { background: #FEE2E2; color: #991B1B; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
 
-    /* Smart Aspect-Ratio Cropper Modal */
+    /* Cropper Modal */
     .modal {
       display: none;
       position: fixed;
@@ -737,7 +788,7 @@
       .about-grid { grid-template-columns: 1fr; }
       .services-4-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-title { font-size: 2.5rem; }
-      .floral-corner-left, .floral-corner-right { width: 120px; }
+      .floral-corner-left, .floral-corner-right { width: 135px; }
     }
   </style>
 </head>
@@ -755,36 +806,83 @@
 
   <!-- ==================== 1. HOME PAGE (#home) ==================== -->
   <main id="page-home" class="view-page active">
-    <section class="hero-wrapper">
-      <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" stroke="#9A6B21" stroke-width="1.2">
-        <circle cx="100" cy="100" r="90" stroke-dasharray="4 4"/>
-        <circle cx="100" cy="100" r="72"/>
-        <circle cx="100" cy="100" r="52" stroke-dasharray="6 3"/>
-        <circle cx="100" cy="100" r="30"/>
-        <path d="M100 10 L112 45 L145 30 L128 65 L168 68 L135 90 L168 112 L128 115 L145 150 L112 135 L100 170 L88 135 L55 150 L72 115 L32 112 L65 90 L32 68 L72 65 L55 30 L88 45 Z"/>
+    <section class="hero-wrapper" id="heroSection">
+      <!-- Golden Firework & Sparkles Animation Layer -->
+      <canvas id="festiveCanvas"></canvas>
+
+      <!-- Faster Rotating Golden Mandala -->
+      <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" stroke="#9A6B21" stroke-width="1.5">
+        <circle cx="100" cy="100" r="92" stroke-dasharray="5 3"/>
+        <circle cx="100" cy="100" r="74"/>
+        <circle cx="100" cy="100" r="54" stroke-dasharray="7 3"/>
+        <circle cx="100" cy="100" r="32"/>
+        <path d="M100 8 L113 46 L148 28 L130 65 L172 68 L136 90 L172 112 L130 115 L148 152 L113 134 L100 172 L87 134 L52 152 L70 115 L28 112 L64 90 L28 68 L70 65 L52 28 L87 46 Z"/>
       </svg>
 
+      <!-- Glowing & Swaying Top Left Wedding Lights + Marigold Ladi -->
       <svg class="floral-corner-left" viewBox="0 0 220 220">
-        <g stroke="#D97706" stroke-width="2">
-          <line x1="28" y1="0" x2="28" y2="185"/><line x1="52" y1="0" x2="52" y2="145"/><line x1="78" y1="0" x2="78" y2="105"/>
+        <g stroke="#F59E0B" stroke-width="2.2">
+          <line x1="28" y1="0" x2="28" y2="195"/>
+          <line x1="54" y1="0" x2="54" y2="155"/>
+          <line x1="82" y1="0" x2="82" y2="115"/>
         </g>
-        <g fill="#F59E0B">
-          <circle cx="28" cy="65" r="7"/><circle cx="28" cy="85" r="7"/><circle cx="28" cy="105" r="7"/><circle cx="28" cy="125" r="7"/><circle cx="28" cy="145" r="7"/><circle cx="28" cy="165" r="7"/>
-          <circle cx="52" cy="55" r="6"/><circle cx="52" cy="75" r="6"/><circle cx="52" cy="95" r="6"/><circle cx="52" cy="115" r="6"/><circle cx="52" cy="135" r="6"/>
+        <g>
+          <circle class="fairy-bulb-1" cx="28" cy="65" r="7.5"/>
+          <circle class="fairy-bulb-2" cx="28" cy="87" r="7.5"/>
+          <circle class="fairy-bulb-1" cx="28" cy="109" r="7.5"/>
+          <circle class="fairy-bulb-2" cx="28" cy="131" r="7.5"/>
+          <circle class="fairy-bulb-1" cx="28" cy="153" r="7.5"/>
+          <circle class="fairy-bulb-2" cx="28" cy="175" r="7.5"/>
+
+          <circle class="fairy-bulb-2" cx="54" cy="55" r="6.5"/>
+          <circle class="fairy-bulb-1" cx="54" cy="77" r="6.5"/>
+          <circle class="fairy-bulb-2" cx="54" cy="99" r="6.5"/>
+          <circle class="fairy-bulb-1" cx="54" cy="121" r="6.5"/>
+          <circle class="fairy-bulb-2" cx="54" cy="143" r="6.5"/>
+
+          <circle class="fairy-bulb-1" cx="82" cy="48" r="6"/>
+          <circle class="fairy-bulb-2" cx="82" cy="70" r="6"/>
+          <circle class="fairy-bulb-1" cx="82" cy="92" r="6"/>
         </g>
+        <!-- Glowing Golden Bells -->
+        <path class="fairy-bulb-2" d="M21 190 L35 190 L39 202 L17 202 Z"/>
+        <path class="fairy-bulb-1" d="M47 150 L61 150 L65 161 L43 161 Z"/>
+        <path class="fairy-bulb-2" d="M76 110 L88 110 L91 120 L73 120 Z"/>
+
         <ellipse cx="45" cy="25" rx="22" ry="10" transform="rotate(-25 45 25)" fill="#2E5A27"/>
         <circle cx="26" cy="24" r="22" fill="#991B1B"/><circle cx="26" cy="24" r="15" fill="#DC2626"/>
         <circle cx="62" cy="18" r="18" fill="#B91C1C"/><circle cx="18" cy="58" r="17" fill="#B91C1C"/>
       </svg>
 
+      <!-- Glowing & Swaying Top Right Wedding Lights + Marigold Ladi -->
       <svg class="floral-corner-right" viewBox="0 0 220 220">
-        <g stroke="#D97706" stroke-width="2">
-          <line x1="28" y1="0" x2="28" y2="185"/><line x1="52" y1="0" x2="52" y2="145"/><line x1="78" y1="0" x2="78" y2="105"/>
+        <g stroke="#F59E0B" stroke-width="2.2">
+          <line x1="28" y1="0" x2="28" y2="195"/>
+          <line x1="54" y1="0" x2="54" y2="155"/>
+          <line x1="82" y1="0" x2="82" y2="115"/>
         </g>
-        <g fill="#F59E0B">
-          <circle cx="28" cy="65" r="7"/><circle cx="28" cy="85" r="7"/><circle cx="28" cy="105" r="7"/><circle cx="28" cy="125" r="7"/><circle cx="28" cy="145" r="7"/><circle cx="28" cy="165" r="7"/>
-          <circle cx="52" cy="55" r="6"/><circle cx="52" cy="75" r="6"/><circle cx="52" cy="95" r="6"/><circle cx="52" cy="115" r="6"/><circle cx="52" cy="135" r="6"/>
+        <g>
+          <circle class="fairy-bulb-2" cx="28" cy="65" r="7.5"/>
+          <circle class="fairy-bulb-1" cx="28" cy="87" r="7.5"/>
+          <circle class="fairy-bulb-2" cx="28" cy="109" r="7.5"/>
+          <circle class="fairy-bulb-1" cx="28" cy="131" r="7.5"/>
+          <circle class="fairy-bulb-2" cx="28" cy="153" r="7.5"/>
+          <circle class="fairy-bulb-1" cx="28" cy="175" r="7.5"/>
+
+          <circle class="fairy-bulb-1" cx="54" cy="55" r="6.5"/>
+          <circle class="fairy-bulb-2" cx="54" cy="77" r="6.5"/>
+          <circle class="fairy-bulb-1" cx="54" cy="99" r="6.5"/>
+          <circle class="fairy-bulb-2" cx="54" cy="121" r="6.5"/>
+          <circle class="fairy-bulb-1" cx="54" cy="143" r="6.5"/>
+
+          <circle class="fairy-bulb-2" cx="82" cy="48" r="6"/>
+          <circle class="fairy-bulb-1" cx="82" cy="70" r="6"/>
+          <circle class="fairy-bulb-2" cx="82" cy="92" r="6"/>
         </g>
+        <path class="fairy-bulb-1" d="M21 190 L35 190 L39 202 L17 202 Z"/>
+        <path class="fairy-bulb-2" d="M47 150 L61 150 L65 161 L43 161 Z"/>
+        <path class="fairy-bulb-1" d="M76 110 L88 110 L91 120 L73 120 Z"/>
+
         <ellipse cx="45" cy="25" rx="22" ry="10" transform="rotate(-25 45 25)" fill="#2E5A27"/>
         <circle cx="26" cy="24" r="22" fill="#991B1B"/><circle cx="26" cy="24" r="15" fill="#DC2626"/>
         <circle cx="62" cy="18" r="18" fill="#B91C1C"/><circle cx="18" cy="58" r="17" fill="#B91C1C"/>
@@ -910,7 +1008,7 @@
     </div>
   </div>
 
-  <!-- Fullscreen Swipeable Phone-Gallery Viewer -->
+  <!-- Fullscreen Swipeable Phone-Gallery Viewer (Handles Hardware Back Button Properly) -->
   <div class="gallery-lightbox" id="swipeGalleryModal">
     <div class="lb-top">
       <span id="lbCounter" style="font-size:0.85rem; font-weight:600; color:#F3D999;">1 / 1</span>
@@ -922,11 +1020,11 @@
       <button class="lb-nav-btn" style="right:10px;" onclick="stepGallery(1)">›</button>
     </div>
     <div class="lb-bottom">
-      <a id="lbHdDownload" href="#" target="_blank" download class="btn-royal-gold" style="padding:9px 20px; font-size:0.84rem;">⬇ Download Full HD</a>
+      <button id="lbDirectDownloadBtn" class="btn-royal-gold" style="padding:10px 22px; font-size:0.86rem;">⬇ Download Full HD</button>
     </div>
   </div>
 
-  <!-- Simple Image Preview Modal (For Payment Screenshots in Admin) -->
+  <!-- Payment Screenshot Preview Modal -->
   <div class="modal" id="ssPreviewModal" onclick="this.style.display='none'">
     <div class="modal-inner" style="max-width: 92vw; background: #111827;" onclick="event.stopPropagation()">
       <img id="ssPreviewImg" src="" style="max-width: 100%; max-height: 75vh; border-radius: 10px; display: block; margin: 0 auto 12px;">
@@ -993,6 +1091,106 @@
     let faceModelsLoaded = false;
     let currentAdminSubPage = "menu";
     let editingFolderId = null;
+
+    // ==================== FESTIVE GOLDEN SPARKLES & PATAAKHE ANIMATION ====================
+    (function initFestiveFireworks() {
+      const canvas = document.getElementById("festiveCanvas");
+      const hero = document.getElementById("heroSection");
+      if (!canvas || !hero) return;
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let sparkles = [];
+
+      function resize() {
+        canvas.width = hero.offsetWidth;
+        canvas.height = hero.offsetHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      // Ambient floating golden sparkles
+      for (let i = 0; i < 28; i++) {
+        sparkles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          vy: -(Math.random() * 0.45 + 0.15),
+          alpha: Math.random(),
+          dAlpha: (Math.random() * 0.02 + 0.008)
+        });
+      }
+
+      // Celebratory golden firework burst
+      function spawnFireworkBurst() {
+        const cx = canvas.width * (0.15 + Math.random() * 0.7);
+        const cy = canvas.height * (0.12 + Math.random() * 0.38);
+        const colors = ["#FDE047", "#F59E0B", "#FB7185", "#FFFBEB", "#FBBF24"];
+        const count = 26;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.2);
+          const speed = 1.2 + Math.random() * 2.4;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.016 + Math.random() * 0.012,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 2 + Math.random() * 1.8
+          });
+        }
+      }
+
+      setInterval(() => {
+        if (document.getElementById("page-home").classList.contains("active")) {
+          spawnFireworkBurst();
+        }
+      }, 2400);
+      setTimeout(spawnFireworkBurst, 600);
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw floating golden sparkles
+        for (const s of sparkles) {
+          s.y += s.vy;
+          s.alpha += s.dAlpha;
+          if (s.alpha > 1 || s.alpha < 0.1) s.dAlpha *= -1;
+          if (s.y < 0) { s.y = canvas.height; s.x = Math.random() * canvas.width; }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 158, 11, ${Math.max(0, Math.min(1, s.alpha))})`;
+          ctx.fill();
+        }
+
+        // Draw firework particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.03; // gentle gravity
+          p.vx *= 0.98;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.life;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = p.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
 
     // Secret 5-tap trigger on Footer
     let footerTapCount = 0;
@@ -1072,7 +1270,14 @@
         (siteSettings.admins || []).map(x => x.toLowerCase()).includes(email.toLowerCase());
     }
 
+    // Hash & Popstate Routing (Ensures Phone Back Button Closes Fullscreen Photo Instead of Leaving Grid)
     function handleRoute() {
+      const modal = document.getElementById("swipeGalleryModal");
+      if (modal && modal.style.display === "flex" && (!history.state || !history.state.photoViewer)) {
+        modal.style.display = "none";
+        return;
+      }
+
       const hash = window.location.hash || "#home";
       document.querySelectorAll(".view-page").forEach(p => p.classList.remove("active"));
 
@@ -1091,6 +1296,12 @@
       }
     }
     window.addEventListener("hashchange", handleRoute);
+    window.addEventListener("popstate", () => {
+      const modal = document.getElementById("swipeGalleryModal");
+      if (modal && modal.style.display === "flex") {
+        modal.style.display = "none";
+      }
+    });
 
     onAuthStateChanged(auth, async (user) => {
       await loadSettings();
@@ -1206,7 +1417,6 @@
 
     window.renderEventDetailReload = (eventId) => renderEventDetail(eventId);
 
-    // Fix: Fill White Background Before JPEG Compression (Prevents Black Screenshot Issue)
     function compressImageToBase64(file, maxWidth = 650, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1256,7 +1466,35 @@
       renderEventDetail(eventId);
     };
 
-    // ==================== FAST GOOGLE DRIVE GALLERY + SWIPEABLE VIEWER ====================
+    // ==================== DIRECT FILE DOWNLOAD (NO NEW TAB / NO LINK OPEN) ====================
+    window.directDownloadPhoto = async (fileId, fileName) => {
+      const directUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+      const cdnUrl = `https://lh3.googleusercontent.com/d/${fileId}=w2000`;
+      const safeName = fileName || `VijayFilms_${fileId}.jpg`;
+
+      try {
+        const response = await fetch(cdnUrl);
+        if (!response.ok) throw new Error("Blob fetch blocked");
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = safeName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+      } catch (err) {
+        // Fallback: hidden iframe triggers Google Drive attachment download without opening any tab
+        const iframe = document.createElement("iframe");
+        iframe.style.display = "none";
+        iframe.src = directUrl;
+        document.body.appendChild(iframe);
+        setTimeout(() => iframe.remove(), 15000);
+      }
+    };
+
+    // ==================== GALLERY + SWIPEABLE VIEWER WITH HARDWARE BACK SUPPORT ====================
     async function renderApprovedGallery(ev, hrsLeft) {
       const box = document.getElementById("eventDynamicContainer");
       box.innerHTML = `
@@ -1286,7 +1524,6 @@
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?folderId=${encodeURIComponent(folderId)}`);
         const rawPhotos = await res.json();
-        // Build reliable fast CDN URLs from Drive File ID
         currentLoadedPhotos = rawPhotos.map(p => ({
           ...p,
           fastThumb: `https://lh3.googleusercontent.com/d/${p.id}=w500`,
@@ -1308,20 +1545,27 @@
       grid.innerHTML = activeGalleryList.map((p, idx) => `
         <div class="hd-item">
           <img src="${p.fastThumb}" loading="lazy" onerror="this.onerror=null;this.src='${p.thumb}'" onclick="openSwipeGallery(${idx})">
-          <a href="${p.fastHd}" target="_blank" download="${p.name}" class="hd-dl-btn">⬇ HD</a>
+          <button onclick="event.stopPropagation(); directDownloadPhoto('${p.id}', '${(p.name || 'photo.jpg').replace(/'/g, '')}')" class="hd-dl-btn">⬇ HD</button>
         </div>
       `).join("");
     };
 
-    // Swipeable Phone-Gallery Viewer Functions
     window.openSwipeGallery = (idx) => {
       activeGalleryIndex = idx;
       updateSwipeGalleryView();
       document.getElementById("swipeGalleryModal").style.display = "flex";
+      // Push history entry so phone's Back button closes viewer and returns to grid
+      history.pushState({ photoViewer: true }, "", window.location.hash);
     };
 
     window.closeSwipeGallery = () => {
-      document.getElementById("swipeGalleryModal").style.display = "none";
+      const modal = document.getElementById("swipeGalleryModal");
+      if (modal.style.display === "flex") {
+        modal.style.display = "none";
+        if (history.state && history.state.photoViewer) {
+          history.back();
+        }
+      }
     };
 
     window.stepGallery = (dir) => {
@@ -1337,10 +1581,10 @@
       imgEl.src = p.fastHd;
       imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = p.hd; };
       document.getElementById("lbCounter").innerText = `${activeGalleryIndex + 1} / ${activeGalleryList.length}`;
-      document.getElementById("lbHdDownload").href = p.fastHd;
+      const dlBtn = document.getElementById("lbDirectDownloadBtn");
+      dlBtn.onclick = () => directDownloadPhoto(p.id, p.name || `VijayFilms_${activeGalleryIndex + 1}.jpg`);
     }
 
-    // Touch Swipe Support inside Fullscreen Viewer
     let touchStartX = 0;
     const touchStage = document.getElementById("lbTouchStage");
     touchStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
@@ -1356,7 +1600,7 @@
       document.getElementById("ssPreviewModal").style.display = "flex";
     };
 
-    // Client-Side AI Face Search
+    // AI Face Search
     window.runFaceSearch = async (input) => {
       const file = input.files[0];
       if (!file || !currentLoadedPhotos.length) return;
@@ -1408,7 +1652,7 @@
       }
     };
 
-    // ==================== ADMIN DASHBOARD (BLANK EMAIL INPUT, LINE-WISE MENU) ====================
+    // ==================== ADMIN DASHBOARD ====================
     function renderAdminRoot() {
       const root = document.getElementById("adminRootArea");
       if (!adminUser || !isAuthorizedAdmin(adminUser.email)) {
