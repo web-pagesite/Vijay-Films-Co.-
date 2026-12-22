@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Free Client-Side AI Face Search Library -->
   <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
   <style>
     :root {
@@ -45,7 +44,7 @@
       border-bottom: 2px solid var(--gold);
     }
 
-    /* Header */
+    /* Clean Top Header (Only Brand Name + Book for Shoot) */
     header {
       position: sticky;
       top: 0;
@@ -53,7 +52,7 @@
       background: linear-gradient(180deg, #FFFDF8 0%, #F8EBD4 100%);
       border-bottom: 2px solid var(--gold);
       box-shadow: 0 4px 15px rgba(77, 8, 15, 0.12);
-      padding: 10px 18px;
+      padding: 11px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -81,39 +80,67 @@
 
     .brand-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--maroon-deep);
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text-dark);
+    .btn-call-nav {
+      background: linear-gradient(135deg, var(--maroon), var(--rose-red));
+      color: #FFF8E7;
+      border: 1.5px solid var(--gold);
+      padding: 7px 16px;
+      border-radius: 24px;
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 20px;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(122, 18, 28, 0.25);
+      white-space: nowrap;
+    }
+
+    /* Clear Lower Category Strip (Home + Wedding Folders + Pre-Login) */
+    .sub-nav-bar {
+      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon), var(--maroon-deep));
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 20;
+    }
+
+    .sub-nav-btn {
+      text-decoration: none;
+      color: #FFF8E7;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(243, 217, 153, 0.5);
+      padding: 7px 16px;
+      border-radius: 22px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
       transition: 0.2s;
     }
 
-    nav a.active, nav a:hover {
-      background: var(--maroon);
-      color: #FFF8E7;
+    .sub-nav-btn.active, .sub-nav-btn:hover {
+      background: linear-gradient(180deg, #FFFDF7, #F5DFA9);
+      color: var(--maroon-deep);
+      border-color: var(--gold);
     }
 
-    .btn-call-nav {
-      background: linear-gradient(135deg, var(--maroon), var(--rose-red)) !important;
-      color: #FFF8E7 !important;
-      border: 1.5px solid var(--gold);
-      padding: 6px 14px !important;
-      box-shadow: 0 3px 10px rgba(122, 18, 28, 0.25);
+    .user-chip {
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 6px 12px;
+      border-radius: 22px;
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     /* SPA Hash Views */
@@ -127,7 +154,7 @@
       background: radial-gradient(circle at 30% 50%, rgba(255, 250, 235, 0.96) 0%, rgba(246, 224, 181, 0.92) 55%, rgba(227, 185, 114, 0.95) 100%);
       border-bottom: 3px solid var(--gold);
       overflow: hidden;
-      padding: 34px 18px 46px;
+      padding: 32px 18px 42px;
     }
 
     .mandala-bg {
@@ -145,7 +172,7 @@
     .floral-corner-left, .floral-corner-right {
       position: absolute;
       top: -8px;
-      width: 175px;
+      width: 170px;
       pointer-events: none;
       z-index: 2;
     }
@@ -155,7 +182,7 @@
     .floral-bottom-left, .floral-bottom-right {
       position: absolute;
       bottom: -10px;
-      width: 165px;
+      width: 160px;
       pointer-events: none;
       z-index: 2;
     }
@@ -173,7 +200,7 @@
       z-index: 5;
     }
 
-    .hero-text { text-align: center; padding: 12px; }
+    .hero-text { text-align: center; padding: 10px; }
 
     .camera-ornament {
       display: inline-flex;
@@ -224,22 +251,15 @@
       border-bottom: 1.5px solid var(--gold-light);
       border-radius: 4px;
       box-shadow: 0 6px 16px rgba(77, 8, 15, 0.28);
-      margin-bottom: 22px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
     /* Buttons */
     .btn-royal-maroon, .btn-royal-gold {
       text-decoration: none;
-      padding: 11px 22px;
+      padding: 11px 24px;
       border-radius: 28px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -262,20 +282,20 @@
     }
     .btn-royal-maroon:hover, .btn-royal-gold:hover { transform: translateY(-2px); }
 
-    /* Arch Photo Frame (Fixed Shape, Editable Inner Photo) */
+    /* Arch Photo Frame */
     .couple-showcase {
       position: relative;
       padding: 10px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-light));
       border-radius: 180px 180px 22px 22px;
       box-shadow: 0 12px 30px rgba(77, 8, 15, 0.25);
-      max-width: 410px;
+      max-width: 400px;
       margin: 0 auto;
       width: 100%;
     }
     .couple-showcase img {
       width: 100%;
-      height: 350px;
+      height: 345px;
       object-fit: cover;
       border-radius: 172px 172px 16px 16px;
       display: block;
@@ -285,10 +305,8 @@
     /* About Strip */
     .about-strip {
       max-width: 1060px;
-      margin: -22px auto 34px;
+      margin: 24px auto 34px;
       padding: 0 16px;
-      position: relative;
-      z-index: 10;
     }
     .about-card {
       background: linear-gradient(180deg, #FFFDF8 0%, #FAF0DC 100%);
@@ -364,7 +382,7 @@
     .service-pill p { font-size: 0.74rem; font-weight: 600; color: var(--maroon-deep); line-height: 1.25; }
 
     /* Container & Wedding Folder Cards */
-    .container { max-width: 1060px; margin: 0 auto; padding: 28px 16px 50px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 26px 16px 50px; }
 
     .folders-grid {
       display: grid;
@@ -379,7 +397,6 @@
       box-shadow: 0 8px 22px rgba(77, 8, 15, 0.12);
       cursor: pointer;
       transition: transform 0.25s;
-      position: relative;
     }
     .album-folder:hover { transform: translateY(-4px); }
     .album-folder-tab {
@@ -408,13 +425,9 @@
       font-size: 1.5rem;
       color: var(--maroon-deep);
     }
-    .album-folder-info p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .album-folder-info p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
-    /* Full Event Payment & Gallery Screen */
+    /* Payment & Gallery Cards */
     .payment-card {
       max-width: 540px;
       margin: 0 auto;
@@ -433,15 +446,8 @@
       max-width: 260px;
       margin: 16px auto;
     }
-    .qr-box img {
-      width: 100%;
-      border-radius: 10px;
-      display: block;
-    }
-    .form-group {
-      text-align: left;
-      margin-bottom: 14px;
-    }
+    .qr-box img { width: 100%; border-radius: 10px; display: block; }
+    .form-group { text-align: left; margin-bottom: 14px; }
     .form-group label {
       display: block;
       font-size: 0.82rem;
@@ -459,7 +465,7 @@
       background: #FFFDF9;
     }
 
-    /* HD Photo Grid & Face Search Bar */
+    /* HD Photo Grid */
     .gallery-toolbar {
       background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
       border: 2px solid var(--gold);
@@ -526,10 +532,7 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
-    .admin-tab-btn.active {
-      background: var(--maroon);
-      color: #FFF8E7;
-    }
+    .admin-tab-btn.active { background: var(--maroon); color: #FFF8E7; }
     .admin-panel-box {
       background: #FFFDF8;
       border: 2px solid var(--gold);
@@ -553,7 +556,7 @@
     .badge-pending { background: #B45309; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
     .badge-declined { background: #B91C1C; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
 
-    /* Cropper Modal */
+    /* Modal */
     .modal {
       display: none;
       position: fixed;
@@ -582,7 +585,7 @@
       background: #eee;
     }
 
-    /* Floating WhatsApp Pop-Up Button */
+    /* Floating WhatsApp Button */
     .whatsapp-float {
       position: fixed;
       bottom: 20px;
@@ -602,10 +605,7 @@
       border: 2px solid #fff;
       animation: pulseWA 2.2s infinite;
     }
-    @keyframes pulseWA {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
+    @keyframes pulseWA { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
     footer {
       background: var(--maroon-deep);
@@ -615,6 +615,7 @@
       border-top: 3px solid var(--gold);
       font-size: 0.82rem;
       margin-top: auto;
+      user-select: none;
     }
 
     @media (max-width: 820px) {
@@ -630,24 +631,18 @@
 
   <div class="royal-lace"></div>
 
-  <!-- Header -->
+  <!-- Clean Top Header: ONLY Name & Book for Shoot -->
   <header>
     <a href="#home" class="brand-logo">
       <div class="cam-badge">📷</div>
       <span class="brand-name">Vijay Films & Co.</span>
     </a>
-    <nav>
-      <a href="#home" id="nav-home" class="active">Home</a>
-      <a href="#weddings" id="nav-weddings">Wedding Folders</a>
-      <a href="#admin" id="nav-admin">Admin</a>
-      <a href="tel:+919784449680" class="btn-call-nav">📞 Book for Shoot</a>
-    </nav>
+    <a href="tel:+919784449680" class="btn-call-nav">📞 Book for Shoot</a>
   </header>
 
   <!-- ==================== 1. HOME PAGE (#home) ==================== -->
   <main id="page-home" class="view-page active">
     <section class="hero-wrapper">
-      <!-- Golden Mandala SVG -->
       <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" stroke="#9A6B21" stroke-width="1.2">
         <circle cx="100" cy="100" r="90" stroke-dasharray="4 4"/>
         <circle cx="100" cy="100" r="72"/>
@@ -656,7 +651,7 @@
         <path d="M100 10 L112 45 L145 30 L128 65 L168 68 L135 90 L168 112 L128 115 L145 150 L112 135 L100 170 L88 135 L55 150 L72 115 L32 112 L65 90 L32 68 L72 65 L55 30 L88 45 Z"/>
       </svg>
 
-      <!-- Top Left & Right Red Roses + Marigold Garland -->
+      <!-- Floral Decorations -->
       <svg class="floral-corner-left" viewBox="0 0 220 220">
         <g stroke="#D97706" stroke-width="2">
           <line x1="28" y1="0" x2="28" y2="185"/><line x1="52" y1="0" x2="52" y2="145"/><line x1="78" y1="0" x2="78" y2="105"/>
@@ -664,15 +659,10 @@
         <g fill="#F59E0B">
           <circle cx="28" cy="65" r="7"/><circle cx="28" cy="85" r="7"/><circle cx="28" cy="105" r="7"/><circle cx="28" cy="125" r="7"/><circle cx="28" cy="145" r="7"/><circle cx="28" cy="165" r="7"/>
           <circle cx="52" cy="55" r="6"/><circle cx="52" cy="75" r="6"/><circle cx="52" cy="95" r="6"/><circle cx="52" cy="115" r="6"/><circle cx="52" cy="135" r="6"/>
-          <circle cx="78" cy="48" r="5.5"/><circle cx="78" cy="68" r="5.5"/><circle cx="78" cy="88" r="5.5"/>
         </g>
-        <path d="M22 182 L34 182 L37 192 L19 192 Z" fill="#C8963E"/>
-        <path d="M46 142 L58 142 L61 151 L43 151 Z" fill="#C8963E"/>
         <ellipse cx="45" cy="25" rx="22" ry="10" transform="rotate(-25 45 25)" fill="#2E5A27"/>
-        <ellipse cx="22" cy="48" rx="20" ry="9" transform="rotate(35 22 48)" fill="#3A6B32"/>
         <circle cx="26" cy="24" r="22" fill="#991B1B"/><circle cx="26" cy="24" r="15" fill="#DC2626"/>
-        <circle cx="62" cy="18" r="18" fill="#B91C1C"/><circle cx="62" cy="18" r="11" fill="#EF4444"/>
-        <circle cx="18" cy="58" r="17" fill="#B91C1C"/>
+        <circle cx="62" cy="18" r="18" fill="#B91C1C"/><circle cx="18" cy="58" r="17" fill="#B91C1C"/>
       </svg>
 
       <svg class="floral-corner-right" viewBox="0 0 220 220">
@@ -688,7 +678,6 @@
         <circle cx="62" cy="18" r="18" fill="#B91C1C"/><circle cx="18" cy="58" r="17" fill="#B91C1C"/>
       </svg>
 
-      <!-- Bottom Rose Clusters -->
       <svg class="floral-bottom-left" viewBox="0 0 180 140">
         <ellipse cx="40" cy="115" rx="28" ry="12" transform="rotate(-20 40 115)" fill="#2E5A27"/>
         <circle cx="25" cy="115" r="24" fill="#991B1B"/><circle cx="25" cy="115" r="16" fill="#DC2626"/>
@@ -709,18 +698,20 @@
           <div class="hero-subtitle">Wedding Photography & Cinematography</div>
           <div class="wedding-ribbon">Capturing Moments, Creating Memories...</div>
 
-          <div class="hero-buttons">
+          <!-- Only Get Your Wedding Photos button (Book for shoot removed from here) -->
+          <div>
             <a href="#weddings" class="btn-royal-maroon">📸 Get Your Wedding Photos</a>
-            <a href="tel:+919784449680" class="btn-royal-gold">📞 Book for Shoot</a>
           </div>
         </div>
 
-        <!-- Fixed Arch Shape Border, Photo Editable via Admin Cropper -->
         <div class="couple-showcase">
           <img id="heroArchImg" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85" alt="Royal Indian Wedding">
         </div>
       </div>
     </section>
+
+    <!-- Clear Lower Navigation Bar (Home + Wedding Folders + Pre-Login) -->
+    <div class="sub-nav-bar" id="mainSubNav"></div>
 
     <!-- About Our Work -->
     <div class="about-strip">
@@ -749,6 +740,7 @@
 
   <!-- ==================== 2. WEDDING FOLDERS PAGE (#weddings) ==================== -->
   <section id="page-weddings" class="view-page">
+    <div class="sub-nav-bar" id="weddingsSubNav"></div>
     <div class="container">
       <div class="ornate-heading"><h2>Wedding & Event Folders</h2></div>
       <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">
@@ -762,6 +754,7 @@
 
   <!-- ==================== 3. SINGLE EVENT PAYMENT / GALLERY PAGE (#event/<id>) ==================== -->
   <section id="page-event" class="view-page">
+    <div class="sub-nav-bar" id="eventSubNav"></div>
     <div class="container">
       <div style="margin-bottom: 16px;">
         <button onclick="history.back()" class="btn-royal-gold" style="padding: 7px 16px; font-size: 0.8rem;">← Back to Folders</button>
@@ -770,15 +763,16 @@
     </div>
   </section>
 
-  <!-- ==================== 4. ADMIN DASHBOARD (#admin) ==================== -->
+  <!-- ==================== 4. HIDDEN ADMIN DASHBOARD (#admin) ==================== -->
   <section id="page-admin" class="view-page">
+    <div class="sub-nav-bar" id="adminSubNav"></div>
     <div class="container">
       <div class="ornate-heading"><h2>Master Admin Panel</h2></div>
       <div id="adminAuthArea"></div>
     </div>
   </section>
 
-  <!-- Image Cropper Modal (Used for Hero Arch Photo & Wedding Folder Cover) -->
+  <!-- Cropper Modal -->
   <div class="modal" id="cropModal">
     <div class="modal-inner">
       <h3 style="font-family: 'Cormorant Garamond', serif; color: var(--maroon); font-size: 1.5rem; margin-bottom: 8px;">Crop & Fit Photo</h3>
@@ -795,7 +789,7 @@
     </div>
   </div>
 
-  <!-- Fullscreen Photo Lightbox -->
+  <!-- Lightbox Modal -->
   <div class="modal" id="lightboxModal" onclick="this.style.display='none'">
     <div class="modal-inner" style="max-width: 92vw; background: #1a0608; border-color: var(--gold);" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="" style="max-width: 100%; max-height: 75vh; border-radius: 10px; display: block; margin: 0 auto 12px;">
@@ -806,22 +800,23 @@
     </div>
   </div>
 
-  <!-- Floating WhatsApp Pop-up Button -->
+  <!-- Floating WhatsApp Pop-up -->
   <a href="https://wa.me/919784449680?text=Hello%20Vijay%20Films%20%26%20Co.,%20mujhe%20wedding%20shoot%20ki%20details%20chahiye." target="_blank" class="whatsapp-float">
     💬 WhatsApp Us
   </a>
 
+  <!-- Footer (Tap copyright 5 times to secretly open #admin) -->
   <footer>
-    <p>© 2026 <strong>Vijay Films & Co.</strong> | Wedding Photography & Cinematography</p>
+    <p id="secretAdminFooter">© 2026 <strong>Vijay Films & Co.</strong> | Wedding Photography & Cinematography</p>
     <p style="font-size: 0.76rem; margin-top: 4px;">Call / WhatsApp: +91 9784449680</p>
   </footer>
   <div class="royal-lace"></div>
 
-  <!-- Firebase SDK + Full App Logic -->
+  <!-- Firebase + App Script -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCl8Fux9niEGlgEnNpLO74a9iFwkH-CTZ8",
@@ -839,6 +834,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" }); // Always show Google Email Selector
 
     let currentUser = null;
     let siteSettings = {
@@ -851,7 +847,46 @@
     let currentLoadedPhotos = [];
     let faceModelsLoaded = false;
 
-    // Load Global Settings (Hero Image, Admins, QRs)
+    // Handle Mobile Redirect Login Result
+    getRedirectResult(auth).catch((err) => {
+      if (err && err.code) {
+        alert("Google Login Error (" + err.code + "): Check ki Firebase Authorized Domains mein aapka Vercel URL added hai ya nahi.");
+      }
+    });
+
+    // Secret 5-tap trigger on Footer to open #admin without showing any button
+    let footerTapCount = 0;
+    document.getElementById("secretAdminFooter").addEventListener("click", () => {
+      footerTapCount++;
+      if (footerTapCount >= 5) {
+        footerTapCount = 0;
+        window.location.hash = "#admin";
+      }
+      setTimeout(() => { footerTapCount = 0; }, 2500);
+    });
+
+    // Render Lower Category & Pre-Login Strip across pages
+    function renderSubNavBars() {
+      const hash = window.location.hash || "#home";
+      const isHome = hash === "#home" || hash === "";
+      const isWed = hash === "#weddings" || hash.startsWith("#event/");
+
+      const authHtml = currentUser
+        ? `<span class="user-chip">👤 ${currentUser.email.split("@")[0]} <button onclick="googleLogout()" style="background:var(--rose-red); color:#fff; border:none; border-radius:12px; padding:2px 8px; font-size:0.7rem; cursor:pointer;">Logout</button></span>`
+        : `<button onclick="googleLogin()" class="sub-nav-btn">🔑 Sign in with Google</button>`;
+
+      const barHtml = `
+        <a href="#home" class="sub-nav-btn ${isHome ? 'active' : ''}">🏠 Home</a>
+        <a href="#weddings" class="sub-nav-btn ${isWed ? 'active' : ''}">📁 Wedding Photos</a>
+        ${authHtml}
+      `;
+
+      ["mainSubNav", "weddingsSubNav", "eventSubNav", "adminSubNav"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = barHtml;
+      });
+    }
+
     async function loadSettings() {
       try {
         const snap = await getDoc(doc(db, "config", "main"));
@@ -869,7 +904,6 @@
       } catch (e) { console.error("Settings load err:", e); }
     }
 
-    // Load Wedding Folders
     async function loadEvents() {
       try {
         const snap = await getDocs(collection(db, "events"));
@@ -879,7 +913,6 @@
       } catch (e) { console.error("Events load err:", e); }
     }
 
-    // Auto-Delete Payment Requests Older Than 48 Hours (2 Days)
     async function cleanupOldRequests() {
       try {
         const snap = await getDocs(collection(db, "requests"));
@@ -891,36 +924,31 @@
             await deleteDoc(doc(db, "requests", d.id));
           }
         });
-      } catch (e) { console.error("Cleanup err:", e); }
+      } catch (e) {}
     }
 
-    // ==================== HASH ROUTING (NO REFRESH ON BACK) ====================
+    // Hash Routing (No Refresh on Back)
     function handleRoute() {
       const hash = window.location.hash || "#home";
       document.querySelectorAll(".view-page").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+      renderSubNavBars();
 
       if (hash.startsWith("#event/")) {
         const eventId = hash.replace("#event/", "");
         document.getElementById("page-event").classList.add("active");
-        document.getElementById("nav-weddings").classList.add("active");
         renderEventDetail(eventId);
       } else if (hash === "#weddings") {
         document.getElementById("page-weddings").classList.add("active");
-        document.getElementById("nav-weddings").classList.add("active");
         renderWeddingsList();
       } else if (hash === "#admin") {
         document.getElementById("page-admin").classList.add("active");
-        document.getElementById("nav-admin").classList.add("active");
         renderAdminPanel();
       } else {
         document.getElementById("page-home").classList.add("active");
-        document.getElementById("nav-home").classList.add("active");
       }
     }
     window.addEventListener("hashchange", handleRoute);
 
-    // Auth Listener
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       await loadSettings();
@@ -936,11 +964,16 @@
       return email.toLowerCase() === SUPER_ADMIN_EMAIL || (siteSettings.admins || []).map(e => e.toLowerCase()).includes(email.toLowerCase());
     }
 
+    // Mobile-Friendly Google Sign-In (Popup with Automatic Redirect Fallback)
     window.googleLogin = async () => {
       try {
         await signInWithPopup(auth, provider);
       } catch (e) {
-        alert("Login Error: " + e.message);
+        if (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request" || /Mobi|Android/i.test(navigator.userAgent)) {
+          await signInWithRedirect(auth, provider);
+        } else {
+          alert("Authentication Error (" + e.code + "): Firebase Console > Authentication > Sign-in method mein Google ON karein aur Authorized Domains mein Vercel URL add karein.");
+        }
       }
     };
 
@@ -949,7 +982,7 @@
       handleRoute();
     };
 
-    // ==================== RENDER WEDDING FOLDERS ====================
+    // Render Wedding Folders
     function renderWeddingsList() {
       const grid = document.getElementById("weddingsGrid");
       if (!allEvents.length) {
@@ -971,7 +1004,7 @@
       `).join("");
     }
 
-    // ==================== RENDER EVENT PAGE (PAYMENT OR HD GALLERY) ====================
+    // Render Event Detail (Payment or HD Gallery)
     async function renderEventDetail(eventId) {
       const box = document.getElementById("eventDynamicContainer");
       const ev = allEvents.find(x => x.id === eventId);
@@ -985,7 +1018,7 @@
           <div class="payment-card">
             <h2 style="font-family:'Cormorant Garamond',serif; color:var(--maroon); font-size:2rem;">${ev.title}</h2>
             <p style="font-size:0.88rem; color:var(--text-muted); margin:10px 0 20px;">
-              Photos access karne ke liye pehle apni <strong>Google Email ID</strong> se sign in karein. Aapka access aapki Email ID par hi active hoga.
+              Photos access karne ke liye pehle apni <strong>Google Email ID</strong> se sign in karein.
             </p>
             <button onclick="googleLogin()" class="btn-royal-maroon">🔐 Continue with Google</button>
           </div>
@@ -995,7 +1028,6 @@
 
       box.innerHTML = `<div class="payment-card"><p>Checking access for <strong>${currentUser.email}</strong>...</p></div>`;
 
-      // Check User Access in Firestore
       const accessId = `${eventId}_${currentUser.email.toLowerCase()}`;
       const accessSnap = await getDoc(doc(db, "access", accessId));
 
@@ -1008,7 +1040,6 @@
         }
       }
 
-      // Check if user already has a Pending / Declined request
       const reqSnap = await getDocs(collection(db, "requests"));
       let myReq = null;
       reqSnap.forEach(d => {
@@ -1072,7 +1103,6 @@
       `;
     }
 
-    // Compress Image to Base64 (~90KB so it fits inside Firestore easily)
     function compressImageToBase64(file, maxWidth = 650, quality = 0.65) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1095,8 +1125,7 @@
 
     window.submitPaymentProof = async (eventId, eventTitle, accessHours) => {
       const utr = document.getElementById("payUtr").value.trim();
-      const fileInput = document.getElementById("payScreenshot");
-      const file = fileInput.files[0];
+      const file = document.getElementById("payScreenshot").files[0];
 
       if (!utr && !file) {
         alert("Kripya UTR number dalein ya Payment Screenshot upload karein!");
@@ -1124,7 +1153,7 @@
       renderEventDetail(eventId);
     };
 
-    // ==================== APPROVED GALLERY + GOOGLE DRIVE AUTO FETCH + AI FACE SEARCH ====================
+    // Approved Gallery + Drive Auto-Fetch + Free AI Face Search
     async function renderApprovedGallery(ev, hrsLeft) {
       const box = document.getElementById("eventDynamicContainer");
       box.innerHTML = `
@@ -1147,7 +1176,6 @@
         </div>
       `;
 
-      // Extract Folder ID from link or raw ID
       let folderId = ev.driveFolderId || "";
       const match = folderId.match(/folders\/([a-zA-Z0-9_-]+)/);
       if (match) folderId = match[1];
@@ -1182,7 +1210,6 @@
       document.getElementById("lightboxModal").style.display = "flex";
     };
 
-    // Free Client-Side AI Face Search
     window.runFaceSearch = async (input) => {
       const file = input.files[0];
       if (!file || !currentLoadedPhotos.length) return;
@@ -1234,7 +1261,7 @@
       }
     };
 
-    // ==================== ADMIN PANEL (#admin) ====================
+    // ==================== HIDDEN ADMIN PANEL (#admin) ====================
     async function renderAdminPanel() {
       const area = document.getElementById("adminAuthArea");
       if (!currentUser) {
@@ -1291,7 +1318,6 @@
       btn.classList.add("active");
     };
 
-    // 1. Admin Requests Tab (Accept / Decline + Custom Hours + 48-hr Auto Delete)
     async function loadAdminRequests() {
       const box = document.getElementById("tab-requests");
       const snap = await getDocs(collection(db, "requests"));
@@ -1319,7 +1345,7 @@
                 <input type="number" id="hrs_${r.id}" value="${r.accessHours || 48}" style="width:65px; padding:3px 6px; border:1px solid var(--gold); border-radius:6px;">
               </div>
             </div>
-            ${r.screenshot ? `<img src="${r.screenshot}" onclick="openLightbox('${r.screenshot}')" style="width:75px; height:95px; object-fit:cover; border-radius:8px; border:1.5px solid var(--gold); cursor:pointer;" title="Click to view screenshot">` : ''}
+            ${r.screenshot ? `<img src="${r.screenshot}" onclick="openLightbox('${r.screenshot}')" style="width:75px; height:95px; object-fit:cover; border-radius:8px; border:1.5px solid var(--gold); cursor:pointer;">` : ''}
             <div style="display:flex; flex-direction:column; gap:6px;">
               <button onclick="approveRequest('${r.id}', '${r.eventId}', '${r.email}')" class="btn-royal-maroon" style="padding:7px 14px; font-size:0.78rem;">✅ Accept</button>
               <button onclick="declineRequest('${r.id}')" class="btn-royal-gold" style="padding:7px 14px; font-size:0.78rem;">❌ Decline</button>
@@ -1345,7 +1371,6 @@
       loadAdminRequests();
     };
 
-    // 2. Admin Wedding Folders Tab
     function renderAdminFoldersTab() {
       const box = document.getElementById("tab-folders");
       box.innerHTML = `
@@ -1410,7 +1435,6 @@
       renderAdminFoldersTab();
     };
 
-    // 3. Multi-QR Switcher Tab
     function renderAdminQrTab() {
       const box = document.getElementById("tab-qrs");
       const qrs = siteSettings.qrCodes || [];
@@ -1460,7 +1484,6 @@
       renderAdminQrTab();
     };
 
-    // 4. Hero Arch Photo Cropper + Multi-Admin Manager Tab
     function renderAdminDesignTab() {
       const box = document.getElementById("tab-design");
       box.innerHTML = `
@@ -1505,7 +1528,7 @@
       renderAdminDesignTab();
     };
 
-    // ==================== INTERACTIVE CANVAS CROPPER ====================
+    // Canvas Cropper
     let cropTarget = "hero";
     let cropImg = new Image();
     let cropScale = 1, cropX = 0, cropY = 0, isDragging = false, startX = 0, startY = 0;
