@@ -44,7 +44,7 @@
       border-bottom: 2px solid var(--gold);
     }
 
-    /* Clean Top Header (Only Brand Name + Book for Shoot) */
+    /* Clean Top Header: ONLY Name & Book for Shoot */
     header {
       position: sticky;
       top: 0;
@@ -98,7 +98,7 @@
       white-space: nowrap;
     }
 
-    /* Clear Lower Category Strip (Home + Wedding Folders + Pre-Login) */
+    /* Lower Navigation Bar (Home + Wedding Photos ONLY) */
     .sub-nav-bar {
       background: linear-gradient(90deg, var(--maroon-deep), var(--maroon), var(--maroon-deep));
       border-bottom: 2px solid var(--gold);
@@ -106,10 +106,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      position: relative;
-      z-index: 20;
     }
 
     .sub-nav-btn {
@@ -117,11 +115,10 @@
       color: #FFF8E7;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(243, 217, 153, 0.5);
-      padding: 7px 16px;
+      padding: 7px 18px;
       border-radius: 22px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      cursor: pointer;
       transition: 0.2s;
     }
 
@@ -129,18 +126,6 @@
       background: linear-gradient(180deg, #FFFDF7, #F5DFA9);
       color: var(--maroon-deep);
       border-color: var(--gold);
-    }
-
-    .user-chip {
-      background: rgba(0, 0, 0, 0.28);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      padding: 6px 12px;
-      border-radius: 22px;
-      font-size: 0.76rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
     }
 
     /* SPA Hash Views */
@@ -254,7 +239,6 @@
       margin-bottom: 20px;
     }
 
-    /* Buttons */
     .btn-royal-maroon, .btn-royal-gold {
       text-decoration: none;
       padding: 11px 24px;
@@ -416,15 +400,8 @@
       display: block;
       border-bottom: 2px solid var(--gold);
     }
-    .album-folder-info {
-      padding: 14px 16px;
-      text-align: center;
-    }
-    .album-folder-info h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      color: var(--maroon-deep);
-    }
+    .album-folder-info { padding: 14px 16px; text-align: center; }
+    .album-folder-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--maroon-deep); }
     .album-folder-info p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
     /* Payment & Gallery Cards */
@@ -698,7 +675,6 @@
           <div class="hero-subtitle">Wedding Photography & Cinematography</div>
           <div class="wedding-ribbon">Capturing Moments, Creating Memories...</div>
 
-          <!-- Only Get Your Wedding Photos button (Book for shoot removed from here) -->
           <div>
             <a href="#weddings" class="btn-royal-maroon">📸 Get Your Wedding Photos</a>
           </div>
@@ -710,8 +686,11 @@
       </div>
     </section>
 
-    <!-- Clear Lower Navigation Bar (Home + Wedding Folders + Pre-Login) -->
-    <div class="sub-nav-bar" id="mainSubNav"></div>
+    <!-- Lower Category Strip (Home + Wedding Photos ONLY, No Google Sign-In) -->
+    <div class="sub-nav-bar">
+      <a href="#home" class="sub-nav-btn active">🏠 Home</a>
+      <a href="#weddings" class="sub-nav-btn">📁 Wedding Photos</a>
+    </div>
 
     <!-- About Our Work -->
     <div class="about-strip">
@@ -740,7 +719,10 @@
 
   <!-- ==================== 2. WEDDING FOLDERS PAGE (#weddings) ==================== -->
   <section id="page-weddings" class="view-page">
-    <div class="sub-nav-bar" id="weddingsSubNav"></div>
+    <div class="sub-nav-bar">
+      <a href="#home" class="sub-nav-btn">🏠 Home</a>
+      <a href="#weddings" class="sub-nav-btn active">📁 Wedding Photos</a>
+    </div>
     <div class="container">
       <div class="ornate-heading"><h2>Wedding & Event Folders</h2></div>
       <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">
@@ -754,7 +736,10 @@
 
   <!-- ==================== 3. SINGLE EVENT PAYMENT / GALLERY PAGE (#event/<id>) ==================== -->
   <section id="page-event" class="view-page">
-    <div class="sub-nav-bar" id="eventSubNav"></div>
+    <div class="sub-nav-bar">
+      <a href="#home" class="sub-nav-btn">🏠 Home</a>
+      <a href="#weddings" class="sub-nav-btn active">📁 Wedding Photos</a>
+    </div>
     <div class="container">
       <div style="margin-bottom: 16px;">
         <button onclick="history.back()" class="btn-royal-gold" style="padding: 7px 16px; font-size: 0.8rem;">← Back to Folders</button>
@@ -765,7 +750,10 @@
 
   <!-- ==================== 4. HIDDEN ADMIN DASHBOARD (#admin) ==================== -->
   <section id="page-admin" class="view-page">
-    <div class="sub-nav-bar" id="adminSubNav"></div>
+    <div class="sub-nav-bar">
+      <a href="#home" class="sub-nav-btn">🏠 Home</a>
+      <a href="#weddings" class="sub-nav-btn">📁 Wedding Photos</a>
+    </div>
     <div class="container">
       <div class="ornate-heading"><h2>Master Admin Panel</h2></div>
       <div id="adminAuthArea"></div>
@@ -812,10 +800,10 @@
   </footer>
   <div class="royal-lace"></div>
 
-  <!-- Firebase + App Script -->
+  <!-- Firebase + App Script (Zero Google Popup Redirect Issues!) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -828,18 +816,15 @@
     };
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXPFRzbTMvNbdzGWZxUaj6JyorWOyIUXrT0dZV0F6HvbK63NuWZ4Y6OAVDykaaLrmk/exec";
-    const SUPER_ADMIN_EMAIL = "harmeet785096@gmail.com";
+    const ONLY_ADMIN_EMAIL = "harmeet785096@gmail.com";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" }); // Always show Google Email Selector
 
-    let currentUser = null;
+    let adminUser = null;
     let siteSettings = {
       heroImage: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85",
-      admins: [SUPER_ADMIN_EMAIL],
       qrCodes: [],
       activeQrIndex: 0
     };
@@ -847,14 +832,7 @@
     let currentLoadedPhotos = [];
     let faceModelsLoaded = false;
 
-    // Handle Mobile Redirect Login Result
-    getRedirectResult(auth).catch((err) => {
-      if (err && err.code) {
-        alert("Google Login Error (" + err.code + "): Check ki Firebase Authorized Domains mein aapka Vercel URL added hai ya nahi.");
-      }
-    });
-
-    // Secret 5-tap trigger on Footer to open #admin without showing any button
+    // Secret 5-tap trigger on Footer to open #admin
     let footerTapCount = 0;
     document.getElementById("secretAdminFooter").addEventListener("click", () => {
       footerTapCount++;
@@ -865,43 +843,18 @@
       setTimeout(() => { footerTapCount = 0; }, 2500);
     });
 
-    // Render Lower Category & Pre-Login Strip across pages
-    function renderSubNavBars() {
-      const hash = window.location.hash || "#home";
-      const isHome = hash === "#home" || hash === "";
-      const isWed = hash === "#weddings" || hash.startsWith("#event/");
-
-      const authHtml = currentUser
-        ? `<span class="user-chip">👤 ${currentUser.email.split("@")[0]} <button onclick="googleLogout()" style="background:var(--rose-red); color:#fff; border:none; border-radius:12px; padding:2px 8px; font-size:0.7rem; cursor:pointer;">Logout</button></span>`
-        : `<button onclick="googleLogin()" class="sub-nav-btn">🔑 Sign in with Google</button>`;
-
-      const barHtml = `
-        <a href="#home" class="sub-nav-btn ${isHome ? 'active' : ''}">🏠 Home</a>
-        <a href="#weddings" class="sub-nav-btn ${isWed ? 'active' : ''}">📁 Wedding Photos</a>
-        ${authHtml}
-      `;
-
-      ["mainSubNav", "weddingsSubNav", "eventSubNav", "adminSubNav"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = barHtml;
-      });
-    }
-
     async function loadSettings() {
       try {
         const snap = await getDoc(doc(db, "config", "main"));
         if (snap.exists()) {
           siteSettings = { ...siteSettings, ...snap.data() };
-          if (!siteSettings.admins.includes(SUPER_ADMIN_EMAIL)) {
-            siteSettings.admins.unshift(SUPER_ADMIN_EMAIL);
-          }
           if (siteSettings.heroImage) {
             document.getElementById("heroArchImg").src = siteSettings.heroImage;
           }
         } else {
           await setDoc(doc(db, "config", "main"), siteSettings);
         }
-      } catch (e) { console.error("Settings load err:", e); }
+      } catch (e) { console.error("Settings err:", e); }
     }
 
     async function loadEvents() {
@@ -910,7 +863,7 @@
         allEvents = [];
         snap.forEach(d => allEvents.push({ id: d.id, ...d.data() }));
         renderWeddingsList();
-      } catch (e) { console.error("Events load err:", e); }
+      } catch (e) { console.error("Events err:", e); }
     }
 
     async function cleanupOldRequests() {
@@ -931,7 +884,6 @@
     function handleRoute() {
       const hash = window.location.hash || "#home";
       document.querySelectorAll(".view-page").forEach(p => p.classList.remove("active"));
-      renderSubNavBars();
 
       if (hash.startsWith("#event/")) {
         const eventId = hash.replace("#event/", "");
@@ -950,37 +902,16 @@
     window.addEventListener("hashchange", handleRoute);
 
     onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
+      if (user && user.email && user.email.toLowerCase() === ONLY_ADMIN_EMAIL) {
+        adminUser = user;
+        cleanupOldRequests();
+      } else {
+        adminUser = null;
+      }
       await loadSettings();
       await loadEvents();
       handleRoute();
-      if (user && isAdmin(user.email)) {
-        cleanupOldRequests();
-      }
     });
-
-    function isAdmin(email) {
-      if (!email) return false;
-      return email.toLowerCase() === SUPER_ADMIN_EMAIL || (siteSettings.admins || []).map(e => e.toLowerCase()).includes(email.toLowerCase());
-    }
-
-    // Mobile-Friendly Google Sign-In (Popup with Automatic Redirect Fallback)
-    window.googleLogin = async () => {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (e) {
-        if (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request" || /Mobi|Android/i.test(navigator.userAgent)) {
-          await signInWithRedirect(auth, provider);
-        } else {
-          alert("Authentication Error (" + e.code + "): Firebase Console > Authentication > Sign-in method mein Google ON karein aur Authorized Domains mein Vercel URL add karein.");
-        }
-      }
-    };
-
-    window.googleLogout = async () => {
-      await signOut(auth);
-      handleRoute();
-    };
 
     // Render Wedding Folders
     function renderWeddingsList() {
@@ -1004,7 +935,7 @@
       `).join("");
     }
 
-    // Render Event Detail (Payment or HD Gallery)
+    // ==================== GUEST EVENT PAGE (SIMPLE EMAIL + QR/UTR/SCREENSHOT, NO GOOGLE LOGIN) ====================
     async function renderEventDetail(eventId) {
       const box = document.getElementById("eventDynamicContainer");
       const ev = allEvents.find(x => x.id === eventId);
@@ -1013,95 +944,105 @@
         return;
       }
 
-      if (!currentUser) {
-        box.innerHTML = `
-          <div class="payment-card">
-            <h2 style="font-family:'Cormorant Garamond',serif; color:var(--maroon); font-size:2rem;">${ev.title}</h2>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin:10px 0 20px;">
-              Photos access karne ke liye pehle apni <strong>Google Email ID</strong> se sign in karein.
-            </p>
-            <button onclick="googleLogin()" class="btn-royal-maroon">🔐 Continue with Google</button>
-          </div>
-        `;
-        return;
-      }
+      const savedEmail = localStorage.getItem("guest_email") || "";
+      const activeQr = (siteSettings.qrCodes && siteSettings.qrCodes[siteSettings.activeQrIndex]) || null;
 
-      box.innerHTML = `<div class="payment-card"><p>Checking access for <strong>${currentUser.email}</strong>...</p></div>`;
-
-      const accessId = `${eventId}_${currentUser.email.toLowerCase()}`;
-      const accessSnap = await getDoc(doc(db, "access", accessId));
-
-      if (accessSnap.exists()) {
-        const acc = accessSnap.data();
-        if (acc.expiresAt > Date.now()) {
-          const hrsLeft = Math.ceil((acc.expiresAt - Date.now()) / (1000 * 60 * 60));
-          renderApprovedGallery(ev, hrsLeft);
+      // Auto-check if savedEmail already has active access
+      if (savedEmail) {
+        const accessId = `${eventId}_${savedEmail.toLowerCase()}`;
+        const accessSnap = await getDoc(doc(db, "access", accessId));
+        if (accessSnap.exists() && accessSnap.data().expiresAt > Date.now()) {
+          const hrsLeft = Math.ceil((accessSnap.data().expiresAt - Date.now()) / (1000 * 60 * 60));
+          renderApprovedGallery(ev, hrsLeft, savedEmail);
           return;
         }
       }
 
-      const reqSnap = await getDocs(collection(db, "requests"));
-      let myReq = null;
-      reqSnap.forEach(d => {
-        const r = d.data();
-        if (r.eventId === eventId && r.email.toLowerCase() === currentUser.email.toLowerCase()) {
-          myReq = { id: d.id, ...r };
-        }
-      });
-
-      const activeQr = (siteSettings.qrCodes && siteSettings.qrCodes[siteSettings.activeQrIndex]) || null;
-
-      let statusBanner = "";
-      if (myReq && myReq.status === "pending") {
-        statusBanner = `
-          <div style="background:#FEF3C7; border:1.5px solid #D97706; padding:12px; border-radius:12px; margin-bottom:16px;">
-            <strong style="color:#92400E;">⏳ Payment Verification Pending!</strong>
-            <p style="font-size:0.8rem; color:#78350F; margin-top:4px;">Admin approve karte hi aapki photos khul jayengi.</p>
-            <button onclick="location.reload()" class="btn-royal-gold" style="margin-top:8px; padding:6px 14px; font-size:0.78rem;">🔄 Refresh Status</button>
-          </div>
-        `;
-      } else if (myReq && myReq.status === "declined") {
-        statusBanner = `
-          <div style="background:#FEE2E2; border:1.5px solid #DC2626; padding:12px; border-radius:12px; margin-bottom:16px;">
-            <strong style="color:#991B1B;">❌ Pichhli Payment Request Decline Hui Hai</strong>
-            <p style="font-size:0.8rem; color:#7F1D1D;">Kripya sahi UTR number ya clear payment screenshot dobara submit karein.</p>
-          </div>
-        `;
-      }
-
       box.innerHTML = `
         <div class="payment-card">
-          <span style="font-size:0.75rem; background:var(--maroon); color:#FFE6A3; padding:4px 12px; border-radius:20px;">Logged in: ${currentUser.email}</span>
-          <h2 style="font-family:'Cormorant Garamond',serif; color:var(--maroon-deep); font-size:2.1rem; margin-top:10px;">${ev.title}</h2>
-          <p style="font-size:0.85rem; color:var(--text-muted);">Unlock all HD wedding photos for <strong>${ev.accessHours || 48} Hours</strong></p>
+          <h2 style="font-family:'Cormorant Garamond',serif; color:var(--maroon-deep); font-size:2.1rem;">${ev.title}</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">Unlock all HD wedding photos for <strong>${ev.accessHours || 48} Hours</strong></p>
 
-          ${statusBanner}
+          <!-- Quick Check Access Box (For Already Paid Guests) -->
+          <div style="background:#FAF0DC; border:1.5px solid var(--gold); border-radius:14px; padding:14px; margin-bottom:18px;">
+            <p style="font-size:0.82rem; font-weight:700; color:var(--maroon); margin-bottom:8px;">🔓 Pehle Pay Kar Chuke Hain? Email Daal Kar Kholein:</p>
+            <div style="display:flex; gap:8px;">
+              <input type="email" id="checkAccessEmail" class="form-control" value="${savedEmail}" placeholder="Apni Email ID dalein...">
+              <button onclick="checkGuestEmailAccess('${ev.id}')" class="btn-royal-maroon" style="white-space:nowrap; padding:10px 16px;">Open</button>
+            </div>
+            <div id="accessCheckMsg" style="font-size:0.8rem; margin-top:8px;"></div>
+          </div>
 
+          <hr style="border-color:var(--gold); margin:16px 0;">
+
+          <h3 style="font-family:'Cormorant Garamond',serif; color:var(--maroon); font-size:1.5rem;">New Access: Scan QR & Submit</h3>
           <div class="qr-box">
             ${activeQr
               ? `<p style="font-weight:700; color:var(--maroon); margin-bottom:6px;">Pay ${activeQr.label}</p><img src="${activeQr.image}" alt="UPI QR">`
-              : `<p style="font-size:0.85rem; color:var(--maroon);">UPI QR Code Admin dwara set kiya ja raha hai. Kripya WhatsApp par sampark karein.</p>`
+              : `<p style="font-size:0.85rem; color:var(--maroon);">UPI QR Code Admin dwara set kiya ja raha hai.</p>`
             }
           </div>
 
           <div class="form-group">
-            <label>Option 1: Enter 12-Digit UPI UTR / Ref Number</label>
+            <label>1. Apni Email ID (Isi Email par gallery khulegi) *</label>
+            <input type="email" id="guestPayEmail" class="form-control" value="${savedEmail}" placeholder="example@gmail.com">
+          </div>
+
+          <div class="form-group">
+            <label>2. UPI UTR / Transaction Number</label>
             <input type="text" id="payUtr" class="form-control" placeholder="e.g. 435612987451">
           </div>
 
-          <div style="text-align:center; font-size:0.8rem; font-weight:700; color:var(--gold-dark); margin:8px 0;">— OR (Dono mein se koi ek) —</div>
+          <div style="text-align:center; font-size:0.78rem; font-weight:700; color:var(--gold-dark); margin:6px 0;">— OR (UTR ya Screenshot mein se koi ek) —</div>
 
           <div class="form-group">
-            <label>Option 2: Upload Payment Screenshot</label>
+            <label>3. Upload Payment Screenshot</label>
             <input type="file" id="payScreenshot" accept="image/*" class="form-control">
           </div>
 
           <button onclick="submitPaymentProof('${ev.id}', '${ev.title.replace(/'/g, "")}', ${ev.accessHours || 48})" class="btn-royal-maroon" style="width:100%;">
-            ✅ Submit for Instant Approval
+            ✅ Submit Payment Details
           </button>
         </div>
       `;
     }
+
+    window.checkGuestEmailAccess = async (eventId) => {
+      const email = document.getElementById("checkAccessEmail").value.trim().toLowerCase();
+      const msg = document.getElementById("accessCheckMsg");
+      if (!email || !email.includes("@")) {
+        msg.innerHTML = `<span style="color:#B91C1C;">Sahi Email ID dalein!</span>`;
+        return;
+      }
+      localStorage.setItem("guest_email", email);
+      msg.innerHTML = `Checking...`;
+
+      const accessId = `${eventId}_${email}`;
+      const accessSnap = await getDoc(doc(db, "access", accessId));
+      const ev = allEvents.find(x => x.id === eventId);
+
+      if (accessSnap.exists() && accessSnap.data().expiresAt > Date.now()) {
+        const hrsLeft = Math.ceil((accessSnap.data().expiresAt - Date.now()) / (1000 * 60 * 60));
+        renderApprovedGallery(ev, hrsLeft, email);
+        return;
+      }
+
+      // Check pending/declined status
+      const reqSnap = await getDocs(collection(db, "requests"));
+      let foundReq = null;
+      reqSnap.forEach(d => {
+        const r = d.data();
+        if (r.eventId === eventId && r.email === email) foundReq = r;
+      });
+
+      if (foundReq && foundReq.status === "pending") {
+        msg.innerHTML = `<span style="color:#B45309; font-weight:600;">⏳ Aapki request abhi Pending hai. Admin approve karte hi yahin se khul jayegi!</span>`;
+      } else if (foundReq && foundReq.status === "declined") {
+        msg.innerHTML = `<span style="color:#B91C1C; font-weight:600;">❌ Pichhli request Decline hui hai. Neeche sahi UTR/Screenshot dobara bhejein.</span>`;
+      } else {
+        msg.innerHTML = `<span style="color:#B91C1C;">Is Email par abhi active access nahi mila. Neeche QR pay karke submit karein.</span>`;
+      }
+    };
 
     function compressImageToBase64(file, maxWidth = 650, quality = 0.65) {
       return new Promise((resolve) => {
@@ -1124,13 +1065,14 @@
     }
 
     window.submitPaymentProof = async (eventId, eventTitle, accessHours) => {
+      const email = document.getElementById("guestPayEmail").value.trim().toLowerCase();
       const utr = document.getElementById("payUtr").value.trim();
       const file = document.getElementById("payScreenshot").files[0];
 
-      if (!utr && !file) {
-        alert("Kripya UTR number dalein ya Payment Screenshot upload karein!");
-        return;
-      }
+      if (!email || !email.includes("@")) return alert("Kripya apni sahi Email ID dalein!");
+      if (!utr && !file) return alert("Kripya UTR number dalein ya Payment Screenshot upload karein!");
+
+      localStorage.setItem("guest_email", email);
 
       let screenshotData = "";
       if (file) {
@@ -1141,25 +1083,24 @@
         eventId,
         eventTitle,
         accessHours,
-        email: currentUser.email.toLowerCase(),
-        userName: currentUser.displayName || "Guest",
+        email,
         utr: utr || "Screenshot Attached",
         screenshot: screenshotData,
         status: "pending",
         createdAt: Date.now()
       });
 
-      alert("Request submit ho gayi hai! Admin approve karte hi aapki gallery khul jayegi.");
+      alert("Submit ho gaya! Admin approve karte hi aap apni Email ID daal kar photos khol sakte hain.");
       renderEventDetail(eventId);
     };
 
     // Approved Gallery + Drive Auto-Fetch + Free AI Face Search
-    async function renderApprovedGallery(ev, hrsLeft) {
+    async function renderApprovedGallery(ev, hrsLeft, userEmail) {
       const box = document.getElementById("eventDynamicContainer");
       box.innerHTML = `
         <div class="gallery-toolbar">
           <div>
-            <span style="font-size:0.75rem; color:var(--gold-light);">✅ APPROVED • ${hrsLeft} HOURS LEFT</span>
+            <span style="font-size:0.75rem; color:var(--gold-light);">✅ APPROVED (${userEmail}) • ${hrsLeft} HRS LEFT</span>
             <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem;">${ev.title}</h2>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -1261,26 +1202,23 @@
       }
     };
 
-    // ==================== HIDDEN ADMIN PANEL (#admin) ====================
+    // ==================== ADMIN PANEL (ONLY harmeet785096@gmail.com, DIRECT EMAIL/PASSWORD LOGIN) ====================
     async function renderAdminPanel() {
       const area = document.getElementById("adminAuthArea");
-      if (!currentUser) {
+      if (!adminUser || adminUser.email.toLowerCase() !== ONLY_ADMIN_EMAIL) {
         area.innerHTML = `
           <div class="payment-card">
-            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--maroon);">Admin Google Sign-In</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin:10px 0 18px;">Sirf authorized Admin Gmail ID se hi yeh panel khulega.</p>
-            <button onclick="googleLogin()" class="btn-royal-maroon">🔐 Sign in with Google</button>
-          </div>
-        `;
-        return;
-      }
-
-      if (!isAdmin(currentUser.email)) {
-        area.innerHTML = `
-          <div class="payment-card">
-            <h3 style="color:#B91C1C;">⛔ Access Denied</h3>
-            <p style="font-size:0.85rem; margin:10px 0;"><strong>${currentUser.email}</strong> ko Admin access nahi hai.</p>
-            <button onclick="googleLogout()" class="btn-royal-gold">Logout</button>
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--maroon);">🔒 Restricted Admin Login</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:8px 0 16px;">Sirf <strong>${ONLY_ADMIN_EMAIL}</strong> hi login kar sakti hai.</p>
+            <div class="form-group">
+              <label>Admin Email ID</label>
+              <input type="email" id="admEmail" class="form-control" value="${ONLY_ADMIN_EMAIL}">
+            </div>
+            <div class="form-group">
+              <label>Admin Password (Pehli baar jo password daloge wahi set ho jayega)</label>
+              <input type="password" id="admPass" class="form-control" placeholder="Enter secret password (min 6 chars)">
+            </div>
+            <button onclick="loginOnlyAdmin()" class="btn-royal-maroon" style="width:100%;">Unlock Admin Panel</button>
           </div>
         `;
         return;
@@ -1288,15 +1226,15 @@
 
       area.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-          <span style="font-size:0.82rem; font-weight:600; color:var(--maroon);">👑 Admin: ${currentUser.email}</span>
-          <button onclick="googleLogout()" class="btn-royal-gold" style="padding:6px 14px; font-size:0.78rem;">Logout</button>
+          <span style="font-size:0.82rem; font-weight:600; color:var(--maroon);">👑 Super Admin: ${adminUser.email}</span>
+          <button onclick="adminLogout()" class="btn-royal-gold" style="padding:6px 14px; font-size:0.78rem;">Logout</button>
         </div>
 
         <div class="admin-tabs">
           <button class="admin-tab-btn active" onclick="switchAdminTab('tab-requests', this)">💳 Payment Requests</button>
           <button class="admin-tab-btn" onclick="switchAdminTab('tab-folders', this)">📁 Wedding Folders</button>
           <button class="admin-tab-btn" onclick="switchAdminTab('tab-qrs', this)">📲 Manage QRs</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('tab-design', this)">🖼️ Hero Photo & Admins</button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('tab-design', this)">🖼️ Front Page Photo</button>
         </div>
 
         <div id="tab-requests" class="admin-panel-box">Loading requests...</div>
@@ -1310,6 +1248,37 @@
       renderAdminQrTab();
       renderAdminDesignTab();
     }
+
+    window.loginOnlyAdmin = async () => {
+      const email = document.getElementById("admEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("admPass").value;
+      if (email !== ONLY_ADMIN_EMAIL) {
+        return alert("⛔ Access Denied! Sirf harmeet785096@gmail.com hi allowed hai.");
+      }
+      if (!pass || pass.length < 6) {
+        return alert("Kam se kam 6 characters ka password dalein!");
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+          try {
+            await createUserWithEmailAndPassword(auth, email, pass);
+            alert("✅ Admin Account set ho gaya! Aage se yahi password use karna.");
+          } catch (createErr) {
+            alert("Login Error: " + createErr.message + "\n(Firebase Console > Authentication > Sign-in method mein Email/Password ON karein)");
+          }
+        } else {
+          alert("Login Error: " + err.message);
+        }
+      }
+    };
+
+    window.adminLogout = async () => {
+      await signOut(auth);
+      adminUser = null;
+      renderAdminPanel();
+    };
 
     window.switchAdminTab = (tabId, btn) => {
       document.querySelectorAll(".admin-panel-box").forEach(b => b.style.display = "none");
@@ -1490,43 +1459,8 @@
         <h3 style="color:var(--maroon); margin-bottom:8px;">Change Front Page Arch Photo (Same Royal Border)</h3>
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Nayi photo select karke crop karein — golden arch border bilkul wahi rahega.</p>
         <input type="file" accept="image/*" class="form-control" onchange="openCropperFor(this, 'hero')">
-
-        <hr style="margin:22px 0; border-color:var(--gold);">
-        <h3 style="color:var(--maroon); margin-bottom:8px;">Manage Admin Gmail IDs</h3>
-        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Super Admin (${SUPER_ADMIN_EMAIL}) permanent rahegi. Naye photographer ki Gmail yahan jodein:</p>
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <input type="email" id="newAdminEmail" class="form-control" placeholder="photographer@gmail.com">
-          <button onclick="addAdminEmail()" class="btn-royal-maroon">Add</button>
-        </div>
-        <div>
-          ${(siteSettings.admins || []).map(em => `
-            <div class="req-card" style="padding:8px 12px;">
-              <span style="font-size:0.84rem; font-weight:600;">${em}</span>
-              ${em.toLowerCase() === SUPER_ADMIN_EMAIL
-                ? `<span class="badge-approved">Super Admin</span>`
-                : `<button onclick="removeAdminEmail('${em}')" style="background:#B91C1C; color:#fff; border:none; padding:4px 10px; border-radius:6px; font-size:0.75rem; cursor:pointer;">Remove</button>`
-              }
-            </div>
-          `).join("")}
-        </div>
       `;
     }
-
-    window.addAdminEmail = async () => {
-      const em = document.getElementById("newAdminEmail").value.trim().toLowerCase();
-      if (!em || !em.includes("@")) return alert("Sahi Gmail ID dalein!");
-      if (!siteSettings.admins.includes(em)) {
-        siteSettings.admins.push(em);
-        await setDoc(doc(db, "config", "main"), siteSettings);
-      }
-      renderAdminDesignTab();
-    };
-
-    window.removeAdminEmail = async (em) => {
-      siteSettings.admins = siteSettings.admins.filter(x => x !== em);
-      await setDoc(doc(db, "config", "main"), siteSettings);
-      renderAdminDesignTab();
-    };
 
     // Canvas Cropper
     let cropTarget = "hero";
