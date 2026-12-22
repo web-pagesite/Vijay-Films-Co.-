@@ -44,7 +44,6 @@
       border-bottom: 2px solid var(--gold);
     }
 
-    /* Clean Top Header: ONLY Name & Book for Shoot */
     header {
       position: sticky;
       top: 0;
@@ -98,7 +97,6 @@
       white-space: nowrap;
     }
 
-    /* Lower Navigation Bar (Home + Wedding Photos ONLY) */
     .sub-nav-bar {
       background: linear-gradient(90deg, var(--maroon-deep), var(--maroon), var(--maroon-deep));
       border-bottom: 2px solid var(--gold);
@@ -128,12 +126,10 @@
       border-color: var(--gold);
     }
 
-    /* SPA Hash Views */
     .view-page { display: none; flex: 1; }
     .view-page.active { display: block; animation: fadeIn 0.22s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero Banner */
     .hero-wrapper {
       position: relative;
       background: radial-gradient(circle at 30% 50%, rgba(255, 250, 235, 0.96) 0%, rgba(246, 224, 181, 0.92) 55%, rgba(227, 185, 114, 0.95) 100%);
@@ -266,14 +262,14 @@
     }
     .btn-royal-maroon:hover, .btn-royal-gold:hover { transform: translateY(-2px); }
 
-    /* Arch Photo Slider (Fixed Arch Border, Swipeable Slides Inside) */
+    /* Arch Photo Slider (320x280 ratio) */
     .couple-showcase {
       position: relative;
       padding: 10px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-light));
       border-radius: 180px 180px 22px 22px;
       box-shadow: 0 12px 30px rgba(77, 8, 15, 0.25);
-      max-width: 400px;
+      max-width: 390px;
       margin: 0 auto;
       width: 100%;
     }
@@ -292,7 +288,7 @@
     .couple-showcase .slider-track img {
       flex: 0 0 100%;
       width: 100%;
-      height: 345px;
+      aspect-ratio: 320 / 280;
       object-fit: cover;
       scroll-snap-align: start;
       display: block;
@@ -317,7 +313,7 @@
     .slide-arrow.prev { left: 14px; }
     .slide-arrow.next { right: 14px; }
 
-    /* About Strip + Swipeable Highlight Slider */
+    /* About Strip (Landscape 340x190 ratio) */
     .about-strip {
       max-width: 1060px;
       margin: 24px auto 34px;
@@ -353,7 +349,7 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.15fr 1.6fr;
+      grid-template-columns: 1.05fr 1.15fr 1.5fr;
       gap: 18px;
       align-items: center;
     }
@@ -365,13 +361,11 @@
       background: #fff;
       overflow: hidden;
     }
-    .photographer-frame .slider-track {
-      border-radius: 8px;
-    }
+    .photographer-frame .slider-track { border-radius: 8px; }
     .photographer-frame .slider-track img {
       flex: 0 0 100%;
       width: 100%;
-      height: 175px;
+      aspect-ratio: 340 / 190;
       object-fit: cover;
       scroll-snap-align: start;
       display: block;
@@ -402,12 +396,12 @@
     }
     .service-pill p { font-size: 0.74rem; font-weight: 600; color: var(--maroon-deep); line-height: 1.25; }
 
-    /* Container & Wedding Folder Cards */
+    /* Container & Wedding Folder Cards (Landscape 340x220 ratio) */
     .container { max-width: 1060px; margin: 0 auto; padding: 26px 16px 50px; }
 
     .folders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 20px;
     }
     .album-folder {
@@ -432,7 +426,7 @@
     }
     .album-folder img {
       width: 100%;
-      height: 220px;
+      aspect-ratio: 340 / 220;
       object-fit: cover;
       display: block;
       border-bottom: 2px solid var(--gold);
@@ -495,7 +489,7 @@
     }
     .hd-photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
       gap: 12px;
     }
     .hd-item {
@@ -513,6 +507,7 @@
       border-radius: 8px;
       display: block;
       cursor: pointer;
+      background: #f3e9d6;
     }
     .hd-dl-btn {
       position: absolute;
@@ -528,16 +523,65 @@
       font-weight: 600;
     }
 
-    /* ==================== CLEAN PROFESSIONAL ADMIN PANEL (#admin) ==================== */
-    #page-admin {
-      background: #F4F6F9;
-      color: #1E293B;
+    /* Fullscreen Swipeable Phone-Gallery Viewer */
+    .gallery-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 6, 0.96);
+      z-index: 400;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      color: #fff;
     }
-    .adm-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 20px 16px 50px;
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 8px;
     }
+    .lb-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      object-fit: contain;
+      user-select: none;
+    }
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .lb-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    /* Clean Professional Admin Panel */
+    #page-admin { background: #F4F6F9; color: #1E293B; }
+    .adm-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 50px; }
     .adm-topbar {
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
@@ -626,7 +670,7 @@
     .badge-pending { background: #FEF3C7; color: #92400E; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
     .badge-declined { background: #FEE2E2; color: #991B1B; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
 
-    /* Modal */
+    /* Smart Aspect-Ratio Cropper Modal */
     .modal {
       display: none;
       position: fixed;
@@ -648,15 +692,16 @@
       color: #0F172A;
     }
     #cropCanvas {
-      border: 2px solid #0F172A;
-      border-radius: 12px;
+      border: 2.5px solid #0F172A;
       max-width: 100%;
       touch-action: none;
       cursor: grab;
-      background: #eee;
+      background: #e2e8f0;
+      display: block;
+      margin: 0 auto;
     }
 
-    /* Floating WhatsApp ICON ONLY (No Text/Name) */
+    /* Floating WhatsApp ICON ONLY */
     .whatsapp-float {
       position: fixed;
       bottom: 20px;
@@ -700,7 +745,6 @@
 
   <div class="royal-lace"></div>
 
-  <!-- Clean Top Header: ONLY Name & Book for Shoot -->
   <header>
     <a href="#home" class="brand-logo">
       <div class="cam-badge">📷</div>
@@ -720,7 +764,6 @@
         <path d="M100 10 L112 45 L145 30 L128 65 L168 68 L135 90 L168 112 L128 115 L145 150 L112 135 L100 170 L88 135 L55 150 L72 115 L32 112 L65 90 L32 68 L72 65 L55 30 L88 45 Z"/>
       </svg>
 
-      <!-- Floral Decorations -->
       <svg class="floral-corner-left" viewBox="0 0 220 220">
         <g stroke="#D97706" stroke-width="2">
           <line x1="28" y1="0" x2="28" y2="185"/><line x1="52" y1="0" x2="52" y2="145"/><line x1="78" y1="0" x2="78" y2="105"/>
@@ -766,13 +809,11 @@
           <h1 class="hero-title">Vijay Films & Co.</h1>
           <div class="hero-subtitle">Wedding Photography & Cinematography</div>
           <div class="wedding-ribbon">Capturing Moments, Creating Memories...</div>
-
           <div>
             <a href="#weddings" class="btn-royal-maroon">📸 Get Your Wedding Photos</a>
           </div>
         </div>
 
-        <!-- Arch Photo Slider (Swipeable Wedding Highlights inside Royal Arch Border) -->
         <div class="couple-showcase">
           <button class="slide-arrow prev" onclick="slideTrack('heroSliderTrack', -1)">‹</button>
           <div class="slider-track" id="heroSliderTrack">
@@ -783,13 +824,11 @@
       </div>
     </section>
 
-    <!-- Lower Category Strip -->
     <div class="sub-nav-bar">
       <a href="#home" class="sub-nav-btn active">🏠 Home</a>
       <a href="#weddings" class="sub-nav-btn">📁 Wedding Photos</a>
     </div>
 
-    <!-- About Our Work + Swipeable Highlights Slider -->
     <div class="about-strip">
       <div class="about-card">
         <div class="ornate-heading"><h2>About Our Work</h2></div>
@@ -797,7 +836,7 @@
           <div class="photographer-frame">
             <button class="slide-arrow prev" style="width:26px; height:26px; left:8px;" onclick="slideTrack('aboutSliderTrack', -1)">‹</button>
             <div class="slider-track" id="aboutSliderTrack">
-              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80" alt="Wedding Highlights">
+              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80" alt="Wedding Highlights">
             </div>
             <button class="slide-arrow next" style="width:26px; height:26px; right:8px;" onclick="slideTrack('aboutSliderTrack', 1)">›</button>
           </div>
@@ -854,15 +893,15 @@
     <div class="adm-wrap" id="adminRootArea"></div>
   </section>
 
-  <!-- Cropper Modal -->
+  <!-- Exact Aspect-Ratio Cropper Modal -->
   <div class="modal" id="cropModal">
     <div class="modal-inner">
-      <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Crop & Fit Photo</h3>
-      <p style="font-size: 0.76rem; color: #64748B; margin-bottom: 10px;">Photo ko drag karein aur zoom slider se frame mein fit karein</p>
-      <canvas id="cropCanvas" width="320" height="320"></canvas>
+      <h3 id="cropTitle" style="font-size: 1.1rem; margin-bottom: 4px;">Crop & Fit Photo</h3>
+      <p id="cropHint" style="font-size: 0.75rem; color: #64748B; margin-bottom: 10px;">Exact frame size ke hisaab se photo drag & zoom karein</p>
+      <canvas id="cropCanvas" width="340" height="220"></canvas>
       <div style="margin: 12px 0;">
         <label style="font-size: 0.8rem; font-weight: 600;">Zoom: </label>
-        <input type="range" id="cropZoom" min="0.5" max="3" step="0.05" value="1" style="width: 70%;">
+        <input type="range" id="cropZoom" min="0.2" max="3" step="0.02" value="1" style="width: 70%;">
       </div>
       <div style="display: flex; gap: 10px; justify-content: center;">
         <button onclick="confirmCrop()" class="adm-btn">Save Cropped Photo</button>
@@ -871,32 +910,43 @@
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div class="modal" id="lightboxModal" onclick="this.style.display='none'">
-    <div class="modal-inner" style="max-width: 92vw; background: #111827; border-color: #374151;" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="" style="max-width: 100%; max-height: 75vh; border-radius: 10px; display: block; margin: 0 auto 12px;">
-      <div style="display: flex; gap: 10px; justify-content: center;">
-        <a id="lightboxDownload" href="#" target="_blank" download class="adm-btn-green" style="text-decoration:none; padding:9px 16px;">⬇ Download HD</a>
-        <button onclick="document.getElementById('lightboxModal').style.display='none'" class="adm-btn-outline">Close</button>
-      </div>
+  <!-- Fullscreen Swipeable Phone-Gallery Viewer -->
+  <div class="gallery-lightbox" id="swipeGalleryModal">
+    <div class="lb-top">
+      <span id="lbCounter" style="font-size:0.85rem; font-weight:600; color:#F3D999;">1 / 1</span>
+      <button onclick="closeSwipeGallery()" style="background:rgba(255,255,255,0.18); color:#fff; border:none; padding:6px 14px; border-radius:20px; font-weight:600; cursor:pointer;">✕ Close</button>
+    </div>
+    <div class="lb-stage" id="lbTouchStage">
+      <button class="lb-nav-btn" style="left:10px;" onclick="stepGallery(-1)">‹</button>
+      <img id="lbActiveImg" src="" alt="Wedding Photo">
+      <button class="lb-nav-btn" style="right:10px;" onclick="stepGallery(1)">›</button>
+    </div>
+    <div class="lb-bottom">
+      <a id="lbHdDownload" href="#" target="_blank" download class="btn-royal-gold" style="padding:9px 20px; font-size:0.84rem;">⬇ Download Full HD</a>
     </div>
   </div>
 
-  <!-- Floating WhatsApp ICON ONLY (No Name/Text) -->
+  <!-- Simple Image Preview Modal (For Payment Screenshots in Admin) -->
+  <div class="modal" id="ssPreviewModal" onclick="this.style.display='none'">
+    <div class="modal-inner" style="max-width: 92vw; background: #111827;" onclick="event.stopPropagation()">
+      <img id="ssPreviewImg" src="" style="max-width: 100%; max-height: 75vh; border-radius: 10px; display: block; margin: 0 auto 12px;">
+      <button onclick="document.getElementById('ssPreviewModal').style.display='none'" class="adm-btn-outline">Close</button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp ICON ONLY -->
   <a href="https://wa.me/919784449680?text=Hello%20Vijay%20Films%20%26%20Co.,%20mujhe%20wedding%20shoot%20ki%20details%20chahiye." target="_blank" class="whatsapp-float" aria-label="WhatsApp">
     <svg width="28" height="28" viewBox="0 0 32 32" fill="white">
       <path d="M16 2.9c-7.2 0-13.1 5.8-13.1 13 0 2.3.6 4.5 1.8 6.5L2.8 29.2l7-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13.1-5.8 13.1-13S23.2 2.9 16 2.9zm7.6 18.4c-.3.9-1.8 1.7-2.5 1.8-.7.1-1.5.2-2.4-.1-.6-.2-1.3-.4-2.2-.8-3.9-1.7-6.4-5.6-6.6-5.9-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.4-.4.8-.5 1.1-.5h.8c.3 0 .6-.1.9.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.2.8-.1.2-.3 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.7 1.3.4.2.7.3.8.5.1.2.1 1-.2 1.9z"/>
     </svg>
   </a>
 
-  <!-- Footer (Tap copyright 5 times to secretly open #admin) -->
   <footer>
     <p id="secretAdminFooter">© 2026 <strong>Vijay Films & Co.</strong> | Wedding Photography & Cinematography</p>
     <p style="font-size: 0.76rem; margin-top: 4px;">Call / WhatsApp: +91 9784449680</p>
   </footer>
   <div class="royal-lace"></div>
 
-  <!-- Firebase + App Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -914,7 +964,6 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXPFRzbTMvNbdzGWZxUaj6JyorWOyIUXrT0dZV0F6HvbK63NuWZ4Y6OAVDykaaLrmk/exec";
     const SUPER_ADMIN_EMAIL = "harmeet785096@gmail.com";
 
-    // Hardcoded QR options linked directly to uploaded GitHub files
     const QR_CATALOG = {
       "qr20.png": { file: "qr20.png", label: "₹20 Photo Pass" },
       "qr50.png": { file: "qr50.png", label: "₹50 Photo Pass" },
@@ -925,7 +974,6 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Automatic Guest Device Token (No Login / No Email Required for Guests)
     let guestDeviceId = localStorage.getItem("vijay_guest_uid");
     if (!guestDeviceId) {
       guestDeviceId = "guest_" + Date.now() + "_" + Math.random().toString(36).substring(2, 9);
@@ -934,21 +982,19 @@
 
     let adminUser = null;
     let siteSettings = {
-      heroSlides: [
-        "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85"
-      ],
-      aboutSlides: [
-        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80"
-      ],
+      heroSlides: ["https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85"],
+      aboutSlides: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80"],
       admins: [SUPER_ADMIN_EMAIL]
     };
     let allEvents = [];
     let currentLoadedPhotos = [];
+    let activeGalleryList = [];
+    let activeGalleryIndex = 0;
     let faceModelsLoaded = false;
-    let currentAdminSubPage = "menu"; // menu | requests | folders | sliders | admins
+    let currentAdminSubPage = "menu";
     let editingFolderId = null;
 
-    // Secret 5-tap trigger on Footer to open #admin
+    // Secret 5-tap trigger on Footer
     let footerTapCount = 0;
     document.getElementById("secretAdminFooter").addEventListener("click", () => {
       footerTapCount++;
@@ -959,7 +1005,6 @@
       setTimeout(() => { footerTapCount = 0; }, 2500);
     });
 
-    // Slider Next/Prev Helper
     window.slideTrack = (trackId, dir) => {
       const track = document.getElementById(trackId);
       if (track) track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
@@ -1027,7 +1072,6 @@
         (siteSettings.admins || []).map(x => x.toLowerCase()).includes(email.toLowerCase());
     }
 
-    // Hash Routing (No Refresh on Back)
     function handleRoute() {
       const hash = window.location.hash || "#home";
       document.querySelectorAll(".view-page").forEach(p => p.classList.remove("active"));
@@ -1060,7 +1104,6 @@
       handleRoute();
     });
 
-    // Render Wedding Folders
     function renderWeddingsList() {
       const grid = document.getElementById("weddingsGrid");
       if (!allEvents.length) {
@@ -1082,7 +1125,6 @@
       `).join("");
     }
 
-    // ==================== GUEST EVENT PAGE (NO EMAIL, NO LOGIN, ONLY UTR/SCREENSHOT) ====================
     async function renderEventDetail(eventId) {
       const box = document.getElementById("eventDynamicContainer");
       const ev = allEvents.find(x => x.id === eventId);
@@ -1093,7 +1135,6 @@
 
       box.innerHTML = `<div class="payment-card"><p>Checking gallery access...</p></div>`;
 
-      // Check Device Access in Firestore
       const accessId = `${eventId}_${guestDeviceId}`;
       const accessSnap = await getDoc(doc(db, "access", accessId));
 
@@ -1103,7 +1144,6 @@
         return;
       }
 
-      // Check if this device already submitted a request for this event
       const reqSnap = await getDocs(collection(db, "requests"));
       let myReq = null;
       reqSnap.forEach(d => {
@@ -1166,7 +1206,8 @@
 
     window.renderEventDetailReload = (eventId) => renderEventDetail(eventId);
 
-    function compressImageToBase64(file, maxWidth = 650, quality = 0.65) {
+    // Fix: Fill White Background Before JPEG Compression (Prevents Black Screenshot Issue)
+    function compressImageToBase64(file, maxWidth = 650, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1175,8 +1216,11 @@
             const canvas = document.createElement("canvas");
             let w = img.width, h = img.height;
             if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            canvas.width = w; canvas.height = h;
+            canvas.width = w;
+            canvas.height = h;
             const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
@@ -1194,7 +1238,7 @@
 
       let screenshotData = "";
       if (file) {
-        screenshotData = await compressImageToBase64(file, 600, 0.6);
+        screenshotData = await compressImageToBase64(file, 650, 0.72);
       }
 
       await addDoc(collection(db, "requests"), {
@@ -1212,7 +1256,7 @@
       renderEventDetail(eventId);
     };
 
-    // Approved Gallery + Drive Auto-Fetch + Free AI Face Search
+    // ==================== FAST GOOGLE DRIVE GALLERY + SWIPEABLE VIEWER ====================
     async function renderApprovedGallery(ev, hrsLeft) {
       const box = document.getElementById("eventDynamicContainer");
       box.innerHTML = `
@@ -1231,7 +1275,7 @@
         </div>
         <div id="faceSearchStatus" style="display:none; background:#FFFDF8; border:1.5px solid var(--gold); padding:10px 14px; border-radius:12px; margin-bottom:14px; font-size:0.84rem; font-weight:600; color:var(--maroon);"></div>
         <div id="hdGalleryGrid" class="hd-photo-grid">
-          <p style="grid-column:1/-1; text-align:center; padding:30px;">⏳ Loading HD wedding photos from studio cloud...</p>
+          <p style="grid-column:1/-1; text-align:center; padding:30px;">⏳ Loading HD wedding photos...</p>
         </div>
       `;
 
@@ -1241,34 +1285,78 @@
 
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?folderId=${encodeURIComponent(folderId)}`);
-        const photos = await res.json();
-        currentLoadedPhotos = photos;
-        displayPhotosGrid(photos);
+        const rawPhotos = await res.json();
+        // Build reliable fast CDN URLs from Drive File ID
+        currentLoadedPhotos = rawPhotos.map(p => ({
+          ...p,
+          fastThumb: `https://lh3.googleusercontent.com/d/${p.id}=w500`,
+          fastHd: `https://lh3.googleusercontent.com/d/${p.id}=w1800`
+        }));
+        displayPhotosGrid(currentLoadedPhotos);
       } catch (e) {
         document.getElementById("hdGalleryGrid").innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#B91C1C;">Photos load karne mein dikkat aayi. Check karein ki Drive folder 'Anyone with link' par share hai.</p>`;
       }
     }
 
     window.displayPhotosGrid = (photos) => {
+      activeGalleryList = photos || [];
       const grid = document.getElementById("hdGalleryGrid");
-      if (!photos || !photos.length) {
+      if (!activeGalleryList.length) {
         grid.innerHTML = `<p style="grid-column:1/-1; text-align:center;">Is folder mein abhi koi photo nahi hai.</p>`;
         return;
       }
-      grid.innerHTML = photos.map(p => `
+      grid.innerHTML = activeGalleryList.map((p, idx) => `
         <div class="hd-item">
-          <img src="${p.thumb}" loading="lazy" crossorigin="anonymous" onclick="openLightbox('${p.hd}')">
-          <a href="${p.hd}" target="_blank" download="${p.name}" class="hd-dl-btn">⬇ HD</a>
+          <img src="${p.fastThumb}" loading="lazy" onerror="this.onerror=null;this.src='${p.thumb}'" onclick="openSwipeGallery(${idx})">
+          <a href="${p.fastHd}" target="_blank" download="${p.name}" class="hd-dl-btn">⬇ HD</a>
         </div>
       `).join("");
     };
 
-    window.openLightbox = (hdUrl) => {
-      document.getElementById("lightboxImg").src = hdUrl;
-      document.getElementById("lightboxDownload").href = hdUrl;
-      document.getElementById("lightboxModal").style.display = "flex";
+    // Swipeable Phone-Gallery Viewer Functions
+    window.openSwipeGallery = (idx) => {
+      activeGalleryIndex = idx;
+      updateSwipeGalleryView();
+      document.getElementById("swipeGalleryModal").style.display = "flex";
     };
 
+    window.closeSwipeGallery = () => {
+      document.getElementById("swipeGalleryModal").style.display = "none";
+    };
+
+    window.stepGallery = (dir) => {
+      if (!activeGalleryList.length) return;
+      activeGalleryIndex = (activeGalleryIndex + dir + activeGalleryList.length) % activeGalleryList.length;
+      updateSwipeGalleryView();
+    };
+
+    function updateSwipeGalleryView() {
+      const p = activeGalleryList[activeGalleryIndex];
+      if (!p) return;
+      const imgEl = document.getElementById("lbActiveImg");
+      imgEl.src = p.fastHd;
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = p.hd; };
+      document.getElementById("lbCounter").innerText = `${activeGalleryIndex + 1} / ${activeGalleryList.length}`;
+      document.getElementById("lbHdDownload").href = p.fastHd;
+    }
+
+    // Touch Swipe Support inside Fullscreen Viewer
+    let touchStartX = 0;
+    const touchStage = document.getElementById("lbTouchStage");
+    touchStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    touchStage.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        stepGallery(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    window.openSsPreview = (src) => {
+      document.getElementById("ssPreviewImg").src = src;
+      document.getElementById("ssPreviewModal").style.display = "flex";
+    };
+
+    // Client-Side AI Face Search
     window.runFaceSearch = async (input) => {
       const file = input.files[0];
       if (!file || !currentLoadedPhotos.length) return;
@@ -1303,7 +1391,7 @@
           try {
             const img = new Image();
             img.crossOrigin = "anonymous";
-            img.src = currentLoadedPhotos[i].thumb;
+            img.src = currentLoadedPhotos[i].fastThumb;
             await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
             const detections = await faceapi.detectAllFaces(img).withFaceLandmarks().withFaceDescriptors();
             if (detections.some(d => matcher.findBestMatch(d.descriptor).label !== "unknown")) {
@@ -1320,7 +1408,7 @@
       }
     };
 
-    // ==================== SIMPLE PROFESSIONAL ADMIN DASHBOARD (#admin) ====================
+    // ==================== ADMIN DASHBOARD (BLANK EMAIL INPUT, LINE-WISE MENU) ====================
     function renderAdminRoot() {
       const root = document.getElementById("adminRootArea");
       if (!adminUser || !isAuthorizedAdmin(adminUser.email)) {
@@ -1330,7 +1418,7 @@
             <p style="font-size:0.8rem; color:#64748B; margin-bottom:14px;">Authorized Admin Email & Password dalein</p>
             <div style="margin-bottom:10px;">
               <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Email ID</label>
-              <input type="email" id="admEmail" class="adm-input" value="${SUPER_ADMIN_EMAIL}">
+              <input type="email" id="admEmail" class="adm-input" autocomplete="off" placeholder="Enter admin email">
             </div>
             <div style="margin-bottom:14px;">
               <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Password</label>
@@ -1440,7 +1528,6 @@
       renderAdminRoot();
     };
 
-    // SECTION 1: PAYMENT REQUESTS
     async function loadAdminRequestsPage() {
       const box = document.getElementById("adminSubContent");
       const snap = await getDocs(collection(db, "requests"));
@@ -1466,7 +1553,7 @@
               <input type="number" id="hrs_${r.id}" value="${r.accessHours || 48}" style="width:65px; padding:3px 6px; border:1px solid #CBD5E1; border-radius:6px;">
             </div>
           </div>
-          ${r.screenshot ? `<img src="${r.screenshot}" onclick="openLightbox('${r.screenshot}')" style="width:70px; height:90px; object-fit:cover; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer;">` : ''}
+          ${r.screenshot ? `<img src="${r.screenshot}" onclick="openSsPreview('${r.screenshot}')" style="width:70px; height:90px; object-fit:cover; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer; background:#fff;">` : ''}
           <div style="display:flex; flex-direction:column; gap:6px;">
             <button onclick="approveRequest('${r.id}', '${r.eventId}', '${r.deviceId}')" class="adm-btn-green">Accept</button>
             <button onclick="declineRequest('${r.id}')" class="adm-btn-red">Decline</button>
@@ -1492,7 +1579,6 @@
       loadAdminRequestsPage();
     };
 
-    // SECTION 2: WEDDING FOLDERS (ADD / EDIT / DELETE + SELECT QR FILE)
     let croppedFolderCover = "";
     function renderAdminFoldersPage() {
       const box = document.getElementById("adminSubContent");
@@ -1526,9 +1612,9 @@
             <input type="number" id="evHours" class="adm-input" value="${editingEv ? (editingEv.accessHours || 48) : 48}">
           </div>
           <div style="margin-bottom:14px;">
-            <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Folder Cover Photo (Crop & Fit)</label>
+            <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Folder Cover Photo (Landscape 340×220 exact fit)</label>
             <input type="file" accept="image/*" class="adm-input" onchange="openCropperFor(this, 'folder', -1)">
-            <img id="folderCoverPreview" src="${editingEv ? editingEv.coverImage : ''}" style="display:${editingEv ? 'block' : 'none'}; width:120px; height:95px; object-fit:cover; border-radius:8px; margin-top:8px; border:1px solid #CBD5E1;">
+            <img id="folderCoverPreview" src="${editingEv ? editingEv.coverImage : ''}" style="display:${editingEv ? 'block' : 'none'}; width:170px; aspect-ratio:340/220; object-fit:cover; border-radius:8px; margin-top:8px; border:1px solid #CBD5E1;">
           </div>
           <div style="display:flex; gap:8px;">
             <button onclick="saveWeddingFolder()" class="adm-btn">${editingEv ? 'Update Folder' : 'Publish Folder'}</button>
@@ -1541,7 +1627,7 @@
           ${allEvents.length ? allEvents.map(ev => `
             <div class="adm-item-row">
               <div style="display:flex; align-items:center; gap:10px;">
-                <img src="${ev.coverImage}" style="width:52px; height:52px; object-fit:cover; border-radius:8px;">
+                <img src="${ev.coverImage}" style="width:74px; aspect-ratio:340/220; object-fit:cover; border-radius:6px;">
                 <div>
                   <strong style="font-size:0.9rem;">${ev.title}</strong>
                   <p style="font-size:0.76rem; color:#64748B;">${ev.date || ''} • QR: ${ev.qrFile || 'qr50.png'} • ${ev.accessHours || 48} Hrs</p>
@@ -1607,7 +1693,6 @@
       renderAdminFoldersPage();
     };
 
-    // SECTION 3: FRONT PAGE PHOTO SLIDERS (HERO ARCH + ABOUT HIGHLIGHTS)
     function renderAdminSlidersPage() {
       const box = document.getElementById("adminSubContent");
       const hSlides = siteSettings.heroSlides || [];
@@ -1615,13 +1700,13 @@
 
       box.innerHTML = `
         <div class="adm-card">
-          <h4 style="margin-bottom:6px;">1. Main Arch Banner Slider Photos</h4>
-          <p style="font-size:0.78rem; color:#64748B; margin-bottom:10px;">Nayi photo crop karke add karein ya purani ko Edit/Delete karein (Users side mein slide karke dekhenge):</p>
+          <h4 style="margin-bottom:6px;">1. Main Arch Banner Slider Photos (320×280 Arch Fit)</h4>
+          <p style="font-size:0.78rem; color:#64748B; margin-bottom:10px;">Nayi photo crop karke add karein ya purani ko Edit/Delete karein:</p>
           <input type="file" accept="image/*" class="adm-input" onchange="openCropperFor(this, 'hero', -1)">
-          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:10px; margin-top:12px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(135px,1fr)); gap:10px; margin-top:12px;">
             ${hSlides.map((src, idx) => `
               <div style="border:1px solid #CBD5E1; border-radius:8px; padding:6px; text-align:center; background:#F8FAFC;">
-                <img src="${src}" style="width:100%; height:105px; object-fit:cover; border-radius:6px;">
+                <img src="${src}" style="width:100%; aspect-ratio:320/280; object-fit:cover; border-radius:40px 40px 6px 6px;">
                 <div style="display:flex; gap:4px; margin-top:6px; justify-content:center;">
                   <label class="adm-btn-outline" style="padding:4px 8px; font-size:0.72rem; cursor:pointer;">
                     Edit
@@ -1635,13 +1720,13 @@
         </div>
 
         <div class="adm-card">
-          <h4 style="margin-bottom:6px;">2. About Our Work — Highlight Slider Photos</h4>
-          <p style="font-size:0.78rem; color:#64748B; margin-bottom:10px;">Apni best shaadi ki photos add/edit/delete karein taaki clients aapka kaam slide karke dekh sakein:</p>
+          <h4 style="margin-bottom:6px;">2. About Our Work — Landscape Slider Photos (340×190 Exact Fit)</h4>
+          <p style="font-size:0.78rem; color:#64748B; margin-bottom:10px;">Apni best shaadi ki photos add/edit/delete karein:</p>
           <input type="file" accept="image/*" class="adm-input" onchange="openCropperFor(this, 'about', -1)">
-          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:10px; margin-top:12px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:10px; margin-top:12px;">
             ${aSlides.map((src, idx) => `
               <div style="border:1px solid #CBD5E1; border-radius:8px; padding:6px; text-align:center; background:#F8FAFC;">
-                <img src="${src}" style="width:100%; height:105px; object-fit:cover; border-radius:6px;">
+                <img src="${src}" style="width:100%; aspect-ratio:340/190; object-fit:cover; border-radius:6px;">
                 <div style="display:flex; gap:4px; margin-top:6px; justify-content:center;">
                   <label class="adm-btn-outline" style="padding:4px 8px; font-size:0.72rem; cursor:pointer;">
                     Edit
@@ -1665,13 +1750,12 @@
       renderAdminSlidersPage();
     };
 
-    // SECTION 4: MANAGE ADMINS (ADD / REMOVE)
     function renderAdminUsersPage() {
       const box = document.getElementById("adminSubContent");
       box.innerHTML = `
         <div class="adm-card">
           <h4 style="margin-bottom:6px;">Add New Admin</h4>
-          <p style="font-size:0.78rem; color:#64748B; margin-bottom:12px;">Naye photographer/partner ki Email ID add karein (Woh pehli baar login karte waqt apna password khud set kar lega):</p>
+          <p style="font-size:0.78rem; color:#64748B; margin-bottom:12px;">Naye photographer/partner ki Email ID add karein:</p>
           <div style="display:flex; gap:8px; margin-bottom:16px;">
             <input type="email" id="newAdminEmailInput" class="adm-input" placeholder="photographer@gmail.com">
             <button onclick="addNewAdminUser()" class="adm-btn" style="white-space:nowrap;">+ Add Admin</button>
@@ -1707,9 +1791,10 @@
       renderAdminUsersPage();
     };
 
-    // ==================== INTERACTIVE CANVAS CROPPER ====================
+    // ==================== EXACT ASPECT-RATIO SMART CROPPER ====================
     let cropTarget = "hero";
     let cropEditIndex = -1;
+    let cropW = 340, cropH = 220;
     let cropImg = new Image();
     let cropScale = 1, cropX = 0, cropY = 0, isDragging = false, startX = 0, startY = 0;
 
@@ -1718,14 +1803,32 @@
       if (!file) return;
       cropTarget = target;
       cropEditIndex = editIdx;
+
+      const canvas = document.getElementById("cropCanvas");
+      if (target === "hero") {
+        cropW = 320; cropH = 280;
+        canvas.style.borderRadius = "150px 150px 14px 14px";
+        document.getElementById("cropTitle").innerText = "Crop Hero Arch Photo";
+      } else if (target === "about") {
+        cropW = 340; cropH = 190;
+        canvas.style.borderRadius = "10px";
+        document.getElementById("cropTitle").innerText = "Crop About Section Landscape Photo";
+      } else {
+        cropW = 340; cropH = 220;
+        canvas.style.borderRadius = "10px";
+        document.getElementById("cropTitle").innerText = "Crop Wedding Folder Cover Photo";
+      }
+      canvas.width = cropW;
+      canvas.height = cropH;
+
       const reader = new FileReader();
       reader.onload = (e) => {
         cropImg = new Image();
         cropImg.onload = () => {
-          cropScale = Math.max(320 / cropImg.width, 320 / cropImg.height);
+          cropScale = Math.max(cropW / cropImg.width, cropH / cropImg.height);
           document.getElementById("cropZoom").value = cropScale;
-          cropX = (320 - cropImg.width * cropScale) / 2;
-          cropY = (320 - cropImg.height * cropScale) / 2;
+          cropX = (cropW - cropImg.width * cropScale) / 2;
+          cropY = (cropH - cropImg.height * cropScale) / 2;
           drawCropCanvas();
           document.getElementById("cropModal").style.display = "flex";
         };
@@ -1737,7 +1840,8 @@
     function drawCropCanvas() {
       const canvas = document.getElementById("cropCanvas");
       const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, 320, 320);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, cropW, cropH);
       ctx.drawImage(cropImg, cropX, cropY, cropImg.width * cropScale, cropImg.height * cropScale);
     }
 
@@ -1751,7 +1855,7 @@
     window.addEventListener("pointerup", () => { isDragging = false; });
 
     window.confirmCrop = async () => {
-      const dataUrl = canvasEl.toDataURL("image/jpeg", 0.8);
+      const dataUrl = canvasEl.toDataURL("image/jpeg", 0.82);
       if (cropTarget === "hero" || cropTarget === "about") {
         const listKey = cropTarget === "hero" ? "heroSlides" : "aboutSlides";
         siteSettings[listKey] = siteSettings[listKey] || [];
