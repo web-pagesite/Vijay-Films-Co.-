@@ -38,12 +38,34 @@
       flex-direction: column;
     }
 
+    /* Glowing & Animated Lighting Top/Bottom Lining Patti */
     .royal-lace {
-      height: 9px;
-      background: repeating-linear-gradient(90deg, var(--maroon) 0 18px, var(--gold) 18px 26px, var(--rose-red) 26px 44px, var(--gold) 44px 52px);
-      border-bottom: 2px solid var(--gold);
+      height: 10px;
+      position: relative;
+      overflow: hidden;
+      background: repeating-linear-gradient(90deg, var(--maroon) 0 18px, #FBBF24 18px 26px, var(--rose-red) 26px 44px, #FDE047 44px 52px);
+      border-bottom: 2px solid #FDE047;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.85), 0 2px 10px rgba(245, 158, 11, 0.65);
+      animation: laceGlowPulse 1.8s ease-in-out infinite alternate;
+    }
+    .royal-lace::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 251, 235, 0.85) 50%, transparent 100%);
+      width: 45%;
+      animation: laceLightSweep 2.4s linear infinite;
+    }
+    @keyframes laceGlowPulse {
+      0% { filter: brightness(1); box-shadow: 0 0 8px rgba(251, 191, 36, 0.6); }
+      100% { filter: brightness(1.3); box-shadow: 0 0 18px rgba(253, 224, 71, 0.95); }
+    }
+    @keyframes laceLightSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(340%); }
     }
 
+    /* Top Header: Full-Height Circle Touching Top & Bottom Edges */
     header {
       position: sticky;
       top: 0;
@@ -51,7 +73,8 @@
       background: linear-gradient(180deg, #FFFDF8 0%, #F8EBD4 100%);
       border-bottom: 2px solid var(--gold);
       box-shadow: 0 4px 15px rgba(77, 8, 15, 0.12);
-      padding: 11px 18px;
+      padding: 2px 16px;
+      min-height: 58px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -61,25 +84,34 @@
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       text-decoration: none;
     }
 
     .cam-badge {
-      width: 36px;
-      height: 36px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--maroon), var(--rose-red));
-      border: 2px solid var(--gold);
+      border: 2.5px solid var(--gold);
       display: grid;
       place-items: center;
       color: #FFF5D6;
-      font-size: 1rem;
+      font-size: 1.45rem;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(77, 8, 15, 0.25);
+    }
+    .cam-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 700;
       color: var(--maroon-deep);
     }
@@ -138,7 +170,6 @@
       padding: 32px 18px 42px;
     }
 
-    /* Celebratory Golden Fireworks & Sparkles Canvas */
     #festiveCanvas {
       position: absolute;
       inset: 0;
@@ -148,7 +179,6 @@
       z-index: 3;
     }
 
-    /* Faster, Noticeable Rotating Golden Mandala */
     .mandala-bg {
       position: absolute;
       top: -55px;
@@ -167,7 +197,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Glowing & Swaying Top Corner Wedding Lights & Garlands */
     .floral-corner-left, .floral-corner-right {
       position: absolute;
       top: -8px;
@@ -193,22 +222,11 @@
       50% { transform: scaleX(-1) rotate(2.8deg); }
     }
 
-    /* Glowing Fairy Bulbs Animation */
-    .fairy-bulb-1 {
-      animation: bulbGlowBright 1.3s ease-in-out infinite alternate;
-    }
-    .fairy-bulb-2 {
-      animation: bulbGlowBright 1.3s ease-in-out 0.65s infinite alternate;
-    }
+    .fairy-bulb-1 { animation: bulbGlowBright 1.3s ease-in-out infinite alternate; }
+    .fairy-bulb-2 { animation: bulbGlowBright 1.3s ease-in-out 0.65s infinite alternate; }
     @keyframes bulbGlowBright {
-      0% {
-        fill: #F59E0B;
-        filter: drop-shadow(0 0 2px #F59E0B);
-      }
-      100% {
-        fill: #FFFBEB;
-        filter: drop-shadow(0 0 10px #FDE047) drop-shadow(0 0 18px #F59E0B);
-      }
+      0% { fill: #F59E0B; filter: drop-shadow(0 0 2px #F59E0B); }
+      100% { fill: #FFFBEB; filter: drop-shadow(0 0 10px #FDE047) drop-shadow(0 0 18px #F59E0B); }
     }
 
     .floral-bottom-left, .floral-bottom-right {
@@ -798,7 +816,7 @@
 
   <header>
     <a href="#home" class="brand-logo">
-      <div class="cam-badge">📷</div>
+      <div class="cam-badge" id="ownerHeaderBadge">📷</div>
       <span class="brand-name">Vijay Films & Co.</span>
     </a>
     <a href="tel:+919784449680" class="btn-call-nav">📞 Book for Shoot</a>
@@ -807,10 +825,8 @@
   <!-- ==================== 1. HOME PAGE (#home) ==================== -->
   <main id="page-home" class="view-page active">
     <section class="hero-wrapper" id="heroSection">
-      <!-- Golden Firework & Sparkles Animation Layer -->
       <canvas id="festiveCanvas"></canvas>
 
-      <!-- Faster Rotating Golden Mandala -->
       <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" stroke="#9A6B21" stroke-width="1.5">
         <circle cx="100" cy="100" r="92" stroke-dasharray="5 3"/>
         <circle cx="100" cy="100" r="74"/>
@@ -819,7 +835,7 @@
         <path d="M100 8 L113 46 L148 28 L130 65 L172 68 L136 90 L172 112 L130 115 L148 152 L113 134 L100 172 L87 134 L52 152 L70 115 L28 112 L64 90 L28 68 L70 65 L52 28 L87 46 Z"/>
       </svg>
 
-      <!-- Glowing & Swaying Top Left Wedding Lights + Marigold Ladi -->
+      <!-- Glowing & Swaying Top Left Wedding Lights -->
       <svg class="floral-corner-left" viewBox="0 0 220 220">
         <g stroke="#F59E0B" stroke-width="2.2">
           <line x1="28" y1="0" x2="28" y2="195"/>
@@ -844,7 +860,6 @@
           <circle class="fairy-bulb-2" cx="82" cy="70" r="6"/>
           <circle class="fairy-bulb-1" cx="82" cy="92" r="6"/>
         </g>
-        <!-- Glowing Golden Bells -->
         <path class="fairy-bulb-2" d="M21 190 L35 190 L39 202 L17 202 Z"/>
         <path class="fairy-bulb-1" d="M47 150 L61 150 L65 161 L43 161 Z"/>
         <path class="fairy-bulb-2" d="M76 110 L88 110 L91 120 L73 120 Z"/>
@@ -854,7 +869,7 @@
         <circle cx="62" cy="18" r="18" fill="#B91C1C"/><circle cx="18" cy="58" r="17" fill="#B91C1C"/>
       </svg>
 
-      <!-- Glowing & Swaying Top Right Wedding Lights + Marigold Ladi -->
+      <!-- Glowing & Swaying Top Right Wedding Lights -->
       <svg class="floral-corner-right" viewBox="0 0 220 220">
         <g stroke="#F59E0B" stroke-width="2.2">
           <line x1="28" y1="0" x2="28" y2="195"/>
@@ -1008,7 +1023,7 @@
     </div>
   </div>
 
-  <!-- Fullscreen Swipeable Phone-Gallery Viewer (Handles Hardware Back Button Properly) -->
+  <!-- Fullscreen Swipeable Phone-Gallery Viewer -->
   <div class="gallery-lightbox" id="swipeGalleryModal">
     <div class="lb-top">
       <span id="lbCounter" style="font-size:0.85rem; font-weight:600; color:#F3D999;">1 / 1</span>
@@ -1080,6 +1095,7 @@
 
     let adminUser = null;
     let siteSettings = {
+      ownerDp: "",
       heroSlides: ["https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85"],
       aboutSlides: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80"],
       admins: [SUPER_ADMIN_EMAIL]
@@ -1092,7 +1108,7 @@
     let currentAdminSubPage = "menu";
     let editingFolderId = null;
 
-    // ==================== FESTIVE GOLDEN SPARKLES & PATAAKHE ANIMATION ====================
+    // Festive Golden Sparkles & Pataakhe Animation
     (function initFestiveFireworks() {
       const canvas = document.getElementById("festiveCanvas");
       const hero = document.getElementById("heroSection");
@@ -1108,7 +1124,6 @@
       resize();
       window.addEventListener("resize", resize);
 
-      // Ambient floating golden sparkles
       for (let i = 0; i < 28; i++) {
         sparkles.push({
           x: Math.random() * canvas.width,
@@ -1120,7 +1135,6 @@
         });
       }
 
-      // Celebratory golden firework burst
       function spawnFireworkBurst() {
         const cx = canvas.width * (0.15 + Math.random() * 0.7);
         const cy = canvas.height * (0.12 + Math.random() * 0.38);
@@ -1130,8 +1144,7 @@
           const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.2);
           const speed = 1.2 + Math.random() * 2.4;
           particles.push({
-            x: cx,
-            y: cy,
+            x: cx, y: cy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             life: 1,
@@ -1151,8 +1164,6 @@
 
       function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Draw floating golden sparkles
         for (const s of sparkles) {
           s.y += s.vy;
           s.alpha += s.dAlpha;
@@ -1163,19 +1174,14 @@
           ctx.fillStyle = `rgba(245, 158, 11, ${Math.max(0, Math.min(1, s.alpha))})`;
           ctx.fill();
         }
-
-        // Draw firework particles
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.03; // gentle gravity
+          p.vy += 0.03;
           p.vx *= 0.98;
           p.life -= p.decay;
-          if (p.life <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
           ctx.globalAlpha = p.life;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -1186,7 +1192,6 @@
           ctx.shadowBlur = 0;
           ctx.globalAlpha = 1;
         }
-
         requestAnimationFrame(animate);
       }
       animate();
@@ -1207,6 +1212,16 @@
       const track = document.getElementById(trackId);
       if (track) track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
     };
+
+    function renderOwnerHeaderDp() {
+      const badge = document.getElementById("ownerHeaderBadge");
+      if (!badge) return;
+      if (siteSettings.ownerDp) {
+        badge.innerHTML = `<img src="${siteSettings.ownerDp}" alt="Owner">`;
+      } else {
+        badge.innerHTML = `📷`;
+      }
+    }
 
     function renderHomeSliders() {
       const heroTrack = document.getElementById("heroSliderTrack");
@@ -1237,6 +1252,7 @@
         } else {
           await setDoc(doc(db, "config", "main"), siteSettings);
         }
+        renderOwnerHeaderDp();
         renderHomeSliders();
       } catch (e) { console.error("Settings err:", e); }
     }
@@ -1270,7 +1286,6 @@
         (siteSettings.admins || []).map(x => x.toLowerCase()).includes(email.toLowerCase());
     }
 
-    // Hash & Popstate Routing (Ensures Phone Back Button Closes Fullscreen Photo Instead of Leaving Grid)
     function handleRoute() {
       const modal = document.getElementById("swipeGalleryModal");
       if (modal && modal.style.display === "flex" && (!history.state || !history.state.photoViewer)) {
@@ -1379,7 +1394,7 @@
         statusBanner = `
           <div style="background:#FEE2E2; border:1.5px solid #DC2626; padding:12px; border-radius:12px; margin-bottom:16px;">
             <strong style="color:#991B1B;">❌ Pichhli Payment Request Decline Hui Hai</strong>
-            <p style="font-size:0.8rem; color:#7F1D1D;">Kripya sahi UTR number ya clear payment screenshot dobara submit karein.</p>
+            <p style="font-size:0.8rem; color:#7F1D1D;">Kripya sahi 12-digit UTR number ya clear payment screenshot dobara submit karein.</p>
           </div>
         `;
       }
@@ -1387,7 +1402,7 @@
       box.innerHTML = `
         <div class="payment-card">
           <h2 style="font-family:'Cormorant Garamond',serif; color:var(--maroon-deep); font-size:2.1rem;">${ev.title}</h2>
-          <p style="font-size:0.85rem; color:var(--text-muted);">Scan QR & submit UTR or Screenshot to unlock HD photos for <strong>${ev.accessHours || 48} Hours</strong></p>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Scan QR & submit 12-digit UTR or Screenshot to unlock HD photos for <strong>${ev.accessHours || 48} Hours</strong></p>
 
           ${statusBanner}
 
@@ -1397,8 +1412,8 @@
           </div>
 
           <div class="form-group">
-            <label>Option 1: Enter UPI UTR / Transaction Number</label>
-            <input type="text" id="payUtr" class="form-control" placeholder="e.g. 435612987451">
+            <label>Option 1: Enter 12-Digit UPI UTR Number</label>
+            <input type="text" id="payUtr" class="form-control" maxlength="12" inputmode="numeric" pattern="[0-9]{12}" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12)" placeholder="12-digit UTR number (e.g. 435612987451)">
           </div>
 
           <div style="text-align:center; font-size:0.78rem; font-weight:700; color:var(--gold-dark); margin:6px 0;">— OR (Dono mein se koi ek) —</div>
@@ -1444,7 +1459,12 @@
       const utr = document.getElementById("payUtr").value.trim();
       const file = document.getElementById("payScreenshot").files[0];
 
-      if (!utr && !file) return alert("Kripya UTR number dalein ya Payment Screenshot upload karein!");
+      if (!utr && !file) {
+        return alert("Kripya 12-digit UTR number dalein ya Payment Screenshot upload karein!");
+      }
+      if (utr && !/^\d{12}$/.test(utr)) {
+        return alert("UTR number poora 12 digit ka hona chahiye (na kam, na zyada)!");
+      }
 
       let screenshotData = "";
       if (file) {
@@ -1466,7 +1486,6 @@
       renderEventDetail(eventId);
     };
 
-    // ==================== DIRECT FILE DOWNLOAD (NO NEW TAB / NO LINK OPEN) ====================
     window.directDownloadPhoto = async (fileId, fileName) => {
       const directUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
       const cdnUrl = `https://lh3.googleusercontent.com/d/${fileId}=w2000`;
@@ -1485,7 +1504,6 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
       } catch (err) {
-        // Fallback: hidden iframe triggers Google Drive attachment download without opening any tab
         const iframe = document.createElement("iframe");
         iframe.style.display = "none";
         iframe.src = directUrl;
@@ -1494,7 +1512,6 @@
       }
     };
 
-    // ==================== GALLERY + SWIPEABLE VIEWER WITH HARDWARE BACK SUPPORT ====================
     async function renderApprovedGallery(ev, hrsLeft) {
       const box = document.getElementById("eventDynamicContainer");
       box.innerHTML = `
@@ -1554,7 +1571,6 @@
       activeGalleryIndex = idx;
       updateSwipeGalleryView();
       document.getElementById("swipeGalleryModal").style.display = "flex";
-      // Push history entry so phone's Back button closes viewer and returns to grid
       history.pushState({ photoViewer: true }, "", window.location.hash);
     };
 
@@ -1600,7 +1616,6 @@
       document.getElementById("ssPreviewModal").style.display = "flex";
     };
 
-    // AI Face Search
     window.runFaceSearch = async (input) => {
       const file = input.files[0];
       if (!file || !currentLoadedPhotos.length) return;
@@ -1706,8 +1721,8 @@
 
             <div class="adm-menu-row" onclick="openAdminSection('sliders')">
               <div>
-                <h4>3. Front Page Photo Sliders</h4>
-                <p>Arch banner aur About Our Work ke swipeable photos add/edit/delete karein</p>
+                <h4>3. Owner DP & Front Page Sliders</h4>
+                <p>Top Header Owner DP aur Arch/About sliders add/edit/delete karein</p>
               </div>
               <span style="font-size:1.2rem; color:#64748B;">›</span>
             </div>
@@ -1937,12 +1952,30 @@
       renderAdminFoldersPage();
     };
 
+    // SECTION 3: OWNER DP (TOP CIRCLE) + FRONT PAGE SLIDERS
     function renderAdminSlidersPage() {
       const box = document.getElementById("adminSubContent");
       const hSlides = siteSettings.heroSlides || [];
       const aSlides = siteSettings.aboutSlides || [];
 
       box.innerHTML = `
+        <div class="adm-card">
+          <h4 style="margin-bottom:6px;">0. Top Header Owner DP (Circle Logo)</h4>
+          <p style="font-size:0.78rem; color:#64748B; margin-bottom:10px;">Top bar ke gol circle mein owner ki photo lagayein, edit karein ya delete karein:</p>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <div style="width:68px; height:68px; border-radius:50%; border:2px solid #0F172A; overflow:hidden; display:grid; place-items:center; background:#F8FAFC; font-size:1.6rem;">
+              ${siteSettings.ownerDp ? `<img src="${siteSettings.ownerDp}" style="width:100%; height:100%; object-fit:cover;">` : '📷'}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <label class="adm-btn" style="cursor:pointer;">
+                ${siteSettings.ownerDp ? 'Edit / Change DP' : '+ Upload Owner DP'}
+                <input type="file" accept="image/*" style="display:none;" onchange="openCropperFor(this, 'ownerDp', -1)">
+              </label>
+              ${siteSettings.ownerDp ? `<button onclick="deleteOwnerDp()" class="adm-btn-red">Delete DP</button>` : ''}
+            </div>
+          </div>
+        </div>
+
         <div class="adm-card">
           <h4 style="margin-bottom:6px;">1. Main Arch Banner Slider Photos (320×280 Arch Fit)</h4>
           <p style="font-size:0.78rem; color:#64748B; margin-bottom:10px;">Nayi photo crop karke add karein ya purani ko Edit/Delete karein:</p>
@@ -1984,6 +2017,13 @@
         </div>
       `;
     }
+
+    window.deleteOwnerDp = async () => {
+      siteSettings.ownerDp = "";
+      await setDoc(doc(db, "config", "main"), siteSettings);
+      renderOwnerHeaderDp();
+      renderAdminSlidersPage();
+    };
 
     window.deleteSlide = async (type, idx) => {
       const arr = type === "hero" ? siteSettings.heroSlides : siteSettings.aboutSlides;
@@ -2049,7 +2089,11 @@
       cropEditIndex = editIdx;
 
       const canvas = document.getElementById("cropCanvas");
-      if (target === "hero") {
+      if (target === "ownerDp") {
+        cropW = 260; cropH = 260;
+        canvas.style.borderRadius = "50%";
+        document.getElementById("cropTitle").innerText = "Crop Owner Circle DP";
+      } else if (target === "hero") {
         cropW = 320; cropH = 280;
         canvas.style.borderRadius = "150px 150px 14px 14px";
         document.getElementById("cropTitle").innerText = "Crop Hero Arch Photo";
@@ -2099,8 +2143,13 @@
     window.addEventListener("pointerup", () => { isDragging = false; });
 
     window.confirmCrop = async () => {
-      const dataUrl = canvasEl.toDataURL("image/jpeg", 0.82);
-      if (cropTarget === "hero" || cropTarget === "about") {
+      const dataUrl = canvasEl.toDataURL("image/jpeg", 0.84);
+      if (cropTarget === "ownerDp") {
+        siteSettings.ownerDp = dataUrl;
+        await setDoc(doc(db, "config", "main"), siteSettings);
+        renderOwnerHeaderDp();
+        renderAdminSlidersPage();
+      } else if (cropTarget === "hero" || cropTarget === "about") {
         const listKey = cropTarget === "hero" ? "heroSlides" : "aboutSlides";
         siteSettings[listKey] = siteSettings[listKey] || [];
         if (cropEditIndex >= 0) {
