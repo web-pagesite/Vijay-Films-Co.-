@@ -130,7 +130,7 @@
 
     /* SPA Hash Views */
     .view-page { display: none; flex: 1; }
-    .view-page.active { display: block; animation: fadeIn 0.25s ease; }
+    .view-page.active { display: block; animation: fadeIn 0.22s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Hero Banner */
@@ -266,7 +266,7 @@
     }
     .btn-royal-maroon:hover, .btn-royal-gold:hover { transform: translateY(-2px); }
 
-    /* Arch Photo Frame */
+    /* Arch Photo Slider (Fixed Arch Border, Swipeable Slides Inside) */
     .couple-showcase {
       position: relative;
       padding: 10px;
@@ -277,16 +277,47 @@
       margin: 0 auto;
       width: 100%;
     }
-    .couple-showcase img {
+    .slider-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .slider-track::-webkit-scrollbar { display: none; }
+    .couple-showcase .slider-track {
+      border-radius: 172px 172px 16px 16px;
+      border: 3px solid #FFF8E7;
+    }
+    .couple-showcase .slider-track img {
+      flex: 0 0 100%;
       width: 100%;
       height: 345px;
       object-fit: cover;
-      border-radius: 172px 172px 16px 16px;
+      scroll-snap-align: start;
       display: block;
-      border: 3px solid #FFF8E7;
     }
 
-    /* About Strip */
+    .slide-arrow {
+      position: absolute;
+      top: 52%;
+      transform: translateY(-50%);
+      background: rgba(77, 8, 15, 0.78);
+      color: #FFE6A3;
+      border: 1.5px solid var(--gold);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+      z-index: 6;
+      display: grid;
+      place-items: center;
+    }
+    .slide-arrow.prev { left: 14px; }
+    .slide-arrow.next { right: 14px; }
+
+    /* About Strip + Swipeable Highlight Slider */
     .about-strip {
       max-width: 1060px;
       margin: 24px auto 34px;
@@ -322,21 +353,27 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 0.85fr 1.25fr 1.6fr;
+      grid-template-columns: 0.95fr 1.15fr 1.6fr;
       gap: 18px;
       align-items: center;
     }
     .photographer-frame {
+      position: relative;
       border: 3px solid var(--gold);
       border-radius: 12px;
       padding: 4px;
       background: #fff;
+      overflow: hidden;
     }
-    .photographer-frame img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
+    .photographer-frame .slider-track {
       border-radius: 8px;
+    }
+    .photographer-frame .slider-track img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      scroll-snap-align: start;
       display: block;
     }
     .services-4-grid {
@@ -404,9 +441,9 @@
     .album-folder-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--maroon-deep); }
     .album-folder-info p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
-    /* Payment & Gallery Cards */
+    /* Payment Card */
     .payment-card {
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
       background: #FFFDF8;
       border: 2.5px solid var(--gold);
@@ -491,47 +528,103 @@
       font-weight: 600;
     }
 
-    /* Admin Dashboard */
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      justify-content: center;
+    /* ==================== CLEAN PROFESSIONAL ADMIN PANEL (#admin) ==================== */
+    #page-admin {
+      background: #F4F6F9;
+      color: #1E293B;
     }
-    .admin-tab-btn {
+    .adm-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 50px;
+    }
+    .adm-topbar {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .adm-menu-list {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .adm-menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      border-bottom: 1px solid #E2E8F0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .adm-menu-row:last-child { border-bottom: none; }
+    .adm-menu-row:hover { background: #F8FAFC; }
+    .adm-menu-row h4 { font-size: 0.95rem; font-weight: 600; color: #0F172A; }
+    .adm-menu-row p { font-size: 0.78rem; color: #64748B; margin-top: 2px; }
+
+    .adm-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .adm-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+      color: #0F172A;
+    }
+    .adm-btn {
+      background: #0F172A;
+      color: #fff;
+      border: none;
       padding: 9px 16px;
-      border-radius: 24px;
-      border: 1.5px solid var(--gold);
-      background: #FFFDF8;
-      color: var(--maroon-deep);
-      font-weight: 600;
+      border-radius: 8px;
       font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .admin-tab-btn.active { background: var(--maroon); color: #FFF8E7; }
-    .admin-panel-box {
-      background: #FFFDF8;
-      border: 2px solid var(--gold);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 20px;
+    .adm-btn-outline {
+      background: #fff;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .req-card {
-      border: 1.5px solid var(--gold);
-      background: #FAF3E3;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+    .adm-btn-green { background: #16A34A; color: #fff; border: none; padding: 7px 13px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .adm-btn-red { background: #DC2626; color: #fff; border: none; padding: 7px 13px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .adm-item-row {
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
-    .badge-approved { background: #15803D; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
-    .badge-pending { background: #B45309; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
-    .badge-declined { background: #B91C1C; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .badge-approved { background: #DCFCE7; color: #166534; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+    .badge-pending { background: #FEF3C7; color: #92400E; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+    .badge-declined { background: #FEE2E2; color: #991B1B; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
 
     /* Modal */
     .modal {
@@ -545,44 +638,43 @@
       padding: 16px;
     }
     .modal-inner {
-      background: #FFFDF8;
-      border: 2.5px solid var(--gold);
-      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 16px;
       padding: 20px;
       max-width: 420px;
       width: 100%;
       text-align: center;
+      color: #0F172A;
     }
     #cropCanvas {
-      border: 2px solid var(--maroon);
-      border-radius: 14px;
+      border: 2px solid #0F172A;
+      border-radius: 12px;
       max-width: 100%;
       touch-action: none;
       cursor: grab;
       background: #eee;
     }
 
-    /* Floating WhatsApp Button */
+    /* Floating WhatsApp ICON ONLY (No Text/Name) */
     .whatsapp-float {
       position: fixed;
       bottom: 20px;
       right: 18px;
       z-index: 150;
-      background: linear-gradient(135deg, #25D366, #128C7E);
+      background: #25D366;
       color: #fff;
-      text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
       box-shadow: 0 6px 20px rgba(18, 140, 126, 0.45);
-      border: 2px solid #fff;
+      border: 2.5px solid #fff;
+      text-decoration: none;
       animation: pulseWA 2.2s infinite;
     }
-    @keyframes pulseWA { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes pulseWA { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 
     footer {
       background: var(--maroon-deep);
@@ -680,25 +772,34 @@
           </div>
         </div>
 
+        <!-- Arch Photo Slider (Swipeable Wedding Highlights inside Royal Arch Border) -->
         <div class="couple-showcase">
-          <img id="heroArchImg" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85" alt="Royal Indian Wedding">
+          <button class="slide-arrow prev" onclick="slideTrack('heroSliderTrack', -1)">‹</button>
+          <div class="slider-track" id="heroSliderTrack">
+            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85" alt="Royal Indian Wedding">
+          </div>
+          <button class="slide-arrow next" onclick="slideTrack('heroSliderTrack', 1)">›</button>
         </div>
       </div>
     </section>
 
-    <!-- Lower Category Strip (Home + Wedding Photos ONLY, No Google Sign-In) -->
+    <!-- Lower Category Strip -->
     <div class="sub-nav-bar">
       <a href="#home" class="sub-nav-btn active">🏠 Home</a>
       <a href="#weddings" class="sub-nav-btn">📁 Wedding Photos</a>
     </div>
 
-    <!-- About Our Work -->
+    <!-- About Our Work + Swipeable Highlights Slider -->
     <div class="about-strip">
       <div class="about-card">
         <div class="ornate-heading"><h2>About Our Work</h2></div>
         <div class="about-grid">
           <div class="photographer-frame">
-            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80" alt="Vijay Photographer">
+            <button class="slide-arrow prev" style="width:26px; height:26px; left:8px;" onclick="slideTrack('aboutSliderTrack', -1)">‹</button>
+            <div class="slider-track" id="aboutSliderTrack">
+              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80" alt="Wedding Highlights">
+            </div>
+            <button class="slide-arrow next" style="width:26px; height:26px; right:8px;" onclick="slideTrack('aboutSliderTrack', 1)">›</button>
           </div>
           <div>
             <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
@@ -748,49 +849,44 @@
     </div>
   </section>
 
-  <!-- ==================== 4. HIDDEN ADMIN DASHBOARD (#admin) ==================== -->
+  <!-- ==================== 4. SIMPLE PROFESSIONAL ADMIN DASHBOARD (#admin) ==================== -->
   <section id="page-admin" class="view-page">
-    <div class="sub-nav-bar">
-      <a href="#home" class="sub-nav-btn">🏠 Home</a>
-      <a href="#weddings" class="sub-nav-btn">📁 Wedding Photos</a>
-    </div>
-    <div class="container">
-      <div class="ornate-heading"><h2>Master Admin Panel</h2></div>
-      <div id="adminAuthArea"></div>
-    </div>
+    <div class="adm-wrap" id="adminRootArea"></div>
   </section>
 
   <!-- Cropper Modal -->
   <div class="modal" id="cropModal">
     <div class="modal-inner">
-      <h3 style="font-family: 'Cormorant Garamond', serif; color: var(--maroon); font-size: 1.5rem; margin-bottom: 8px;">Crop & Fit Photo</h3>
-      <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">Photo ko drag karein aur zoom slider se frame mein fit karein</p>
+      <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Crop & Fit Photo</h3>
+      <p style="font-size: 0.76rem; color: #64748B; margin-bottom: 10px;">Photo ko drag karein aur zoom slider se frame mein fit karein</p>
       <canvas id="cropCanvas" width="320" height="320"></canvas>
       <div style="margin: 12px 0;">
         <label style="font-size: 0.8rem; font-weight: 600;">Zoom: </label>
         <input type="range" id="cropZoom" min="0.5" max="3" step="0.05" value="1" style="width: 70%;">
       </div>
       <div style="display: flex; gap: 10px; justify-content: center;">
-        <button onclick="confirmCrop()" class="btn-royal-maroon">Save Cropped Photo</button>
-        <button onclick="closeCropModal()" class="btn-royal-gold">Cancel</button>
+        <button onclick="confirmCrop()" class="adm-btn">Save Cropped Photo</button>
+        <button onclick="closeCropModal()" class="adm-btn-outline">Cancel</button>
       </div>
     </div>
   </div>
 
   <!-- Lightbox Modal -->
   <div class="modal" id="lightboxModal" onclick="this.style.display='none'">
-    <div class="modal-inner" style="max-width: 92vw; background: #1a0608; border-color: var(--gold);" onclick="event.stopPropagation()">
+    <div class="modal-inner" style="max-width: 92vw; background: #111827; border-color: #374151;" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="" style="max-width: 100%; max-height: 75vh; border-radius: 10px; display: block; margin: 0 auto 12px;">
       <div style="display: flex; gap: 10px; justify-content: center;">
-        <a id="lightboxDownload" href="#" target="_blank" download class="btn-royal-gold">⬇ Download HD</a>
-        <button onclick="document.getElementById('lightboxModal').style.display='none'" class="btn-royal-maroon">Close</button>
+        <a id="lightboxDownload" href="#" target="_blank" download class="adm-btn-green" style="text-decoration:none; padding:9px 16px;">⬇ Download HD</a>
+        <button onclick="document.getElementById('lightboxModal').style.display='none'" class="adm-btn-outline">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Floating WhatsApp Pop-up -->
-  <a href="https://wa.me/919784449680?text=Hello%20Vijay%20Films%20%26%20Co.,%20mujhe%20wedding%20shoot%20ki%20details%20chahiye." target="_blank" class="whatsapp-float">
-    💬 WhatsApp Us
+  <!-- Floating WhatsApp ICON ONLY (No Name/Text) -->
+  <a href="https://wa.me/919784449680?text=Hello%20Vijay%20Films%20%26%20Co.,%20mujhe%20wedding%20shoot%20ki%20details%20chahiye." target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="white">
+      <path d="M16 2.9c-7.2 0-13.1 5.8-13.1 13 0 2.3.6 4.5 1.8 6.5L2.8 29.2l7-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13.1-5.8 13.1-13S23.2 2.9 16 2.9zm7.6 18.4c-.3.9-1.8 1.7-2.5 1.8-.7.1-1.5.2-2.4-.1-.6-.2-1.3-.4-2.2-.8-3.9-1.7-6.4-5.6-6.6-5.9-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.4-.4.8-.5 1.1-.5h.8c.3 0 .6-.1.9.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.2.8-.1.2-.3 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.7 1.3.4.2.7.3.8.5.1.2.1 1-.2 1.9z"/>
+    </svg>
   </a>
 
   <!-- Footer (Tap copyright 5 times to secretly open #admin) -->
@@ -800,7 +896,7 @@
   </footer>
   <div class="royal-lace"></div>
 
-  <!-- Firebase + App Script (Zero Google Popup Redirect Issues!) -->
+  <!-- Firebase + App Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -816,21 +912,41 @@
     };
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXPFRzbTMvNbdzGWZxUaj6JyorWOyIUXrT0dZV0F6HvbK63NuWZ4Y6OAVDykaaLrmk/exec";
-    const ONLY_ADMIN_EMAIL = "harmeet785096@gmail.com";
+    const SUPER_ADMIN_EMAIL = "harmeet785096@gmail.com";
+
+    // Hardcoded QR options linked directly to uploaded GitHub files
+    const QR_CATALOG = {
+      "qr20.png": { file: "qr20.png", label: "₹20 Photo Pass" },
+      "qr50.png": { file: "qr50.png", label: "₹50 Photo Pass" },
+      "qr99.png": { file: "qr99.png", label: "₹99 Photo Pass" }
+    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    // Automatic Guest Device Token (No Login / No Email Required for Guests)
+    let guestDeviceId = localStorage.getItem("vijay_guest_uid");
+    if (!guestDeviceId) {
+      guestDeviceId = "guest_" + Date.now() + "_" + Math.random().toString(36).substring(2, 9);
+      localStorage.setItem("vijay_guest_uid", guestDeviceId);
+    }
+
     let adminUser = null;
     let siteSettings = {
-      heroImage: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85",
-      qrCodes: [],
-      activeQrIndex: 0
+      heroSlides: [
+        "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85"
+      ],
+      aboutSlides: [
+        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80"
+      ],
+      admins: [SUPER_ADMIN_EMAIL]
     };
     let allEvents = [];
     let currentLoadedPhotos = [];
     let faceModelsLoaded = false;
+    let currentAdminSubPage = "menu"; // menu | requests | folders | sliders | admins
+    let editingFolderId = null;
 
     // Secret 5-tap trigger on Footer to open #admin
     let footerTapCount = 0;
@@ -843,17 +959,42 @@
       setTimeout(() => { footerTapCount = 0; }, 2500);
     });
 
+    // Slider Next/Prev Helper
+    window.slideTrack = (trackId, dir) => {
+      const track = document.getElementById(trackId);
+      if (track) track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
+    };
+
+    function renderHomeSliders() {
+      const heroTrack = document.getElementById("heroSliderTrack");
+      const aboutTrack = document.getElementById("aboutSliderTrack");
+      const hSlides = (siteSettings.heroSlides && siteSettings.heroSlides.length)
+        ? siteSettings.heroSlides
+        : ["https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85"];
+      const aSlides = (siteSettings.aboutSlides && siteSettings.aboutSlides.length)
+        ? siteSettings.aboutSlides
+        : ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80"];
+
+      heroTrack.innerHTML = hSlides.map(src => `<img src="${src}" alt="Wedding Highlight">`).join("");
+      aboutTrack.innerHTML = aSlides.map(src => `<img src="${src}" alt="Work Highlight">`).join("");
+    }
+
     async function loadSettings() {
       try {
         const snap = await getDoc(doc(db, "config", "main"));
         if (snap.exists()) {
-          siteSettings = { ...siteSettings, ...snap.data() };
-          if (siteSettings.heroImage) {
-            document.getElementById("heroArchImg").src = siteSettings.heroImage;
+          const data = snap.data();
+          siteSettings = { ...siteSettings, ...data };
+          if (data.heroImage && (!data.heroSlides || !data.heroSlides.length)) {
+            siteSettings.heroSlides = [data.heroImage];
+          }
+          if (!siteSettings.admins.includes(SUPER_ADMIN_EMAIL)) {
+            siteSettings.admins.unshift(SUPER_ADMIN_EMAIL);
           }
         } else {
           await setDoc(doc(db, "config", "main"), siteSettings);
         }
+        renderHomeSliders();
       } catch (e) { console.error("Settings err:", e); }
     }
 
@@ -880,6 +1021,12 @@
       } catch (e) {}
     }
 
+    function isAuthorizedAdmin(email) {
+      if (!email) return false;
+      return email.toLowerCase() === SUPER_ADMIN_EMAIL ||
+        (siteSettings.admins || []).map(x => x.toLowerCase()).includes(email.toLowerCase());
+    }
+
     // Hash Routing (No Refresh on Back)
     function handleRoute() {
       const hash = window.location.hash || "#home";
@@ -894,7 +1041,7 @@
         renderWeddingsList();
       } else if (hash === "#admin") {
         document.getElementById("page-admin").classList.add("active");
-        renderAdminPanel();
+        renderAdminRoot();
       } else {
         document.getElementById("page-home").classList.add("active");
       }
@@ -902,13 +1049,13 @@
     window.addEventListener("hashchange", handleRoute);
 
     onAuthStateChanged(auth, async (user) => {
-      if (user && user.email && user.email.toLowerCase() === ONLY_ADMIN_EMAIL) {
+      await loadSettings();
+      if (user && isAuthorizedAdmin(user.email)) {
         adminUser = user;
         cleanupOldRequests();
       } else {
         adminUser = null;
       }
-      await loadSettings();
       await loadEvents();
       handleRoute();
     });
@@ -935,7 +1082,7 @@
       `).join("");
     }
 
-    // ==================== GUEST EVENT PAGE (SIMPLE EMAIL + QR/UTR/SCREENSHOT, NO GOOGLE LOGIN) ====================
+    // ==================== GUEST EVENT PAGE (NO EMAIL, NO LOGIN, ONLY UTR/SCREENSHOT) ====================
     async function renderEventDetail(eventId) {
       const box = document.getElementById("eventDynamicContainer");
       const ev = allEvents.find(x => x.id === eventId);
@@ -944,105 +1091,80 @@
         return;
       }
 
-      const savedEmail = localStorage.getItem("guest_email") || "";
-      const activeQr = (siteSettings.qrCodes && siteSettings.qrCodes[siteSettings.activeQrIndex]) || null;
+      box.innerHTML = `<div class="payment-card"><p>Checking gallery access...</p></div>`;
 
-      // Auto-check if savedEmail already has active access
-      if (savedEmail) {
-        const accessId = `${eventId}_${savedEmail.toLowerCase()}`;
-        const accessSnap = await getDoc(doc(db, "access", accessId));
-        if (accessSnap.exists() && accessSnap.data().expiresAt > Date.now()) {
-          const hrsLeft = Math.ceil((accessSnap.data().expiresAt - Date.now()) / (1000 * 60 * 60));
-          renderApprovedGallery(ev, hrsLeft, savedEmail);
-          return;
+      // Check Device Access in Firestore
+      const accessId = `${eventId}_${guestDeviceId}`;
+      const accessSnap = await getDoc(doc(db, "access", accessId));
+
+      if (accessSnap.exists() && accessSnap.data().expiresAt > Date.now()) {
+        const hrsLeft = Math.ceil((accessSnap.data().expiresAt - Date.now()) / (1000 * 60 * 60));
+        renderApprovedGallery(ev, hrsLeft);
+        return;
+      }
+
+      // Check if this device already submitted a request for this event
+      const reqSnap = await getDocs(collection(db, "requests"));
+      let myReq = null;
+      reqSnap.forEach(d => {
+        const r = d.data();
+        if (r.eventId === eventId && r.deviceId === guestDeviceId) {
+          myReq = { id: d.id, ...r };
         }
+      });
+
+      const qrInfo = QR_CATALOG[ev.qrFile] || QR_CATALOG["qr50.png"];
+
+      let statusBanner = "";
+      if (myReq && myReq.status === "pending") {
+        statusBanner = `
+          <div style="background:#FEF3C7; border:1.5px solid #D97706; padding:12px; border-radius:12px; margin-bottom:16px;">
+            <strong style="color:#92400E;">⏳ Payment Verification Pending!</strong>
+            <p style="font-size:0.8rem; color:#78350F; margin-top:4px;">Admin approve karte hi yahan refresh karne par photos khul jayengi.</p>
+            <button onclick="renderEventDetailReload('${ev.id}')" class="btn-royal-gold" style="margin-top:8px; padding:6px 14px; font-size:0.78rem;">🔄 Check Approval</button>
+          </div>
+        `;
+      } else if (myReq && myReq.status === "declined") {
+        statusBanner = `
+          <div style="background:#FEE2E2; border:1.5px solid #DC2626; padding:12px; border-radius:12px; margin-bottom:16px;">
+            <strong style="color:#991B1B;">❌ Pichhli Payment Request Decline Hui Hai</strong>
+            <p style="font-size:0.8rem; color:#7F1D1D;">Kripya sahi UTR number ya clear payment screenshot dobara submit karein.</p>
+          </div>
+        `;
       }
 
       box.innerHTML = `
         <div class="payment-card">
           <h2 style="font-family:'Cormorant Garamond',serif; color:var(--maroon-deep); font-size:2.1rem;">${ev.title}</h2>
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">Unlock all HD wedding photos for <strong>${ev.accessHours || 48} Hours</strong></p>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Scan QR & submit UTR or Screenshot to unlock HD photos for <strong>${ev.accessHours || 48} Hours</strong></p>
 
-          <!-- Quick Check Access Box (For Already Paid Guests) -->
-          <div style="background:#FAF0DC; border:1.5px solid var(--gold); border-radius:14px; padding:14px; margin-bottom:18px;">
-            <p style="font-size:0.82rem; font-weight:700; color:var(--maroon); margin-bottom:8px;">🔓 Pehle Pay Kar Chuke Hain? Email Daal Kar Kholein:</p>
-            <div style="display:flex; gap:8px;">
-              <input type="email" id="checkAccessEmail" class="form-control" value="${savedEmail}" placeholder="Apni Email ID dalein...">
-              <button onclick="checkGuestEmailAccess('${ev.id}')" class="btn-royal-maroon" style="white-space:nowrap; padding:10px 16px;">Open</button>
-            </div>
-            <div id="accessCheckMsg" style="font-size:0.8rem; margin-top:8px;"></div>
-          </div>
+          ${statusBanner}
 
-          <hr style="border-color:var(--gold); margin:16px 0;">
-
-          <h3 style="font-family:'Cormorant Garamond',serif; color:var(--maroon); font-size:1.5rem;">New Access: Scan QR & Submit</h3>
           <div class="qr-box">
-            ${activeQr
-              ? `<p style="font-weight:700; color:var(--maroon); margin-bottom:6px;">Pay ${activeQr.label}</p><img src="${activeQr.image}" alt="UPI QR">`
-              : `<p style="font-size:0.85rem; color:var(--maroon);">UPI QR Code Admin dwara set kiya ja raha hai.</p>`
-            }
+            <p style="font-weight:700; color:var(--maroon); margin-bottom:6px;">${qrInfo.label}</p>
+            <img src="${qrInfo.file}" alt="${qrInfo.label}">
           </div>
 
           <div class="form-group">
-            <label>1. Apni Email ID (Isi Email par gallery khulegi) *</label>
-            <input type="email" id="guestPayEmail" class="form-control" value="${savedEmail}" placeholder="example@gmail.com">
-          </div>
-
-          <div class="form-group">
-            <label>2. UPI UTR / Transaction Number</label>
+            <label>Option 1: Enter UPI UTR / Transaction Number</label>
             <input type="text" id="payUtr" class="form-control" placeholder="e.g. 435612987451">
           </div>
 
-          <div style="text-align:center; font-size:0.78rem; font-weight:700; color:var(--gold-dark); margin:6px 0;">— OR (UTR ya Screenshot mein se koi ek) —</div>
+          <div style="text-align:center; font-size:0.78rem; font-weight:700; color:var(--gold-dark); margin:6px 0;">— OR (Dono mein se koi ek) —</div>
 
           <div class="form-group">
-            <label>3. Upload Payment Screenshot</label>
+            <label>Option 2: Upload Payment Screenshot</label>
             <input type="file" id="payScreenshot" accept="image/*" class="form-control">
           </div>
 
           <button onclick="submitPaymentProof('${ev.id}', '${ev.title.replace(/'/g, "")}', ${ev.accessHours || 48})" class="btn-royal-maroon" style="width:100%;">
-            ✅ Submit Payment Details
+            ✅ Submit for Approval
           </button>
         </div>
       `;
     }
 
-    window.checkGuestEmailAccess = async (eventId) => {
-      const email = document.getElementById("checkAccessEmail").value.trim().toLowerCase();
-      const msg = document.getElementById("accessCheckMsg");
-      if (!email || !email.includes("@")) {
-        msg.innerHTML = `<span style="color:#B91C1C;">Sahi Email ID dalein!</span>`;
-        return;
-      }
-      localStorage.setItem("guest_email", email);
-      msg.innerHTML = `Checking...`;
-
-      const accessId = `${eventId}_${email}`;
-      const accessSnap = await getDoc(doc(db, "access", accessId));
-      const ev = allEvents.find(x => x.id === eventId);
-
-      if (accessSnap.exists() && accessSnap.data().expiresAt > Date.now()) {
-        const hrsLeft = Math.ceil((accessSnap.data().expiresAt - Date.now()) / (1000 * 60 * 60));
-        renderApprovedGallery(ev, hrsLeft, email);
-        return;
-      }
-
-      // Check pending/declined status
-      const reqSnap = await getDocs(collection(db, "requests"));
-      let foundReq = null;
-      reqSnap.forEach(d => {
-        const r = d.data();
-        if (r.eventId === eventId && r.email === email) foundReq = r;
-      });
-
-      if (foundReq && foundReq.status === "pending") {
-        msg.innerHTML = `<span style="color:#B45309; font-weight:600;">⏳ Aapki request abhi Pending hai. Admin approve karte hi yahin se khul jayegi!</span>`;
-      } else if (foundReq && foundReq.status === "declined") {
-        msg.innerHTML = `<span style="color:#B91C1C; font-weight:600;">❌ Pichhli request Decline hui hai. Neeche sahi UTR/Screenshot dobara bhejein.</span>`;
-      } else {
-        msg.innerHTML = `<span style="color:#B91C1C;">Is Email par abhi active access nahi mila. Neeche QR pay karke submit karein.</span>`;
-      }
-    };
+    window.renderEventDetailReload = (eventId) => renderEventDetail(eventId);
 
     function compressImageToBase64(file, maxWidth = 650, quality = 0.65) {
       return new Promise((resolve) => {
@@ -1065,14 +1187,10 @@
     }
 
     window.submitPaymentProof = async (eventId, eventTitle, accessHours) => {
-      const email = document.getElementById("guestPayEmail").value.trim().toLowerCase();
       const utr = document.getElementById("payUtr").value.trim();
       const file = document.getElementById("payScreenshot").files[0];
 
-      if (!email || !email.includes("@")) return alert("Kripya apni sahi Email ID dalein!");
       if (!utr && !file) return alert("Kripya UTR number dalein ya Payment Screenshot upload karein!");
-
-      localStorage.setItem("guest_email", email);
 
       let screenshotData = "";
       if (file) {
@@ -1083,24 +1201,24 @@
         eventId,
         eventTitle,
         accessHours,
-        email,
+        deviceId: guestDeviceId,
         utr: utr || "Screenshot Attached",
         screenshot: screenshotData,
         status: "pending",
         createdAt: Date.now()
       });
 
-      alert("Submit ho gaya! Admin approve karte hi aap apni Email ID daal kar photos khol sakte hain.");
+      alert("Submit ho gaya! Admin approve karte hi aapki photos khul jayengi.");
       renderEventDetail(eventId);
     };
 
     // Approved Gallery + Drive Auto-Fetch + Free AI Face Search
-    async function renderApprovedGallery(ev, hrsLeft, userEmail) {
+    async function renderApprovedGallery(ev, hrsLeft) {
       const box = document.getElementById("eventDynamicContainer");
       box.innerHTML = `
         <div class="gallery-toolbar">
           <div>
-            <span style="font-size:0.75rem; color:var(--gold-light);">✅ APPROVED (${userEmail}) • ${hrsLeft} HRS LEFT</span>
+            <span style="font-size:0.75rem; color:var(--gold-light);">✅ APPROVED • ${hrsLeft} HOURS LEFT</span>
             <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem;">${ev.title}</h2>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -1202,74 +1320,115 @@
       }
     };
 
-    // ==================== ADMIN PANEL (ONLY harmeet785096@gmail.com, DIRECT EMAIL/PASSWORD LOGIN) ====================
-    async function renderAdminPanel() {
-      const area = document.getElementById("adminAuthArea");
-      if (!adminUser || adminUser.email.toLowerCase() !== ONLY_ADMIN_EMAIL) {
-        area.innerHTML = `
-          <div class="payment-card">
-            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--maroon);">🔒 Restricted Admin Login</h3>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin:8px 0 16px;">Sirf <strong>${ONLY_ADMIN_EMAIL}</strong> hi login kar sakti hai.</p>
-            <div class="form-group">
-              <label>Admin Email ID</label>
-              <input type="email" id="admEmail" class="form-control" value="${ONLY_ADMIN_EMAIL}">
+    // ==================== SIMPLE PROFESSIONAL ADMIN DASHBOARD (#admin) ====================
+    function renderAdminRoot() {
+      const root = document.getElementById("adminRootArea");
+      if (!adminUser || !isAuthorizedAdmin(adminUser.email)) {
+        root.innerHTML = `
+          <div class="adm-card" style="max-width:400px; margin:30px auto;">
+            <h3 style="font-size:1.25rem; margin-bottom:4px;">Admin Login</h3>
+            <p style="font-size:0.8rem; color:#64748B; margin-bottom:14px;">Authorized Admin Email & Password dalein</p>
+            <div style="margin-bottom:10px;">
+              <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Email ID</label>
+              <input type="email" id="admEmail" class="adm-input" value="${SUPER_ADMIN_EMAIL}">
             </div>
-            <div class="form-group">
-              <label>Admin Password (Pehli baar jo password daloge wahi set ho jayega)</label>
-              <input type="password" id="admPass" class="form-control" placeholder="Enter secret password (min 6 chars)">
+            <div style="margin-bottom:14px;">
+              <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Password</label>
+              <input type="password" id="admPass" class="adm-input" placeholder="Enter password">
             </div>
-            <button onclick="loginOnlyAdmin()" class="btn-royal-maroon" style="width:100%;">Unlock Admin Panel</button>
+            <button onclick="loginAdminAccount()" class="adm-btn" style="width:100%;">Login to Dashboard</button>
           </div>
         `;
         return;
       }
 
-      area.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-          <span style="font-size:0.82rem; font-weight:600; color:var(--maroon);">👑 Super Admin: ${adminUser.email}</span>
-          <button onclick="adminLogout()" class="btn-royal-gold" style="padding:6px 14px; font-size:0.78rem;">Logout</button>
-        </div>
+      if (currentAdminSubPage === "menu") {
+        root.innerHTML = `
+          <div class="adm-topbar">
+            <div>
+              <strong style="font-size:0.95rem;">Admin Dashboard</strong>
+              <p style="font-size:0.75rem; color:#64748B;">${adminUser.email}</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a href="#home" class="adm-btn-outline" style="text-decoration:none;">Website</a>
+              <button onclick="adminLogout()" class="adm-btn-red">Logout</button>
+            </div>
+          </div>
 
-        <div class="admin-tabs">
-          <button class="admin-tab-btn active" onclick="switchAdminTab('tab-requests', this)">💳 Payment Requests</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('tab-folders', this)">📁 Wedding Folders</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('tab-qrs', this)">📲 Manage QRs</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('tab-design', this)">🖼️ Front Page Photo</button>
-        </div>
+          <div class="adm-menu-list">
+            <div class="adm-menu-row" onclick="openAdminSection('requests')">
+              <div>
+                <h4>1. Payment Requests</h4>
+                <p>UTR & Screenshots accept/decline karein (48-hr auto delete)</p>
+              </div>
+              <span style="font-size:1.2rem; color:#64748B;">›</span>
+            </div>
 
-        <div id="tab-requests" class="admin-panel-box">Loading requests...</div>
-        <div id="tab-folders" class="admin-panel-box" style="display:none;"></div>
-        <div id="tab-qrs" class="admin-panel-box" style="display:none;"></div>
-        <div id="tab-design" class="admin-panel-box" style="display:none;"></div>
-      `;
+            <div class="adm-menu-row" onclick="openAdminSection('folders')">
+              <div>
+                <h4>2. Wedding Folders & QR Selection</h4>
+                <p>Nayi shaadi add/edit/delete karein aur QR (₹20 / ₹50 / ₹99) chunein</p>
+              </div>
+              <span style="font-size:1.2rem; color:#64748B;">›</span>
+            </div>
 
-      loadAdminRequests();
-      renderAdminFoldersTab();
-      renderAdminQrTab();
-      renderAdminDesignTab();
+            <div class="adm-menu-row" onclick="openAdminSection('sliders')">
+              <div>
+                <h4>3. Front Page Photo Sliders</h4>
+                <p>Arch banner aur About Our Work ke swipeable photos add/edit/delete karein</p>
+              </div>
+              <span style="font-size:1.2rem; color:#64748B;">›</span>
+            </div>
+
+            <div class="adm-menu-row" onclick="openAdminSection('admins')">
+              <div>
+                <h4>4. Manage Admins</h4>
+                <p>Naya Admin add ya remove karein</p>
+              </div>
+              <span style="font-size:1.2rem; color:#64748B;">›</span>
+            </div>
+          </div>
+        `;
+      } else {
+        root.innerHTML = `
+          <div class="adm-topbar">
+            <button onclick="openAdminSection('menu')" class="adm-btn-outline">← Back to Menu</button>
+            <strong style="font-size:0.9rem; text-transform:capitalize;">${currentAdminSubPage}</strong>
+          </div>
+          <div id="adminSubContent">Loading...</div>
+        `;
+        if (currentAdminSubPage === "requests") loadAdminRequestsPage();
+        if (currentAdminSubPage === "folders") renderAdminFoldersPage();
+        if (currentAdminSubPage === "sliders") renderAdminSlidersPage();
+        if (currentAdminSubPage === "admins") renderAdminUsersPage();
+      }
     }
 
-    window.loginOnlyAdmin = async () => {
+    window.openAdminSection = (sec) => {
+      currentAdminSubPage = sec;
+      editingFolderId = null;
+      renderAdminRoot();
+    };
+
+    window.loginAdminAccount = async () => {
       const email = document.getElementById("admEmail").value.trim().toLowerCase();
       const pass = document.getElementById("admPass").value;
-      if (email !== ONLY_ADMIN_EMAIL) {
-        return alert("⛔ Access Denied! Sirf harmeet785096@gmail.com hi allowed hai.");
+      if (!isAuthorizedAdmin(email)) {
+        return alert("⛔ Access Denied! Yeh email Admin list mein nahi hai.");
       }
-      if (!pass || pass.length < 6) {
-        return alert("Kam se kam 6 characters ka password dalein!");
-      }
+      if (!pass || pass.length < 6) return alert("Kam se kam 6 characters ka password dalein!");
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (err) {
         if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
           try {
             await createUserWithEmailAndPassword(auth, email, pass);
-            alert("✅ Admin Account set ho gaya! Aage se yahi password use karna.");
-          } catch (createErr) {
-            alert("Login Error: " + createErr.message + "\n(Firebase Console > Authentication > Sign-in method mein Email/Password ON karein)");
+            alert("✅ Admin Password set ho gaya!");
+          } catch (e2) {
+            alert("Error: " + e2.message);
           }
         } else {
-          alert("Login Error: " + err.message);
+          alert("Error: " + err.message);
         }
       }
     };
@@ -1277,200 +1436,288 @@
     window.adminLogout = async () => {
       await signOut(auth);
       adminUser = null;
-      renderAdminPanel();
+      currentAdminSubPage = "menu";
+      renderAdminRoot();
     };
 
-    window.switchAdminTab = (tabId, btn) => {
-      document.querySelectorAll(".admin-panel-box").forEach(b => b.style.display = "none");
-      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(tabId).style.display = "block";
-      btn.classList.add("active");
-    };
-
-    async function loadAdminRequests() {
-      const box = document.getElementById("tab-requests");
+    // SECTION 1: PAYMENT REQUESTS
+    async function loadAdminRequestsPage() {
+      const box = document.getElementById("adminSubContent");
       const snap = await getDocs(collection(db, "requests"));
       const list = [];
       snap.forEach(d => list.push({ id: d.id, ...d.data() }));
       list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
       if (!list.length) {
-        box.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Abhi koi payment request nahi aayi hai. (48 ghante purani history apne aap delete hoti rehti hai)</p>`;
+        box.innerHTML = `<div class="adm-card"><p style="color:#64748B; text-align:center;">Abhi koi payment request nahi hai.</p></div>`;
         return;
       }
 
-      box.innerHTML = `<h3 style="margin-bottom:12px; color:var(--maroon);">Live Payment Approvals (Auto-Deletes in 48 Hrs)</h3>` +
-        list.map(r => `
-          <div class="req-card">
-            <div style="flex:1; min-width:220px;">
-              <div style="margin-bottom:4px;">
-                ${r.status === 'approved' ? '<span class="badge-approved">Approved ✅</span>' : r.status === 'declined' ? '<span class="badge-declined">Declined ❌</span>' : '<span class="badge-pending">Pending ⏳</span>'}
-                <strong style="margin-left:6px; color:var(--maroon-deep);">${r.eventTitle}</strong>
-              </div>
-              <p style="font-size:0.82rem;"><strong>Email:</strong> ${r.email}</p>
-              <p style="font-size:0.82rem;"><strong>UTR / Ref:</strong> ${r.utr}</p>
-              <div style="margin-top:6px;">
-                <label style="font-size:0.76rem; font-weight:600;">Access Hours: </label>
-                <input type="number" id="hrs_${r.id}" value="${r.accessHours || 48}" style="width:65px; padding:3px 6px; border:1px solid var(--gold); border-radius:6px;">
-              </div>
+      box.innerHTML = `<div class="adm-card">` + list.map(r => `
+        <div class="adm-item-row">
+          <div style="flex:1; min-width:200px;">
+            <div style="margin-bottom:4px;">
+              ${r.status === 'approved' ? '<span class="badge-approved">Approved ✅</span>' : r.status === 'declined' ? '<span class="badge-declined">Declined ❌</span>' : '<span class="badge-pending">Pending</span>'}
+              <strong style="margin-left:6px;">${r.eventTitle}</strong>
             </div>
-            ${r.screenshot ? `<img src="${r.screenshot}" onclick="openLightbox('${r.screenshot}')" style="width:75px; height:95px; object-fit:cover; border-radius:8px; border:1.5px solid var(--gold); cursor:pointer;">` : ''}
-            <div style="display:flex; flex-direction:column; gap:6px;">
-              <button onclick="approveRequest('${r.id}', '${r.eventId}', '${r.email}')" class="btn-royal-maroon" style="padding:7px 14px; font-size:0.78rem;">✅ Accept</button>
-              <button onclick="declineRequest('${r.id}')" class="btn-royal-gold" style="padding:7px 14px; font-size:0.78rem;">❌ Decline</button>
+            <p style="font-size:0.82rem; color:#334155;"><strong>UTR / Ref:</strong> ${r.utr}</p>
+            <div style="margin-top:6px;">
+              <label style="font-size:0.75rem; color:#475569;">Access Hours: </label>
+              <input type="number" id="hrs_${r.id}" value="${r.accessHours || 48}" style="width:65px; padding:3px 6px; border:1px solid #CBD5E1; border-radius:6px;">
             </div>
           </div>
-        `).join("");
+          ${r.screenshot ? `<img src="${r.screenshot}" onclick="openLightbox('${r.screenshot}')" style="width:70px; height:90px; object-fit:cover; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer;">` : ''}
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <button onclick="approveRequest('${r.id}', '${r.eventId}', '${r.deviceId}')" class="adm-btn-green">Accept</button>
+            <button onclick="declineRequest('${r.id}')" class="adm-btn-red">Decline</button>
+          </div>
+        </div>
+      `).join("") + `</div>`;
     }
 
-    window.approveRequest = async (reqId, eventId, email) => {
+    window.approveRequest = async (reqId, eventId, deviceId) => {
       const hours = parseFloat(document.getElementById(`hrs_${reqId}`).value) || 48;
-      const accessId = `${eventId}_${email.toLowerCase()}`;
+      const accessId = `${eventId}_${deviceId}`;
       await setDoc(doc(db, "access", accessId), {
         eventId,
-        email: email.toLowerCase(),
+        deviceId,
         expiresAt: Date.now() + (hours * 60 * 60 * 1000)
       });
       await updateDoc(doc(db, "requests", reqId), { status: "approved", accessHours: hours });
-      loadAdminRequests();
+      loadAdminRequestsPage();
     };
 
     window.declineRequest = async (reqId) => {
       await updateDoc(doc(db, "requests", reqId), { status: "declined" });
-      loadAdminRequests();
+      loadAdminRequestsPage();
     };
 
-    function renderAdminFoldersTab() {
-      const box = document.getElementById("tab-folders");
-      box.innerHTML = `
-        <h3 style="color:var(--maroon); margin-bottom:12px;">Create New Wedding / Event Folder</h3>
-        <div class="form-group"><label>Couple / Function Name</label><input type="text" id="evTitle" class="form-control" placeholder="e.g. Rohan & Priya Wedding"></div>
-        <div class="form-group"><label>Wedding Date</label><input type="text" id="evDate" class="form-control" placeholder="e.g. 24 Dec 2026"></div>
-        <div class="form-group"><label>Google Drive Folder Link or Folder ID</label><input type="text" id="evDrive" class="form-control" placeholder="Paste Google Drive folder link"></div>
-        <div class="form-group"><label>Default Access Duration (in Hours)</label><input type="number" id="evHours" class="form-control" value="48"></div>
-        <div class="form-group">
-          <label>Folder Cover Photo (Couple / Banner)</label>
-          <input type="file" id="evCoverFile" accept="image/*" class="form-control" onchange="openCropperFor(this, 'folder')">
-          <img id="folderCoverPreview" style="display:none; width:140px; height:110px; object-fit:cover; border-radius:10px; margin-top:8px; border:2px solid var(--gold);">
-        </div>
-        <button onclick="createWeddingFolder()" class="btn-royal-maroon">➕ Publish Wedding Folder</button>
+    // SECTION 2: WEDDING FOLDERS (ADD / EDIT / DELETE + SELECT QR FILE)
+    let croppedFolderCover = "";
+    function renderAdminFoldersPage() {
+      const box = document.getElementById("adminSubContent");
+      const editingEv = editingFolderId ? allEvents.find(x => x.id === editingFolderId) : null;
 
-        <hr style="margin:22px 0; border-color:var(--gold);">
-        <h3 style="color:var(--maroon); margin-bottom:10px;">Existing Folders (Edit Hours / Delete)</h3>
-        ${allEvents.map(ev => `
-          <div class="req-card">
-            <div>
-              <strong>${ev.title}</strong> <span style="font-size:0.78rem;">(${ev.date})</span><br>
-              <label style="font-size:0.75rem;">Hours: </label>
-              <input type="number" id="editHrs_${ev.id}" value="${ev.accessHours || 48}" style="width:60px; padding:2px 5px; border:1px solid var(--gold); border-radius:5px;">
-              <button onclick="updateFolderHours('${ev.id}')" style="padding:3px 8px; font-size:0.74rem; background:var(--maroon); color:#fff; border:none; border-radius:5px; cursor:pointer;">Update</button>
-            </div>
-            <button onclick="deleteFolder('${ev.id}')" style="background:#B91C1C; color:#fff; border:none; padding:6px 12px; border-radius:8px; cursor:pointer; font-size:0.78rem;">Delete</button>
+      box.innerHTML = `
+        <div class="adm-card">
+          <h4 style="margin-bottom:12px;">${editingEv ? 'Edit Wedding Folder' : 'Add New Wedding Folder'}</h4>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Couple / Function Name</label>
+            <input type="text" id="evTitle" class="adm-input" value="${editingEv ? editingEv.title : ''}" placeholder="e.g. Rohan & Priya Wedding">
           </div>
-        `).join("")}
+          <div style="margin-bottom:10px;">
+            <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Wedding Date</label>
+            <input type="text" id="evDate" class="adm-input" value="${editingEv ? editingEv.date : ''}" placeholder="e.g. 25 Dec 2026">
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Google Drive Folder Link or ID</label>
+            <input type="text" id="evDrive" class="adm-input" value="${editingEv ? editingEv.driveFolderId : ''}" placeholder="Paste Google Drive folder link">
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Select Payment QR Code for this Wedding</label>
+            <select id="evQrSelect" class="adm-input">
+              <option value="qr20.png" ${editingEv && editingEv.qrFile === 'qr20.png' ? 'selected' : ''}>qr20.png — ₹20 Photo Pass</option>
+              <option value="qr50.png" ${!editingEv || editingEv.qrFile === 'qr50.png' ? 'selected' : ''}>qr50.png — ₹50 Photo Pass</option>
+              <option value="qr99.png" ${editingEv && editingEv.qrFile === 'qr99.png' ? 'selected' : ''}>qr99.png — ₹99 Photo Pass</option>
+            </select>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Access Duration (Hours)</label>
+            <input type="number" id="evHours" class="adm-input" value="${editingEv ? (editingEv.accessHours || 48) : 48}">
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Folder Cover Photo (Crop & Fit)</label>
+            <input type="file" accept="image/*" class="adm-input" onchange="openCropperFor(this, 'folder', -1)">
+            <img id="folderCoverPreview" src="${editingEv ? editingEv.coverImage : ''}" style="display:${editingEv ? 'block' : 'none'}; width:120px; height:95px; object-fit:cover; border-radius:8px; margin-top:8px; border:1px solid #CBD5E1;">
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button onclick="saveWeddingFolder()" class="adm-btn">${editingEv ? 'Update Folder' : 'Publish Folder'}</button>
+            ${editingEv ? `<button onclick="cancelEditFolder()" class="adm-btn-outline">Cancel</button>` : ''}
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <h4 style="margin-bottom:10px;">All Wedding Folders</h4>
+          ${allEvents.length ? allEvents.map(ev => `
+            <div class="adm-item-row">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img src="${ev.coverImage}" style="width:52px; height:52px; object-fit:cover; border-radius:8px;">
+                <div>
+                  <strong style="font-size:0.9rem;">${ev.title}</strong>
+                  <p style="font-size:0.76rem; color:#64748B;">${ev.date || ''} • QR: ${ev.qrFile || 'qr50.png'} • ${ev.accessHours || 48} Hrs</p>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button onclick="startEditFolder('${ev.id}')" class="adm-btn-outline">Edit</button>
+                <button onclick="deleteFolder('${ev.id}')" class="adm-btn-red">Delete</button>
+              </div>
+            </div>
+          `).join("") : `<p style="font-size:0.82rem; color:#64748B;">Koi folder nahi hai.</p>`}
+        </div>
       `;
     }
 
-    let croppedFolderCover = "";
-    window.createWeddingFolder = async () => {
+    window.startEditFolder = (id) => {
+      editingFolderId = id;
+      const ev = allEvents.find(x => x.id === id);
+      croppedFolderCover = ev ? ev.coverImage : "";
+      renderAdminFoldersPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.cancelEditFolder = () => {
+      editingFolderId = null;
+      croppedFolderCover = "";
+      renderAdminFoldersPage();
+    };
+
+    window.saveWeddingFolder = async () => {
       const title = document.getElementById("evTitle").value.trim();
       const date = document.getElementById("evDate").value.trim();
       const driveFolderId = document.getElementById("evDrive").value.trim();
+      const qrFile = document.getElementById("evQrSelect").value;
       const accessHours = parseFloat(document.getElementById("evHours").value) || 48;
-      if (!title || !driveFolderId) return alert("Naam aur Google Drive folder link zaroori hai!");
 
-      await addDoc(collection(db, "events"), {
-        title, date, driveFolderId, accessHours,
-        coverImage: croppedFolderCover || "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
-        createdAt: Date.now()
-      });
+      if (!title || !driveFolderId) return alert("Shaadi ka naam aur Google Drive link zaroori hai!");
+
+      const payload = {
+        title, date, driveFolderId, qrFile, accessHours,
+        coverImage: croppedFolderCover || "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
+      };
+
+      if (editingFolderId) {
+        await updateDoc(doc(db, "events", editingFolderId), payload);
+        alert("Folder update ho gaya!");
+      } else {
+        payload.createdAt = Date.now();
+        await addDoc(collection(db, "events"), payload);
+        alert("Naya Wedding Folder publish ho gaya!");
+      }
+
+      editingFolderId = null;
       croppedFolderCover = "";
       await loadEvents();
-      renderAdminFoldersTab();
-      alert("Wedding Folder live ho gaya!");
-    };
-
-    window.updateFolderHours = async (id) => {
-      const hrs = parseFloat(document.getElementById(`editHrs_${id}`).value) || 48;
-      await updateDoc(doc(db, "events", id), { accessHours: hrs });
-      await loadEvents();
-      alert("Access hours updated!");
+      renderAdminFoldersPage();
     };
 
     window.deleteFolder = async (id) => {
-      if (!confirm("Kya aap is folder ko delete karna chahte hain?")) return;
+      if (!confirm("Delete this wedding folder?")) return;
       await deleteDoc(doc(db, "events", id));
       await loadEvents();
-      renderAdminFoldersTab();
+      renderAdminFoldersPage();
     };
 
-    function renderAdminQrTab() {
-      const box = document.getElementById("tab-qrs");
-      const qrs = siteSettings.qrCodes || [];
-      box.innerHTML = `
-        <h3 style="color:var(--maroon); margin-bottom:10px;">Upload & Switch Payment QR Codes (₹50 / ₹100 / Custom)</h3>
-        <div class="form-group"><label>Amount / Label (e.g. ₹50 Guest Pass)</label><input type="text" id="qrLabel" class="form-control" placeholder="e.g. ₹50 Wedding Photo Pass"></div>
-        <div class="form-group"><label>Select QR Code Image</label><input type="file" id="qrFile" accept="image/*" class="form-control"></div>
-        <button onclick="addNewQr()" class="btn-royal-maroon">➕ Save QR Code</button>
+    // SECTION 3: FRONT PAGE PHOTO SLIDERS (HERO ARCH + ABOUT HIGHLIGHTS)
+    function renderAdminSlidersPage() {
+      const box = document.getElementById("adminSubContent");
+      const hSlides = siteSettings.heroSlides || [];
+      const aSlides = siteSettings.aboutSlides || [];
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:12px; margin-top:20px;">
-          ${qrs.map((q, idx) => `
-            <div style="border:2px solid ${idx === siteSettings.activeQrIndex ? '#15803D' : 'var(--gold)'}; border-radius:12px; padding:10px; text-align:center; background:#fff;">
-              <img src="${q.image}" style="width:100%; height:140px; object-fit:contain;">
-              <p style="font-size:0.8rem; font-weight:700; margin:6px 0;">${q.label}</p>
-              ${idx === siteSettings.activeQrIndex
-                ? `<span class="badge-approved">Active QR</span>`
-                : `<button onclick="setActiveQr(${idx})" class="btn-royal-gold" style="padding:5px 10px; font-size:0.74rem;">Set Active</button>`
+      box.innerHTML = `
+        <div class="adm-card">
+          <h4 style="margin-bottom:6px;">1. Main Arch Banner Slider Photos</h4>
+          <p style="font-size:0.78rem; color:#64748B; margin-bottom:10px;">Nayi photo crop karke add karein ya purani ko Edit/Delete karein (Users side mein slide karke dekhenge):</p>
+          <input type="file" accept="image/*" class="adm-input" onchange="openCropperFor(this, 'hero', -1)">
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:10px; margin-top:12px;">
+            ${hSlides.map((src, idx) => `
+              <div style="border:1px solid #CBD5E1; border-radius:8px; padding:6px; text-align:center; background:#F8FAFC;">
+                <img src="${src}" style="width:100%; height:105px; object-fit:cover; border-radius:6px;">
+                <div style="display:flex; gap:4px; margin-top:6px; justify-content:center;">
+                  <label class="adm-btn-outline" style="padding:4px 8px; font-size:0.72rem; cursor:pointer;">
+                    Edit
+                    <input type="file" accept="image/*" style="display:none;" onchange="openCropperFor(this, 'hero', ${idx})">
+                  </label>
+                  <button onclick="deleteSlide('hero', ${idx})" class="adm-btn-red" style="padding:4px 8px; font-size:0.72rem;">Del</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <h4 style="margin-bottom:6px;">2. About Our Work — Highlight Slider Photos</h4>
+          <p style="font-size:0.78rem; color:#64748B; margin-bottom:10px;">Apni best shaadi ki photos add/edit/delete karein taaki clients aapka kaam slide karke dekh sakein:</p>
+          <input type="file" accept="image/*" class="adm-input" onchange="openCropperFor(this, 'about', -1)">
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:10px; margin-top:12px;">
+            ${aSlides.map((src, idx) => `
+              <div style="border:1px solid #CBD5E1; border-radius:8px; padding:6px; text-align:center; background:#F8FAFC;">
+                <img src="${src}" style="width:100%; height:105px; object-fit:cover; border-radius:6px;">
+                <div style="display:flex; gap:4px; margin-top:6px; justify-content:center;">
+                  <label class="adm-btn-outline" style="padding:4px 8px; font-size:0.72rem; cursor:pointer;">
+                    Edit
+                    <input type="file" accept="image/*" style="display:none;" onchange="openCropperFor(this, 'about', ${idx})">
+                  </label>
+                  <button onclick="deleteSlide('about', ${idx})" class="adm-btn-red" style="padding:4px 8px; font-size:0.72rem;">Del</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    window.deleteSlide = async (type, idx) => {
+      const arr = type === "hero" ? siteSettings.heroSlides : siteSettings.aboutSlides;
+      if (arr.length <= 1) return alert("Kam se kam 1 photo rehni zaroori hai!");
+      arr.splice(idx, 1);
+      await setDoc(doc(db, "config", "main"), siteSettings);
+      renderHomeSliders();
+      renderAdminSlidersPage();
+    };
+
+    // SECTION 4: MANAGE ADMINS (ADD / REMOVE)
+    function renderAdminUsersPage() {
+      const box = document.getElementById("adminSubContent");
+      box.innerHTML = `
+        <div class="adm-card">
+          <h4 style="margin-bottom:6px;">Add New Admin</h4>
+          <p style="font-size:0.78rem; color:#64748B; margin-bottom:12px;">Naye photographer/partner ki Email ID add karein (Woh pehli baar login karte waqt apna password khud set kar lega):</p>
+          <div style="display:flex; gap:8px; margin-bottom:16px;">
+            <input type="email" id="newAdminEmailInput" class="adm-input" placeholder="photographer@gmail.com">
+            <button onclick="addNewAdminUser()" class="adm-btn" style="white-space:nowrap;">+ Add Admin</button>
+          </div>
+
+          <h4 style="margin-bottom:8px;">Current Admins</h4>
+          ${(siteSettings.admins || []).map(em => `
+            <div class="adm-item-row">
+              <span style="font-size:0.86rem; font-weight:600;">${em}</span>
+              ${em.toLowerCase() === SUPER_ADMIN_EMAIL
+                ? `<span class="badge-approved">Super Admin</span>`
+                : `<button onclick="removeAdminUser('${em}')" class="adm-btn-red">Remove</button>`
               }
-              <button onclick="deleteQr(${idx})" style="display:block; margin:6px auto 0; background:none; border:none; color:#B91C1C; font-size:0.74rem; cursor:pointer;">Remove</button>
             </div>
           `).join("")}
         </div>
       `;
     }
 
-    window.addNewQr = async () => {
-      const label = document.getElementById("qrLabel").value.trim() || "₹50 Payment";
-      const file = document.getElementById("qrFile").files[0];
-      if (!file) return alert("QR image select karein!");
-      const imgData = await compressImageToBase64(file, 450, 0.8);
-      siteSettings.qrCodes = siteSettings.qrCodes || [];
-      siteSettings.qrCodes.push({ label, image: imgData });
-      await setDoc(doc(db, "config", "main"), siteSettings);
-      renderAdminQrTab();
+    window.addNewAdminUser = async () => {
+      const em = document.getElementById("newAdminEmailInput").value.trim().toLowerCase();
+      if (!em || !em.includes("@")) return alert("Sahi Email ID dalein!");
+      if (!siteSettings.admins.includes(em)) {
+        siteSettings.admins.push(em);
+        await setDoc(doc(db, "config", "main"), siteSettings);
+      }
+      renderAdminUsersPage();
     };
 
-    window.setActiveQr = async (idx) => {
-      siteSettings.activeQrIndex = idx;
+    window.removeAdminUser = async (em) => {
+      siteSettings.admins = siteSettings.admins.filter(x => x !== em);
       await setDoc(doc(db, "config", "main"), siteSettings);
-      renderAdminQrTab();
+      renderAdminUsersPage();
     };
 
-    window.deleteQr = async (idx) => {
-      siteSettings.qrCodes.splice(idx, 1);
-      siteSettings.activeQrIndex = 0;
-      await setDoc(doc(db, "config", "main"), siteSettings);
-      renderAdminQrTab();
-    };
-
-    function renderAdminDesignTab() {
-      const box = document.getElementById("tab-design");
-      box.innerHTML = `
-        <h3 style="color:var(--maroon); margin-bottom:8px;">Change Front Page Arch Photo (Same Royal Border)</h3>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Nayi photo select karke crop karein — golden arch border bilkul wahi rahega.</p>
-        <input type="file" accept="image/*" class="form-control" onchange="openCropperFor(this, 'hero')">
-      `;
-    }
-
-    // Canvas Cropper
+    // ==================== INTERACTIVE CANVAS CROPPER ====================
     let cropTarget = "hero";
+    let cropEditIndex = -1;
     let cropImg = new Image();
     let cropScale = 1, cropX = 0, cropY = 0, isDragging = false, startX = 0, startY = 0;
 
-    window.openCropperFor = (input, target) => {
+    window.openCropperFor = (input, target, editIdx = -1) => {
       const file = input.files[0];
       if (!file) return;
       cropTarget = target;
+      cropEditIndex = editIdx;
       const reader = new FileReader();
       reader.onload = (e) => {
         cropImg = new Image();
@@ -1504,12 +1751,18 @@
     window.addEventListener("pointerup", () => { isDragging = false; });
 
     window.confirmCrop = async () => {
-      const dataUrl = canvasEl.toDataURL("image/jpeg", 0.82);
-      if (cropTarget === "hero") {
-        siteSettings.heroImage = dataUrl;
-        document.getElementById("heroArchImg").src = dataUrl;
+      const dataUrl = canvasEl.toDataURL("image/jpeg", 0.8);
+      if (cropTarget === "hero" || cropTarget === "about") {
+        const listKey = cropTarget === "hero" ? "heroSlides" : "aboutSlides";
+        siteSettings[listKey] = siteSettings[listKey] || [];
+        if (cropEditIndex >= 0) {
+          siteSettings[listKey][cropEditIndex] = dataUrl;
+        } else {
+          siteSettings[listKey].push(dataUrl);
+        }
         await setDoc(doc(db, "config", "main"), siteSettings);
-        alert("Front page photo update ho gayi!");
+        renderHomeSliders();
+        renderAdminSlidersPage();
       } else {
         croppedFolderCover = dataUrl;
         const prev = document.getElementById("folderCoverPreview");
